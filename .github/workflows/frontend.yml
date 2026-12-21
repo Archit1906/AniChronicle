@@ -1,9 +1,9 @@
 name: Frontend foundation
 on:
   push:
-    paths: ['frontend/**', '.github/workflows/frontend.yml']
+    paths: ['frontend/**', 'backend/contracts/**', '.github/workflows/frontend.yml']
   pull_request:
-    paths: ['frontend/**', '.github/workflows/frontend.yml']
+    paths: ['frontend/**', 'backend/contracts/**', '.github/workflows/frontend.yml']
 permissions:
   contents: read
 jobs:
@@ -25,6 +25,7 @@ jobs:
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      - run: pnpm contract:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
