@@ -1,6 +1,6 @@
 # Backend workspace
 
-Python 3.12 / uv 0.13.15. Install `uv sync --locked`. Start local PostgreSQL with
+Python 3.12.16 / uv 0.13.16. Install `uv sync --locked`. Start local PostgreSQL with
 `docker compose up -d --wait`, copy .env.example to .env, run
 `uv run alembic upgrade head`. The migration role is separate from the
 restricted application role. Do not apply the local bootstrap SQL to Supabase.
@@ -130,3 +130,7 @@ No covers, cached MAL responses, account sync, writes or persistent catalogue
 ingestion are enabled. Public `/v1/capabilities` still reports catalogue and
 tracking as unavailable. The frontend continues to call the FastAPI backend for
 foundation status and has no MAL credentials or direct provider calls.
+
+## Phase 3.6 validation and handoff
+
+See [environment setup](../docs/environment-setup.md), [verification](../docs/verification-report.md), [final report](../docs/phase3-report.md) and [handoff](../docs/phase4-handoff.md). Runtime pins are Python 3.12.16 / uv 0.13.16 and Node 24.14.0 / pnpm 11.25.0. Contract version 1.0.1. Local Auth proof passed; hosted deployment and Phase 4 require owner approval.
