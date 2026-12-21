@@ -4,11 +4,14 @@ Python 3.12 / uv 0.13.15. Install `uv sync --locked`. Start local PostgreSQL wit
 `docker compose up -d --wait`, copy .env.example to .env, run
 `uv run alembic upgrade head`. The migration role is separate from the
 restricted application role. Do not apply the local bootstrap SQL to Supabase.
-Auth provisioning, including the foreign key/link to auth.users, is Phase 3.4.
+Phase 3.4 implements verified Supabase identity, private profile bootstrap and
+an Auth-user foreign key provisioning step for a database containing auth.users.
+See [the local real Auth proof instructions](../docs/security.md).
 
-Run `uv run uvicorn app.main:app --reload --port 8000`. No private domain
-endpoints are enabled; the transaction helper requires a verified UUID subject
-provided by future auth code, never a user-supplied body/header.
+Run `uv run python -m scripts.run_api --port 8000` for a loopback API with a
+psycopg-compatible event loop on Windows and Linux. The two private profile
+endpoints require a verified UUID subject obtained from Supabase Auth. The
+transaction helper checks the restricted database role and sets local scope.
 
 ## Tests
 ```sh
@@ -28,11 +31,16 @@ it seeds fictional accounts/titles. The integration tests roll back their
 own writes; fixture installation is idempotent. CI uses an isolated service
 database. Never run fixtures against production or real user records.
 
+Set `TEST_ADMIN_DATABASE_URL` only for the disposable unauthorized-role probe.
+On Windows run the full async PostgreSQL suite with the psycopg-compatible
+selector loop: `uv run python -c "import asyncio, pytest; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); raise SystemExit(pytest.main(['-q']))"`.
+
 Settings in .env are for convenience locally. Keep MIGRATION_DATABASE_URL
 outside the API runtime environment in a deployed system. Never commit .env.
 Migrations are forward-only; back up and rehearse restore before structural
 changes. Do not rerun generation or edit an already-shared applied revision.
-Hosted role creation, auth/RLS provisioning and real account tests remain pending.
+The real local Supabase proof is documented in `docs/security.md`; a hosted
+project and managed deployment credentials are still pending.
 
 
 ## Local metadata proof (Phase 3.3)
