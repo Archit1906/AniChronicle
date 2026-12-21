@@ -301,10 +301,10 @@ export interface components {
             api: "v1";
             /**
              * Contract Version
-             * @default 1.0.0
+             * @default 1.0.1
              * @constant
              */
-            contract_version: "1.0.0";
+            contract_version: "1.0.1";
             /** Version */
             version: string;
         };
@@ -630,6 +630,28 @@ export interface operations {
                     "application/json": components["schemas"]["Profile"];
                 };
             };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
             /** @description Sign in to continue. */
             401: {
                 headers: {
@@ -668,6 +690,50 @@ export interface operations {
                      *         "details": null,
                      *         "field_errors": null,
                      *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
                      *         "request_id": "00000000-0000-0000-0000-000000000063"
                      *       }
                      *     }
@@ -769,7 +835,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "api": "v1",
-                     *       "contract_version": "1.0.0",
+                     *       "contract_version": "1.0.1",
                      *       "version": "0.1.0"
                      *     }
                      */
