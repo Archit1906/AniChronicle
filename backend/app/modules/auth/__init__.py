@@ -1,0 +1,1 @@
+"""Trusted Supabase authentication boundary."""
