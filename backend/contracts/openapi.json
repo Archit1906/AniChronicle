@@ -360,8 +360,8 @@
             "type": "string"
           },
           "contract_version": {
-            "const": "1.0.0",
-            "default": "1.0.0",
+            "const": "1.0.1",
+            "default": "1.0.1",
             "title": "Contract Version",
             "type": "string"
           },
@@ -390,7 +390,7 @@
   "info": {
     "description": "Six implemented foundation endpoints. Draft and local metadata proof are separate.",
     "title": "AniChronicles foundation API",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -819,6 +819,38 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "BAD_REQUEST",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The request is malformed.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request is malformed.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
           "401": {
             "content": {
               "application/json": {
@@ -874,6 +906,70 @@
               }
             },
             "description": "Request is not permitted.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "REQUEST_TIMEOUT",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The request body did not arrive in time.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request body did not arrive in time.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The request body exceeds the allowed size.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request body exceeds the allowed size.",
             "headers": {
               "Cache-Control": {
                 "schema": {
@@ -1016,7 +1112,7 @@
               "application/json": {
                 "example": {
                   "api": "v1",
-                  "contract_version": "1.0.0",
+                  "contract_version": "1.0.1",
                   "version": "0.1.0"
                 },
                 "schema": {
