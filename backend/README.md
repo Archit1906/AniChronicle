@@ -8,6 +8,12 @@ Phase 3.4 implements verified Supabase identity, private profile bootstrap and
 an Auth-user foreign key provisioning step for a database containing auth.users.
 See [the local real Auth proof instructions](../docs/security.md).
 
+Phase 3.5 publishes the reproducible foundation OpenAPI and separate draft
+business specification in `contracts/`. Export with
+`uv run python -m scripts.export_contract --pin-frontend ../frontend/contracts`.
+Verify with `uv run python -m scripts.export_contract --check --pin-frontend ../frontend/contracts`.
+The draft models never register routes. See [API conventions and inventory](../docs/api-contracts.md).
+
 Run `uv run python -m scripts.run_api --port 8000` for a loopback API with a
 psycopg-compatible event loop on Windows and Linux. The two private profile
 endpoints require a verified UUID subject obtained from Supabase Auth. The
