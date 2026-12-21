@@ -1,11 +1,13 @@
 import { authConfig } from "../../../../lib/auth/config";
 import { gatewayPath, gatewayRequestAllowed, emptyRequestBody, forwardProfile, safeError } from "../../../../lib/auth/gateway";
 import { serverAuth, verifiedSession } from "../../../../lib/auth/server";
+import { isUuid } from "../../../../lib/contracts/types";
 
 type Context = { params: Promise<{ path: string[] }> };
 
 async function handle(request: Request, context: Context) {
-  const id = crypto.randomUUID();
+  const suppliedId = request.headers.get("x-request-id");
+  const id = isUuid(suppliedId) ? suppliedId : crypto.randomUUID();
   const path = gatewayPath(request.method, (await context.params).path);
   if (!path) return safeError(404, id);
   try {
