@@ -1,0 +1,67 @@
+# Phase 3.6 verification — 21 December 2026
+
+Fresh GitHub clone of branch phase-3.5-contracts at 59573ca82cfd4d72e2ab69b00c646cbe4ca16cc4; working tree initially clean. All databases and Auth accounts used below are disposable and synthetic. Original owner's DB and working records were untouched.
+
+| Command / check | Exit | Evidence |
+|---|---:|---|
+| git clone --branch phase-3.5-contracts (GitHub) | 0 | Clean checkout at stated SHA |
+| uv sync --locked --group dev; uv pip check | 0 | Python 3.12.16, uv 0.13.16, 44 packages |
+| uv audit --locked | 0 | Zero vulnerabilities and adverse statuses |
+| pnpm install --frozen-lockfile | 0 | Node 24.14.0, pnpm 11.25.0, approximately 390 packages |
+| pnpm audit (initial) | 1 | Two High/two Moderate PostCSS advisories (GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849, GHSA-fxqj-rqcc-2cmp, GHSA-qx2v-qp2m-jg93) |
+| pnpm audit (patched override to 8.5.35) | 0 | All severity counts zero |
+| ruff check / ruff format --check / mypy app scripts | 0 | Clean final source (34 typed modules); initial new audit script lint/type issues corrected |
+| alembic upgrade 0002_catalogue; upgrade head; alembic current; alembic check | 0 | PostgreSQL 16, head 0004_policies; zero drift |
+| alembic check (Auth-linked database) | 0 | Initially detected external Auth FK removal; exact exclusion fixed |
+| python scripts/seed_dev.py | 0 | Synthetic fixtures installed |
+| pytest -q (fresh DB, Windows selector loop) | 0 | **104 passed, 0 failed, 0 skipped**, 1 Starlette/httpx deprecation warning |
+| pg_dump / pg_restore / python -m scripts.audit_database | 0 | 12 tables, 69 constraint identities, 34 indexes; row digests matched. Check-expression casts differed after dump replay; exact FK/unique definitions and policy/grant structure matched. |
+| alembic check; pytest -q (restored DB) | 0 | No drift; **104 passed, 0 failed, 0 skipped** |
+| python -m scripts.export_contract --pin-frontend ../frontend/contracts; python -m scripts.export_contract --check --pin-frontend ../frontend/contracts | 0 | Reproducible foundation/draft artifacts and pinned checksums |
+| pnpm contract:generate; pnpm contract:check | 0 | Generated types and fixtures matched |
+| pnpm lint; pnpm typecheck; pnpm test; pnpm build | 0 | **16 passed, 0 failed, 0 skipped**, Next production build; Node module-type warnings |
+| python -m scripts.probe_auth | 0 | Real two-user local Auth + profile, refresh, login/logout, isolation and restricted SQL |
+| node scripts/probe-contract.mjs | 0 | Actual typed gateway client registration, bootstrap, correlation, read and logout |
+| HTTP /health/live, /health/ready, /v1/version, /v1/capabilities, login?status=constructor | 0 | Live/ready; API v1, 0.1.0, contract 1.0.1; authentication true, other capabilities false; login HTTP 200 |
+| Secret scanner initial tracked/history | 0 | 109 tracked, 160 historical blobs, zero potential findings (heuristic) |
+
+Actual redacted integration output:
+```text
+Two real registrations, protected pages and idempotent profile bootstrap: PASS
+Gateway CSRF, route allowlist, unsafe redirect and ownership input: PASS
+Real SSR session refresh: PASS
+Real password login, local logout, independent sessions: PASS
+Real Auth user foreign keys, shared catalogue, private reads/writes, role denial and pool isolation: PASS
+Real generated-type API client: registration, typed bootstrap, correlation, reads and logout PASS
+/health/live {"status":"live"}
+/health/ready {"status":"ready"}
+/v1/version {"version":"0.1.0","api":"v1","contract_version":"1.0.1"}
+```
+
+## Reproduction
+
+Use [environment setup](environment-setup.md) and [database recovery](database-and-backup.md). Within backend, for fresh database tests set APP_ENV=test, DEV_FIXTURE_MODE=true, MIGRATION_DATABASE_URL to the ani_migrator local URL on port 55436, TEST_DATABASE_URL to ani_app, and TEST_ADMIN_DATABASE_URL to the local postgres test URL. All use database anichronicles; for restore repeat with anichronicles_restore. Credentials are the example local-only passwords documented in .env.example. Windows requires the psycopg-compatible selector policy:
+
+```powershell
+uv run ruff check app migrations scripts tests
+uv run ruff format --check app migrations scripts tests
+uv run mypy app scripts
+uv run python -c 'import asyncio,pytest;asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); raise SystemExit(pytest.main(["-q"]))'
+uv run python -m scripts.audit_secrets --history
+uv run python -m scripts.export_contract --check --pin-frontend ../frontend/contracts
+```
+
+Linux CI uses `uv run python -m pytest -q --strict-markers`. Docker Auth proof uses the steps in [security](security.md) (local Auth 54321, DB 55435, FastAPI 8304, frontend 3304). Run the production-built Next app with local environment, actual generated publishable Auth key and API origin, and `ANI_RUN_AUTH_PROOF=true` exclusively in the proof process. Run backend `uv run python -m scripts.probe_auth` and frontend `node scripts/probe-contract.mjs`. No real secrets or user identifiers are included in this report.
+
+Frontend:
+```powershell
+pnpm audit
+pnpm contract:generate
+pnpm contract:check
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+No live MAL connection, no repeat external Wikidata network call (prior bounded local live proof + this phase provider tests), no hosted preview deployment, no owner-approved high-fidelity UI mockups. Local proof test results are distinct from those outstanding gates.
