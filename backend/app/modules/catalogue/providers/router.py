@@ -34,7 +34,7 @@ Provider = Annotated[MetadataProvider, Depends(get_provider)]
 Offset = Annotated[int, Query(ge=0, le=40)]
 Limit = Annotated[int, Query(ge=1, le=10)]
 Source = Annotated[str, Path(pattern=r"^[A-Za-z0-9_-]{1,80}$")]
-ProviderName = Literal["fixture", "wikidata"]
+ProviderName = Literal["fixture", "wikidata", "myanimelist"]
 
 
 def identity(provider: ProviderName, media_type: MediaKind, source_id: str) -> SourceIdentity:

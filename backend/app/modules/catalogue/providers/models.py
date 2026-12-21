@@ -25,7 +25,7 @@ class Contract(BaseModel):
 
 
 class SourceIdentity(Contract):
-    provider: Literal["fixture", "wikidata"]
+    provider: Literal["fixture", "wikidata", "myanimelist"]
     source_type: MediaKind
     source_id: SourceId
 
@@ -54,15 +54,33 @@ class NormalizedTitle(Contract):
     volume_total: Count | None = None
     # A reported count is not proof that a series has completed.
     reported_episode_count: Count | None = None
+    reported_chapter_count: Count | None = None
+    reported_volume_count: Count | None = None
     source_rating: float | None = None
     source_rating_scale: float | None = None
+    synopsis: str | None = None
+    start_date: str | None = None  # ISO year, year-month, or full date, as supplied.
+    end_date: str | None = None
+    genres: tuple[ShortText, ...] | None = None
+    studios: tuple[ShortText, ...] | None = None
+    authors: tuple[ShortText, ...] | None = None
+    source_popularity: Count | None = None
+    source_rank: Count | None = None
     cover_url: None = None  # No image rights evaluated in this phase.
     provenance: Provenance
 
     @model_validator(mode="after")
     def validate_counts(self) -> "NormalizedTitle":
         if self.identity.source_type == MediaKind.ANIME:
-            if self.chapter_total is not None or self.volume_total is not None:
+            if any(
+                value is not None
+                for value in (
+                    self.chapter_total,
+                    self.volume_total,
+                    self.reported_chapter_count,
+                    self.reported_volume_count,
+                )
+            ):
                 raise ValueError("Anime cannot have chapter or volume totals")
         elif self.episode_total is not None or self.reported_episode_count is not None:
             raise ValueError("Reading media cannot have episode counts")
@@ -124,7 +142,7 @@ class ReleasePage(Contract):
 
 
 class ProviderCapabilities(Contract):
-    provider: Literal["none", "fixture", "wikidata"]
+    provider: Literal["none", "fixture", "wikidata", "myanimelist"]
     media_types: tuple[MediaKind, ...] = ()
     search: bool = False
     detail: bool = False

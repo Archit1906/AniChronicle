@@ -1,4 +1,4 @@
-# Implementation status — Phase 3.1 / 3.2 / 3.3
+# Implementation status — Phase 3.1 / 3.2 / 3.3 / 3.3.1
 
 ## Delivered
 - [x] One Git repository with separate independent frontend/backend workspaces
@@ -46,6 +46,34 @@
   handling was simulated rather than intentionally stressing the API.
 - No new frontend, database migration, hosted deployment or account provisioning.
 
+## Phase 3.3.1 offline implementation (21 Dec 2026)
+
+- [x] Reviewed existing adapter, configuration, local FastAPI routes, identity
+  rules and provider policy. Official MAL reference and developer agreement
+  could not be opened; rights and endpoint verification remain PENDING.
+- [x] Four backend MAL settings, default-disabled live access, validated fixed
+  HTTPS base and secret Client ID. Live opt-in raises a configuration error.
+- [x] Async test-only anime/manga search and detail adapter, normalized fields,
+  source identity deduplication, conservative totals and null metadata.
+- [x] Bounded retries, timeout, response validation, pagination, safe errors,
+  credential protection and rate-limit cooldown. No MAL response cache or images.
+- [x] Existing local API routes and registry used for synthetic tests, with a
+  mocked Wikidata search fallback. Source-specific detail preserves identity.
+- [x] 26 new synthetic tests, including route, auth failure, disabled provider,
+  rate limit, timeout, fallback and duplicate identity coverage.
+- Verification: Ruff lint and format, mypy, and frontend ESLint, TypeScript,
+  foundation test and production build passed using the installed dependencies.
+  All 63 backend tests passed with no skips against a new disposable local
+  PostgreSQL 17 UTF-8 cluster, initialized and migrated to head; synthetic seed
+  succeeded. The default Windows Proactor event loop caused the existing async
+  PostgreSQL identity test to fail on the first full run; rerunning with Python's
+  WindowsSelectorEventLoopPolicy passed all tests. The first disposable DB had
+  SQL_ASCII encoding; reinitializing with UTF-8 resolved its setup failure.
+  The existing Starlette/httpx deprecation warning is still present.
+- No real MAL requests or credentials used. DB schema, frontend implementation,
+  existing provider behavior and public capability gates retained. Live smoke,
+  verified official parameters, retention and cover permissions are pending.
+
 ## Not yet implemented or validated
 - Phase 3.4: Supabase Auth, auth.users-linked profile, real two-account auth verification,
   hosted role setup, protected gateway/route flows, hosted deployment.
@@ -59,6 +87,7 @@
 - CI definitions are committed; new CI results must be checked for each commit.
 
 ## Next action
-Phase 3.4 Supabase Auth and threat boundaries; establish real two-account
-auth verification, protected routes and hosted role provisioning. Do not enable
-preview/production while auth is pending.
+Phase 3.3.1 permission gate remains open. Obtain and inspect official MAL
+documentation and developer agreement, record the decision, then perform a
+bounded live smoke test only if GO and a legitimate registered ID is available.
+Phase 3.4 remains pending and preview/production stays disabled.

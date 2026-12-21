@@ -2,14 +2,71 @@
 
 from functools import lru_cache
 
+import httpx
+
 from app.config import Settings, settings
 
-from .base import DisabledProvider, MetadataProvider
+from .base import (
+    DisabledProvider,
+    InvalidIdentity,
+    MetadataProvider,
+    ProviderError,
+    UnsupportedFeatures,
+)
 from .fixture import FixtureProvider
-from .wikidata import WikidataProvider
+from .models import NormalizedTitle, ProviderCapabilities, SearchPage, SearchRequest, SourceIdentity
+from .myanimelist import MALTransport, MyAnimeListProvider
+from .wikidata import WikidataProvider, WikiTransport
 
 
-def build_provider(config: Settings) -> MetadataProvider:
+class PreferredProvider(UnsupportedFeatures):
+    """Switch search sources on availability failures; details use exact provenance."""
+
+    def __init__(self, preferred: MetadataProvider, fallback: MetadataProvider) -> None:
+        self.preferred = preferred
+        self.fallback = fallback
+
+    def capabilities(self) -> ProviderCapabilities:
+        return self.preferred.capabilities()
+
+    async def search(self, request: SearchRequest) -> SearchPage:
+        if (
+            request.media_type
+            and request.media_type not in self.preferred.capabilities().media_types
+        ):
+            return await self.fallback.search(request)
+        try:
+            return await self.preferred.search(request)
+        except ProviderError as exc:
+            # Validation problems remain visible; switch only for unavailable providers.
+            if exc.status_code not in (429, 503):
+                raise
+            return await self.fallback.search(request)
+
+    async def get_title(self, identity: SourceIdentity) -> NormalizedTitle:
+        for provider in (self.preferred, self.fallback):
+            if identity.provider == provider.capabilities().provider:
+                return await provider.get_title(identity)
+        raise InvalidIdentity()
+
+
+def build_provider(
+    config: Settings,
+    *,
+    mal_transport: httpx.MockTransport | None = None,
+    wikidata_transport: httpx.MockTransport | None = None,
+) -> MetadataProvider:
+    if (
+        config.metadata_provider == "myanimelist"
+        and config.app_env == "test"
+        and config.dev_fixture_mode
+        and not config.mal_api_enabled
+        and mal_transport is not None
+    ):
+        mal = MyAnimeListProvider(MALTransport(config, mal_transport))
+        if isinstance(wikidata_transport, httpx.MockTransport):
+            return PreferredProvider(mal, WikidataProvider(WikiTransport(wikidata_transport)))
+        return mal
     if config.metadata_provider == "fixture" and config.dev_fixture_mode:
         if config.app_env in ("local", "test"):
             return FixtureProvider()

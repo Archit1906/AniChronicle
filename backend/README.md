@@ -70,3 +70,49 @@ totals and relations. A live provider is never selected in test/preview/prod.
 To disable, stop the API and set METADATA_PROVIDER=none, METADATA_LIVE_ENABLED=false,
 DEV_FIXTURE_MODE=false; restart. No migration or DB reseed is required for 3.3.
 The current frontend remains the Phase 3 foundation status page.
+
+## MyAnimeList offline proof (Phase 3.3.1)
+
+Permission is PENDING. Normal API startup never constructs a MyAnimeList network
+client. `METADATA_PROVIDER=myanimelist` with live flags disabled resolves to the
+disabled provider. Existing explicitly selected Wikidata and fixture modes continue
+to work. In tests, the registry accepts an explicitly injected `httpx.MockTransport`
+with APP_ENV=test and DEV_FIXTURE_MODE=true; optional mocked Wikidata demonstrates
+fallback. No real Client ID is needed.
+
+| Backend variable | Default | Effect |
+|---|---|---|
+| `MAL_CLIENT_ID` | empty | Secret Client ID, server-side read header only; use a fictional value in tests |
+| `MAL_API_ENABLED` | `false` | `true` fails startup while permission is PENDING |
+| `MAL_API_BASE_URL` | `https://api.myanimelist.net/v2` | Exact fixed HTTPS origin and version; other values fail validation |
+| `MAL_REQUEST_TIMEOUT_SECONDS` | `8` | Per-attempt timeout, greater than zero and at most 15 seconds |
+
+Keep these settings in backend `.env` or the backend process environment. Run
+`uv run python -m pytest -q tests/test_myanimelist.py` for the offline proof.
+Never put the identifier in `frontend/.env.local`, request query strings or logs.
+
+### Development API contract
+
+The existing `/v1/dev/metadata/provider`, `/search` and
+`/titles/{provider}/{media_type}/{source_id}` routes accept the normalized
+MyAnimeList identity in the mock-backed tests (`myanimelist/anime/42` or
+`myanimelist/manga/42`). Search keeps the existing `q`, `media_type`, `limit`
+(1–10) and `offset` (0–40) bounds. With no media type, the adapter allocates
+alternating result slots to anime and manga; sparse pages can continue. Only a
+positive numeric MAL ID is accepted for detail. Reading records explicitly
+classified as non-manga formats are excluded. Known counts are reported separately
+from final totals, which require completed status. Unknown data remains nullable.
+New optional normalized fields include synopsis, partial ISO start/end dates,
+genres, studios/authors, source popularity/rank and reported reading counts.
+
+The synthetic adapter declares search/detail only. Units, relations and release
+lists return 501; invalid identities 422; missing titles 404; rate limits 429
+with Retry-After; other upstream failures 503. Responses use `Cache-Control:
+no-store`. The fallback proof switches search providers on unavailable/throttled
+or unsupported media searches, preserving source identities and never combining
+conflicting records. Detail queries dispatch by exact source identity. A switched
+search may have different paging coverage; restart at offset zero for fresh results.
+No covers, cached MAL responses, account sync, writes or persistent catalogue
+ingestion are enabled. Public `/v1/capabilities` still reports catalogue and
+tracking as unavailable. The frontend continues to call the FastAPI backend for
+foundation status and has no MAL credentials or direct provider calls.

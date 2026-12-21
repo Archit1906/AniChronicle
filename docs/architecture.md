@@ -70,3 +70,29 @@ kind and source ID. Future catalogue ingestion requires authenticated selection,
 source provenance and explicit ambiguity handling. Missing totals remain null.
 No public business endpoints or production/preview support are enabled by this
 decision. Local-only proof routes are separate from the Phase 3.5 API contract.
+
+## ADR-004 MyAnimeList permission-gated offline adapter (Phase 3.3.1)
+
+MyAnimeList permission and official endpoint details remain PENDING. `Settings`
+rejects MAL live opt-in, permits only the fixed HTTPS v2 origin and stores the
+Client ID as a secret. The provider registry requires explicit test mode and a
+synthetic HTTP transport to select the adapter. The existing Wikidata provider
+remains independently selectable under its approved local-development rules.
+
+The adapter implements the existing `MetadataProvider` protocol and local
+FastAPI proof routes. The canonical candidate contract is extended with optional
+synopsis, partial dates, reported reading counts, genres, authors/studios and
+source popularity/rank. Covers remain null. Source identity uses the provider,
+media kind and numeric ID; same-name candidates are never merged and duplicate
+identities within a page are removed. There are no migrations, persistent
+metadata changes or credential-bearing frontend calls.
+
+The mock client uses a server-side request header, no redirects, bounded response
+size, finite per-attempt timeout, at most two attempts on transient failure and
+serialized rate-limit cooldown with Retry-After. It retains no MAL metadata.
+An injectable mock Wikidata fallback handles unavailable/throttled search and
+unsupported media. Source-specific detail never substitutes another provider's
+identifier. Incomplete results retain their original provenance and null fields.
+Manual title creation and user tracking remain planned as in the earlier ADRs.
+Any live MAL selection requires a new verified permission decision, official
+parameter review and bounded live smoke test using a legitimate registered key.

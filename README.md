@@ -1,8 +1,9 @@
 # AniChronicles
 
 A private anime, manga, manhwa and manhua tracking application. This repository
-contains the **Phase 3.1–3.3 engineering foundation** and a local-only metadata
-provider proof. User accounts, persisted catalogue and tracking UI remain later
+contains the **Phase 3.1–3.3.1 engineering foundation** and a local-only metadata
+provider proof. MyAnimeList permission is PENDING and its adapter runs only with
+synthetic HTTP responses in tests. User accounts, persisted catalogue and tracking UI remain later
 work. No cloud service, paid resource, metadata API or real account is enabled
 by default.
 
@@ -17,6 +18,10 @@ The original architecture proposed two Git repositories; the owner supplied this
 single repository, so we maintain two separately installable workspaces here.
 See [the architecture notes](docs/architecture.md) and
 [implementation status](docs/implementation-status.md).
+
+The [metadata provider decision register](docs/providers/decision-register.md)
+records the current rights and verification evidence. Keep `MAL_API_ENABLED=false`.
+No MyAnimeList credential is required to install or test this repository.
 
 ## Local setup (Windows PowerShell, macOS or Linux)
 
