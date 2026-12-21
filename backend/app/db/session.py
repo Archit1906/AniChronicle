@@ -4,7 +4,7 @@ from functools import lru_cache
 from uuid import UUID
 
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, AsyncSession, create_async_engine
 
 from app.config import settings
 
@@ -16,7 +16,27 @@ def engine() -> AsyncEngine:
         raise RuntimeError("DATABASE_URL is not configured")
     if not url.startswith("postgresql+psycopg://"):
         raise RuntimeError("PostgreSQL with psycopg is required")
-    return create_async_engine(url, pool_pre_ping=True, pool_size=3, max_overflow=2)
+    return create_async_engine(
+        url,
+        pool_pre_ping=True,
+        pool_size=3,
+        max_overflow=2,
+        pool_timeout=5,
+        connect_args={"connect_timeout": 5},
+        hide_parameters=True,
+    )
+
+
+async def runtime_role_is_restricted(connection: AsyncConnection | AsyncSession) -> bool:
+    restricted = await connection.scalar(
+        text("""
+        SELECT current_user = 'ani_app' AND NOT rolsuper AND NOT rolbypassrls
+          AND NOT rolcreaterole AND NOT rolcreatedb AND NOT rolreplication
+          AND NOT pg_has_role(current_user, 'ani_migrator', 'MEMBER')
+        FROM pg_roles WHERE rolname = current_user
+    """)
+    )
+    return restricted is True
 
 
 @asynccontextmanager
@@ -32,14 +52,7 @@ async def owned_transaction(
         raise TypeError("A verified UUID subject is required")
     async with AsyncSession(db_engine or engine(), expire_on_commit=False) as session:
         async with session.begin():
-            restricted = await session.scalar(
-                text("""
-                SELECT current_user = 'ani_app' AND NOT rolsuper AND NOT rolbypassrls
-                  AND NOT pg_has_role(current_user, 'ani_migrator', 'MEMBER')
-                FROM pg_roles WHERE rolname = current_user
-            """)
-            )
-            if restricted is not True:
+            if not await runtime_role_is_restricted(session):
                 raise RuntimeError("Restricted ani_app database role required")
             await session.execute(
                 text("SELECT set_config('ani.user_id', :subject, true)"),
