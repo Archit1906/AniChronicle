@@ -1,4 +1,5 @@
 import { privateHeaders, sameOrigin, type AuthConfig } from "./config.ts";
+import { accountProfile, isRecord, type ErrorEnvelope } from "../contracts/types.ts";
 
 export function gatewayPath(method: string, segments: string[]): string | null {
   if (method === "GET" && segments.length === 1 && segments[0] === "me") return "/v1/me";
@@ -26,7 +27,7 @@ export async function emptyRequestBody(request: Request): Promise<boolean> {
   } catch { return false; }
 }
 
-export function safeError(status: number, id: string, code?: string): Response {
+export function safeError(status: number, id: string, code?: string, retryAfter?: string | null): Response {
   const errors: Record<number, [string, string]> = {
     401: ["UNAUTHENTICATED", "Sign in to continue."],
     403: ["FORBIDDEN", "Request is not permitted."],
@@ -34,14 +35,17 @@ export function safeError(status: number, id: string, code?: string): Response {
     405: ["METHOD_NOT_ALLOWED", "Request method is not permitted."],
     409: ["BOOTSTRAP_REQUIRED", "Create your profile to continue."],
     422: ["INVALID_REQUEST", "Invalid profile request."],
+    429: ["RATE_LIMITED", "Too many requests. Try again later."],
     503: ["SERVICE_UNAVAILABLE", "Profile service is unavailable."],
   };
   if (!(status in errors)) status = 503;
   const [standardCode, message] = errors[status];
   // Only the expected typed bootstrap conflict is acted on by the UI.
   const resultCode = status === 409 && code !== "BOOTSTRAP_REQUIRED" ? "CONFLICT" : standardCode;
-  return Response.json({ error: { code: resultCode, message, request_id: id } },
-    { status, headers: privateHeaders(id) });
+  const body: ErrorEnvelope = { error: { code: resultCode, message, request_id: id, field_errors: null, details: null } };
+  const headers = privateHeaders(id);
+  if ((status === 429 || status === 503) && retryAfter && /^\d{1,6}$/.test(retryAfter)) headers.set("Retry-After", retryAfter);
+  return Response.json(body, { status, headers });
 }
 
 async function readJson(response: Response): Promise<unknown> {
@@ -60,22 +64,6 @@ async function readJson(response: Response): Promise<unknown> {
   return JSON.parse(data + decoder.decode());
 }
 
-function record(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === "object" && !Array.isArray(value);
-}
-
-function profile(value: unknown, subject: string) {
-  if (!record(value) || value.user_id !== subject ||
-      typeof value.display_name !== "string" || typeof value.time_zone !== "string" ||
-      !["system", "light", "dark"].includes(String(value.theme)) ||
-      value.account_state !== "active" || !Number.isSafeInteger(value.revision)) return null;
-  return {
-    user_id: value.user_id, display_name: value.display_name,
-    time_zone: value.time_zone, theme: value.theme,
-    account_state: value.account_state, revision: value.revision,
-  };
-}
-
 export async function forwardProfile(
   config: AuthConfig, path: string, method: string, session: { subject: string; accessToken: string }, id: string,
   fetcher: typeof fetch = fetch,
@@ -90,13 +78,13 @@ export async function forwardProfile(
     if (!response.ok) {
       if (response.status === 409) {
         const value = await readJson(response);
-        const code = record(value) && record(value.error) ? String(value.error.code) : undefined;
+        const code = isRecord(value) && isRecord(value.error) ? String(value.error.code) : undefined;
         return safeError(409, id, code);
       }
       await response.body?.cancel();
-      return safeError(response.status, id);
+      return safeError(response.status, id, undefined, response.headers.get("retry-after"));
     }
-    const value = profile(await readJson(response), session.subject);
+    const value = accountProfile(await readJson(response), session.subject);
     if (!value) return safeError(503, id);
     return Response.json(value, { headers: privateHeaders(id) });
   } catch { return safeError(503, id); }
