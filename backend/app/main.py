@@ -1,3 +1,6 @@
+import asyncio
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -5,10 +8,11 @@ from sqlalchemy import text
 from starlette.exceptions import HTTPException
 
 from app.config import settings
+from app.contracts.body_limit import ProfileBodyLimit
 from app.contracts.common import CONTRACT_VERSION
 from app.contracts.errors import error_response, error_responses, request_id, validation_fields
 from app.contracts.foundation import Capabilities, LiveStatus, ReadyStatus, VersionInfo
-from app.db.session import engine
+from app.db.session import engine, runtime_role_is_restricted
 from app.modules.auth.profiles import router as profile_router
 from app.modules.auth.verification import BoundaryError
 from app.modules.catalogue.providers.base import ProviderError
@@ -22,12 +26,19 @@ settings()
 if settings().app_env in ("local", "test"):
     app.include_router(metadata_router)
 app.include_router(profile_router)
+app.add_middleware(ProfileBodyLimit)
+LOGGER = logging.getLogger(__name__)
 
 
 @app.middleware("http")
 async def contract_headers(request: Request, call_next):
     identifier = request_id(request)
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except Exception:
+        # Do not log exception messages, URLs, body, tokens, SQL or traceback data.
+        LOGGER.error("Unhandled API error request_id=%s", identifier)
+        response = error_response(request, 500)
     response.headers["X-Request-ID"] = str(identifier)
     if request.url.path == "/v1/me" or request.url.path.startswith("/v1/me/"):
         response.headers["Cache-Control"] = "private, no-store"
@@ -78,11 +89,13 @@ async def live() -> LiveStatus:
 )
 async def ready() -> ReadyStatus | JSONResponse:
     try:
-        async with engine().connect() as conn:
-            # Only minimal schema compatibility information is exposed.
-            revision = await conn.scalar(text("SELECT ani.schema_revision()"))
-            if revision == EXPECTED_SCHEMA:
-                return ReadyStatus(status="ready")
+        async with asyncio.timeout(5):
+            async with engine().connect() as conn:
+                # Verify the actual runtime role before reporting schema readiness.
+                if await runtime_role_is_restricted(conn):
+                    revision = await conn.scalar(text("SELECT ani.schema_revision()"))
+                    if revision == EXPECTED_SCHEMA:
+                        return ReadyStatus(status="ready")
     except Exception:
         pass
     return JSONResponse(ReadyStatus(status="not_ready").model_dump(), status_code=503)
