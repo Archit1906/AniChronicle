@@ -18,7 +18,8 @@ export default async function Home() {
         </dl>
         <Link href="/">Refresh status</Link>
       </section>
-      <p>Tracking, sign-in and catalogue features are not enabled in this foundation build.</p>
+      <p><Link href="/login">Sign in or register</Link> · <Link href="/account">Your account</Link></p>
+      <p>Tracking and catalogue features are not enabled in this foundation build.</p>
     </main>
   );
 }
