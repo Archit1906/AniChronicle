@@ -1,7 +1,7 @@
 # AniChronicles
 
 A private anime, manga, manhwa and manhua tracking application. This repository
-contains the **Phase 3.1–3.4 engineering foundation** and a local-only metadata
+contains the **Phase 3.1–3.5 engineering foundation** and a local-only metadata
 provider proof. MyAnimeList permission is PENDING and its adapter runs only with
 synthetic HTTP responses in tests. Phase 3.4 adds verified Supabase authentication,
 private profile bootstrap and a protected account page with an explicit local
@@ -26,6 +26,10 @@ No MyAnimeList credential is required to install or test this repository.
 
 For authentication setup, the reproducible real local Supabase Auth proof, and
 the remaining hosted deployment gates, see [authentication and threat model](docs/security.md).
+
+Phase 3.5 publishes the versioned foundation OpenAPI contract, pins the frontend
+snapshot and generated TypeScript, and defines draft business schemas without
+enabling unfinished routes. See [API contract and Phase 4 handoff](docs/api-contracts.md).
 
 ## Local setup (Windows PowerShell, macOS or Linux)
 
