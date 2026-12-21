@@ -1,0 +1,76 @@
+# AniChronicles
+
+A private anime, manga, manhwa and manhua tracking application. This repository
+contains the tested **Phase 3.1/3.2 engineering foundation** only; user accounts,
+catalogue search and tracking UI will arrive in later phases. No cloud service,
+paid resource, metadata API or real account is enabled.
+
+## Layout
+
+- `frontend/` — independent Next.js / TypeScript / Tailwind workspace.
+- `backend/` — independent FastAPI / SQLAlchemy / PostgreSQL / Alembic workspace.
+- `docs/` — architecture and current implementation status.
+- `.github/workflows/` — independent frontend and backend CI workflows.
+
+The original architecture proposed two Git repositories; the owner supplied this
+single repository, so we maintain two separately installable workspaces here.
+See [the architecture notes](docs/architecture.md) and
+[implementation status](docs/implementation-status.md).
+
+## Local setup (Windows PowerShell, macOS or Linux)
+
+Prerequisites: Git, Docker Desktop (or an equivalent local PostgreSQL 16 setup),
+Python 3.12, uv 0.13.15, Node 24, pnpm 11.25.0. These are development tools,
+not cloud services. The lockfiles record dependencies.
+
+```sh
+git clone https://github.com/Archit1906/AniChronicle.git
+cd AniChronicle
+cd backend
+uv sync --locked
+docker compose up -d --wait
+```
+
+Copy `backend/.env.example` to `backend/.env` (PowerShell:
+`Copy-Item .env.example .env`; bash: `cp .env.example .env`).
+The example passwords are **local-only**. The compose service binds only to
+127.0.0.1. Do not expose it to an external network or use these credentials for
+a hosted database. PostgreSQL initialization runs the bootstrap SQL once on a
+new volume. Do not delete your DB volume to fix an upgrade.
+
+```sh
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload --port 8000
+```
+
+For a proper runtime environment, put only `DATABASE_URL` and `APP_ENV=local`
+in the API process environment; keep migration credentials in a separate
+migration environment. The API config does not consume migration credentials.
+
+In a second terminal, from the cloned repo:
+
+```sh
+cd frontend
+pnpm install --frozen-lockfile
+```
+
+Copy `frontend/.env.example` to `frontend/.env.local`, then:
+
+```sh
+pnpm dev
+```
+
+Open http://localhost:3000. The foundation status page shows the actual backend
+and database readiness, including unavailable states. Backend endpoints:
+http://localhost:8000/health/live, /health/ready, /v1/version, /v1/capabilities.
+Optional local API docs: http://localhost:8000/docs.
+
+For testing, create a disposable local DB as documented in backend/README.md.
+Never seed a real account/database. See [frontend instructions](frontend/README.md)
+and [backend instructions](backend/README.md). No Supabase account required yet.
+
+## Next
+
+Phase 3.3: metadata provider evaluation and adapter contract. Phase 3.4: real
+Supabase Auth verification, hosted schema provisioning and protected routes.
+The current API **blocks preview/production** until the auth gate is complete.
