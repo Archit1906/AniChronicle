@@ -1,11 +1,12 @@
 # AniChronicles
 
 A private anime, manga, manhwa and manhua tracking application. This repository
-contains the **Phase 3.1–3.3.1 engineering foundation** and a local-only metadata
+contains the **Phase 3.1–3.4 engineering foundation** and a local-only metadata
 provider proof. MyAnimeList permission is PENDING and its adapter runs only with
-synthetic HTTP responses in tests. User accounts, persisted catalogue and tracking UI remain later
-work. No cloud service, paid resource, metadata API or real account is enabled
-by default.
+synthetic HTTP responses in tests. Phase 3.4 adds verified Supabase authentication,
+private profile bootstrap and a protected account page with an explicit local
+setup. Catalogue and tracking UI remain later work. Authentication and metadata
+providers are disabled by default.
 
 ## Layout
 
@@ -22,6 +23,9 @@ See [the architecture notes](docs/architecture.md) and
 The [metadata provider decision register](docs/providers/decision-register.md)
 records the current rights and verification evidence. Keep `MAL_API_ENABLED=false`.
 No MyAnimeList credential is required to install or test this repository.
+
+For authentication setup, the reproducible real local Supabase Auth proof, and
+the remaining hosted deployment gates, see [authentication and threat model](docs/security.md).
 
 ## Local setup (Windows PowerShell, macOS or Linux)
 
@@ -69,7 +73,10 @@ pnpm dev
 Open http://localhost:3000. The foundation status page shows the actual backend
 and database readiness, including unavailable states. Backend endpoints:
 http://localhost:8000/health/live, /health/ready, /v1/version, /v1/capabilities.
-Optional local API docs: http://localhost:8000/docs.
+Optional local API docs: http://localhost:8000/docs. Once Auth is configured,
+`/login` and `/account` provide the minimal sign-in and account foundation;
+FastAPI exposes `GET /v1/me` and `POST /v1/me/bootstrap` through the same-origin
+Next.js gateway.
 
 For testing, create a disposable local DB as documented in backend/README.md.
 Never seed a real account/database. See [frontend instructions](frontend/README.md)
