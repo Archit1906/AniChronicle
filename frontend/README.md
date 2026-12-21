@@ -18,3 +18,11 @@ the local session and navigates away from the private page. No user account or
 provider credentials are required for the default foundation build.
 
 Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
+
+Phase 3.5 uses pinned backend snapshots in `contracts/` and generated
+TypeScript in `lib/contracts/`. Run `pnpm contract:generate` after a reviewed
+backend contract export and `pnpm contract:check` to verify digest and generated
+outputs. The account page uses the same-origin typed client in `lib/api-client.ts`.
+For future UI work, use the explicit dev/test fixture service with
+`APP_ENV=local` and `DEV_FIXTURE_MODE=true`; real API failures remain errors.
+See [integration and fixture documentation](../docs/api-contracts.md).
