@@ -17,7 +17,7 @@ class ReadyStatus(Contract):
 class VersionInfo(Contract):
     version: str
     api: Literal["v1"] = "v1"
-    contract_version: Literal["1.0.0"] = "1.0.0"
+    contract_version: Literal["1.0.1"] = "1.0.1"
 
 
 class Capabilities(Contract):
