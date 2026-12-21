@@ -38,7 +38,7 @@ def test_foundation_response_shapes_and_capabilities():
         assert LiveStatus.model_validate(client.get("/health/live").json()).status == "live"
         version = VersionInfo.model_validate(client.get("/v1/version").json())
         assert version.version == "0.1.0" and version.api == "v1"
-        assert version.contract_version == "1.0.0"
+        assert version.contract_version == "1.0.1"
         flags = Capabilities.model_validate(client.get("/v1/capabilities").json())
         assert flags.myanimelist is False
         assert not any(flags.model_dump().values())
