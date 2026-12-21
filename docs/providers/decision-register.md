@@ -63,6 +63,10 @@ Client ID. Reopen the official materials, record explicit tracker, attribution,
 ID retention, cache/expiry, image and release approval requirements, then obtain
 any required permission before enabling a bounded local smoke test.
 
+Phase 3.4 authentication uses Supabase solely for user identity. Its availability
+and profile bootstrap do not depend on metadata providers. The MAL decision
+remains PENDING and its live configuration remains disabled.
+
 Sources attempted (official, inaccessible during review):
 
 - https://myanimelist.net/apiconfig/references/api/v2
