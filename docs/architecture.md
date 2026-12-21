@@ -28,7 +28,7 @@ Local schema uses UUID profiles independent of managed auth; no real auth
 provider is configured until 3.4. Supabase-specific provisioning and auth FK,
 email recovery and step-up must be tested in 3.4. Hosted deployment currently
 fails closed at settings validation. Specified extended tables, domain
-transaction services, account deletion and metadata providers remain later work.
+transaction services and account deletion remain later work.
 
 ## Core ER diagram
 
@@ -58,3 +58,15 @@ are nullable; dates have explicit precision. Runtime event updates/deletes
 are forbidden. Complete progress commands, atomic event/projection updates,
 idempotent result replay and revision conflict logic still belong to Phase 5;
 schema alone does not implement those behaviors.
+
+## ADR-003 Provider boundary (Phase 3.3)
+
+The [provider decision register](providers/decision-register.md) authorizes
+Wikidata's CC0 structured data for bounded local development only. Disabled
+(default), synthetic fixture and opt-in Wikidata adapters implement the same
+normalized protocol and explicit capabilities. No source data is stored in
+PostgreSQL and no account data is transmitted. Identity combines provider, media
+kind and source ID. Future catalogue ingestion requires authenticated selection,
+source provenance and explicit ambiguity handling. Missing totals remain null.
+No public business endpoints or production/preview support are enabled by this
+decision. Local-only proof routes are separate from the Phase 3.5 API contract.

@@ -1,4 +1,4 @@
-# Implementation status — Phase 3.1 / 3.2
+# Implementation status — Phase 3.1 / 3.2 / 3.3
 
 ## Delivered
 - [x] One Git repository with separate independent frontend/backend workspaces
@@ -29,8 +29,24 @@
 - Docker Compose itself was not launched here; actual PostgreSQL 16 binary and
   equivalent bootstrap/migration setup were tested instead.
 
+## Phase 3.3 delivered (21 Dec 2026)
+- [x] [Provider decision and coverage register](providers/decision-register.md),
+  normalized adapter protocol and capability model.
+- [x] Disabled default, original synthetic fixtures, explicit local-only
+  Wikidata opt-in, conservative classification and provenance.
+- [x] Actual bounded live searches/detail retrieval for examples of all
+  four media types; no final-count inference, no covers or source persistence.
+- [x] Mocked error/rate-limit/cooldown, ambiguous identity, cache, pagination,
+  configuration, fixture and development route tests.
+- [x] Local-only proof endpoints, distinct from the future public business API.
+- Local checks: locked dependency sync, Ruff lint and format, mypy and
+  29 non-PostgreSQL tests pass (eight PostgreSQL tests deselected; no schema
+  changes). The previous Phase 3.1/3.2 GitHub Actions frontend/backend workflows
+  succeeded. Current commit CI will report separately. Live upstream rate
+  handling was simulated rather than intentionally stressing the API.
+- No new frontend, database migration, hosted deployment or account provisioning.
+
 ## Not yet implemented or validated
-- Phase 3.3: live metadata provider permission/coverage validation, normalized adapter.
 - Phase 3.4: Supabase Auth, auth.users-linked profile, real two-account auth verification,
   hosted role setup, protected gateway/route flows, hosted deployment.
 - Phase 3.5: published/pinned OpenAPI business contract and generated frontend types.
@@ -38,11 +54,11 @@
 - Core progress service, idempotent replay, sync conflicts, correction/undo,
   CRUD and analytics endpoints remain later work; DB constraints are not those services.
 - UI design pages and advanced data tables remain later phases.
-- No paid or cloud services, real credentials, real account records or live providers used.
-- CI definitions are committed; local checks above are evidence, not a claim that
-  GitHub-hosted CI has already run.
+- No paid or hosted services, real credentials or real account records used;
+  live Wikidata was explicitly enabled only for the local proof.
+- CI definitions are committed; new CI results must be checked for each commit.
 
 ## Next action
-Phase 3.3 provider evaluation with manual/fixture fallback and deny-by-default live
-provider. Continue to 3.4 only using genuine Auth verification. Do not enable
+Phase 3.4 Supabase Auth and threat boundaries; establish real two-account
+auth verification, protected routes and hosted role provisioning. Do not enable
 preview/production while auth is pending.

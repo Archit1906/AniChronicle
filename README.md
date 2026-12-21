@@ -1,9 +1,10 @@
 # AniChronicles
 
 A private anime, manga, manhwa and manhua tracking application. This repository
-contains the tested **Phase 3.1/3.2 engineering foundation** only; user accounts,
-catalogue search and tracking UI will arrive in later phases. No cloud service,
-paid resource, metadata API or real account is enabled.
+contains the **Phase 3.1–3.3 engineering foundation** and a local-only metadata
+provider proof. User accounts, persisted catalogue and tracking UI remain later
+work. No cloud service, paid resource, metadata API or real account is enabled
+by default.
 
 ## Layout
 
@@ -71,6 +72,8 @@ and [backend instructions](backend/README.md). No Supabase account required yet.
 
 ## Next
 
-Phase 3.3: metadata provider evaluation and adapter contract. Phase 3.4: real
+Phase 3.3 provider evaluation is documented in the [decision register](docs/providers/decision-register.md).
+See [backend instructions](backend/README.md#local-metadata-proof-phase-33) for
+explicit opt-in to Wikidata or synthetic fixtures. Phase 3.4 is next: real
 Supabase Auth verification, hosted schema provisioning and protected routes.
 The current API **blocks preview/production** until the auth gate is complete.

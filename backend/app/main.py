@@ -1,15 +1,30 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from app.config import settings
 from app.db.session import engine
+from app.modules.catalogue.providers.base import ProviderError
+from app.modules.catalogue.providers.router import router as metadata_router
 
 VERSION = "0.1.0"
 EXPECTED_SCHEMA = "0004_policies"
 app = FastAPI(title="AniChronicles", version=VERSION)
 # Validate configured safety rules immediately during application import.
 settings()
+if settings().app_env in ("local", "test"):
+    app.include_router(metadata_router)
+
+
+@app.exception_handler(ProviderError)
+async def provider_error(request: Request, exc: ProviderError) -> JSONResponse:
+    headers = {"Retry-After": str(exc.retry_after)} if exc.retry_after is not None else {}
+    headers["Cache-Control"] = "no-store"
+    return JSONResponse(
+        {"error": {"code": exc.code, "message": exc.public_message}},
+        status_code=exc.status_code,
+        headers=headers,
+    )
 
 
 @app.get("/health/live")

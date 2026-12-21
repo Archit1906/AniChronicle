@@ -1,0 +1,116 @@
+# Metadata provider decision register — Phase 3.3
+
+Review date: 21 December 2026. Scope: local engineering proof only, not an
+approved hosted catalogue or full automatic tracker. No paid plan, key,
+scraping, user-account access, imagery, raw dataset retention or AI dependency.
+
+## Decisions
+
+| Candidate | Rights and availability evidence | Coverage expectation | Decision |
+|---|---|---|---|
+| Wikidata | Structured data in main/property namespace CC0; supported Action API; follow Wikimedia request etiquette | Direct, explicitly classified items for all four kinds, uneven metadata and incomplete search | GO — limited local development only |
+| AniList | Published API terms prohibit competing anime/manga trackers | Attractive anime/manga coverage does not override terms | NO-GO unless explicit written authorization changes the decision |
+| Jikan | Maintainer announced shutdown of public API effective 1 October 2026; self-hosting does not establish upstream data rights | Anime/manga; availability and permission insufficient | NO-GO for public service |
+| Kitsu | API documentation exists; tracker use, retention permission and current service coverage not established by this review | Possible anime/manga; other kinds unverified | PENDING, disabled |
+| TMDB | Non-commercial developer API available with attribution and credentials; terms and key needed before integration | Film/TV, not a complete reading catalogue | PENDING, disabled |
+| Manual entries | Owner-created metadata; private by default, no third-party content import | All four types; works without third-party service | Planned fallback, not yet an implemented user flow |
+| Synthetic fixtures | Original fictional data only | Four kinds and edge cases; not real catalogue | GO local/test only, separate explicit flag |
+| None | No external dependency | No remote discovery | Default |
+
+Recheck provider terms and eligible usage before hosting, expanding fields,
+adding a new provider, exporting source data, adding imagery or persisting
+provider content. The owner has not authorized spending or commercial APIs.
+
+### Sources inspected
+
+- Wikidata licensing: https://www.wikidata.org/wiki/Wikidata:Licensing
+- Wikidata developer access: https://www.wikidata.org/wiki/Wikidata:For_developers
+- Action API search/discovery: https://www.mediawiki.org/wiki/API:Search_and_discovery
+- API etiquette: https://www.mediawiki.org/wiki/API:Etiquette
+- Wikimedia User-Agent policy: https://foundation.wikimedia.org/wiki/User-Agent_policy
+- P1113 meaning: https://www.wikidata.org/wiki/Help:P1113
+- AniList API terms: https://docs.anilist.co/guide/terms-of-use
+- Jikan public API shutdown notice: https://github.com/jikan-me/jikan-rest/issues/613
+- Kitsu API docs: https://hummingbird-me.github.io/api-docs/
+- TMDB terms/FAQ: https://developer.themoviedb.org/docs/faq
+
+## Bounded live evidence
+
+One direct batch request returned HTTP 200 and explicit instance-of statements.
+Then the actual Python adapter successfully searched three public example titles
+and retrieved these four distinct details on the review date:
+
+| Query/title | Media kind | Source identity | Direct classification evidence | Reported episodes | Final total |
+|---|---|---|---|---|---|
+| Detective School Q | anime | Q124570859 | Q63952888 | 45 | unknown |
+| Detective School Q | manga | Q143830 | Q21198342 | not applicable | unknown |
+| Solo Leveling | manhwa | Q106588507 | Q74262765 | not applicable | unknown |
+| Star Martial God Technique | manhua | Q141674520 | Q137637896 | not applicable | unknown |
+
+Search also returned Detective School Q Premium manga (Q124574105), and
+Solo Leveling anime (Q112898063) and Beyond the System anime (Q140423750).
+The Solo Leveling results had a continuation offset of 10. The other two
+queries had no continuation. This small probe establishes supported examples,
+NOT recall, completeness, accuracy across the catalogue, or a service SLA.
+The detail lookups used the same provider's cache populated by the live entity
+batch calls. No full raw responses or imagery are retained in Git.
+Actual upstream 429/maxlag was not intentionally triggered; throttling,
+Retry-After, invalid responses and network outages are tested through mocks.
+
+Reproduce once with explicit local live opt-in and
+`uv run python scripts/probe_metadata.py` from backend; ordinary CI uses mocks
+only. Source data can change, so compare identities/fields with current data,
+not a hardcoded historical result. No private notes, account information or
+library history should ever be sent to a provider.
+
+## Technical scope and classification policy
+
+- Search uses supported English entity search; retrieve candidate entities
+  in a bounded batch. Identity is (provider, media kind, source ID), never a
+  title string. A match is a candidate, not a verified/added internal title.
+- Only reviewed direct non-deprecated instance-of (P31) classes are eligible:
+  Q63952888/Q11086742 (TV anime), Q20650540 (anime film), Q113671041 (ONA),
+  Q21198342 (manga series), Q74262765/Q562214 (manhwa series/manhwa),
+  Q137637896/Q754669 (manhua series/manhua). No title or origin inference;
+  records with conflicting recognized classes or formats are rejected. A direct
+  class does not establish universal correctness; manual review remains needed.
+  Broader, unclassified or ambiguous results may be omitted, including seasons,
+  specials, novels or records with unusual classifications.
+- Return label/aliases, short structured description, explicit supported
+  single origin and format, unambiguous year, optional reported episode count,
+  source URL, revision (if supplied), retrieval time and CC0 provenance.
+  No final counts/status are inferred from a reported count; chapter, volume,
+  release date, rating and cover availability remain unknown. No external ID
+  merging, scraping, image hotlinking, schedules, recommendations or ingestion.
+- Bounded search query 2–120 characters, limit 1–10, offset 0–40; filtering
+  follows search and may result in an empty intermediate page. Preserve a
+  valid continuation within the bound. Search is intentionally partial.
+- Fixed HTTPS API endpoint, descriptive User-Agent, maxlag=5, serialized
+  requests paced at least one second apart in each process, total request
+  timeout 12 seconds, no redirects or automatic retry, decoded response limit
+  2 MB. Cooldown with jitter/backoff and Retry-After on failures. Use a single
+  local worker; process-local pacing/caches are not a distributed rate limiter.
+  Do not intentionally trigger upstream throttling or batch scrape.
+- Normalized in-memory cache 5-minute TTL, at most 128 entries each for search
+  and detail; hashed search keys; no raw response or DB cache, no persistence.
+  Run dev server bound to loopback with access logging disabled for live search
+  to avoid retaining query text in access logs.
+- Unsupported operations return explicit 501, disabled search/detail return
+  503, missing matches 404, throttling 429 and retry header. No fake empty list
+  for unsupported data. Readiness continues to depend on core DB/schema only.
+
+## Fallback and next gate
+
+Continue fixtures/disabled-provider development; future private manual title
+creation requires verified auth, explicit media type, user-owned internal
+identity, optional unknown totals/precision and independent chapter/episode/
+volume labels. Never silently merge on name or change user progress after a
+provider correction. Offline/manual tracking, ingestion, user-facing catalogue,
+provider selection UI and release calendar remain future implementations.
+
+The local dev proof routes are not the public catalogue contract. Public
+/v1/capabilities remains false for catalogue/tracking/auth. Disable live
+provider by switching METADATA_PROVIDER=none and METADATA_LIVE_ENABLED=false.
+Preview/production remains blocked until Phase 3.4 has real verified Supabase
+auth, tenant isolation and deployment safety proof; hosting the provider also
+requires a separate permission, capacity and privacy review.
