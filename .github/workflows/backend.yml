@@ -1,9 +1,9 @@
 name: Backend foundation
 on:
   push:
-    paths: ['backend/**', '.github/workflows/backend.yml']
+    paths: ['backend/**', 'frontend/contracts/**', '.github/workflows/backend.yml']
   pull_request:
-    paths: ['backend/**', '.github/workflows/backend.yml']
+    paths: ['backend/**', 'frontend/contracts/**', '.github/workflows/backend.yml']
 permissions:
   contents: read
 jobs:
@@ -42,6 +42,7 @@ jobs:
       - run: uv run ruff check app migrations scripts tests
       - run: uv run ruff format --check app migrations scripts tests
       - run: uv run mypy app
+      - run: uv run python -m scripts.export_contract --check --pin-frontend ../frontend/contracts
       - name: Provision restricted test roles
         run: |
           uv run python - <<'PY'
