@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { fixtureMode } from "./lib/fixture-mode.ts";
+fixtureMode();
 const config: NextConfig = {
   poweredByHeader: false, reactStrictMode: true,
   async headers() {
