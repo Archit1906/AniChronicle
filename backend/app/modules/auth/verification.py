@@ -11,7 +11,8 @@ from uuid import UUID
 import httpx
 import jwt
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
-from fastapi import Depends, Request
+from fastapi import Depends, Request, Security
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt.types import Options
 
 from app.config import Settings, settings
@@ -224,9 +225,15 @@ def get_verifier() -> SupabaseVerifier:
     return SupabaseVerifier(config)
 
 
-async def authenticated_user(request: Request) -> AuthenticatedUser:
+bearer_scheme = HTTPBearer(auto_error=False, scheme_name="SupabaseBearer", bearerFormat="JWT")
+
+
+async def authenticated_user(
+    request: Request,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Security(bearer_scheme)],
+) -> AuthenticatedUser:
     values = request.headers.getlist("authorization")
-    if len(values) != 1:
+    if credentials is None or len(values) != 1:
         raise unauthenticated()
     parts = values[0].split()
     if len(parts) != 2 or parts[0].lower() != "bearer":
