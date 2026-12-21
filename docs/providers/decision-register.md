@@ -9,6 +9,7 @@ scraping, user-account access, imagery, raw dataset retention or AI dependency.
 | Candidate | Rights and availability evidence | Coverage expectation | Decision |
 |---|---|---|---|
 | Wikidata | Structured data in main/property namespace CC0; supported Action API; follow Wikimedia request etiquette | Direct, explicitly classified items for all four kinds, uneven metadata and incomplete search | GO — limited local development only |
+| MyAnimeList | Official v2 reference and API agreement were inaccessible during Phase 3.3.1 review; secondary client documentation supports a provisional offline contract only | Potential anime/manga search and detail | PENDING — live disabled; original synthetic responses only |
 | AniList | Published API terms prohibit competing anime/manga trackers | Attractive anime/manga coverage does not override terms | NO-GO unless explicit written authorization changes the decision |
 | Jikan | Maintainer announced shutdown of public API effective 1 October 2026; self-hosting does not establish upstream data rights | Anime/manga; availability and permission insufficient | NO-GO for public service |
 | Kitsu | API documentation exists; tracker use, retention permission and current service coverage not established by this review | Possible anime/manga; other kinds unverified | PENDING, disabled |
@@ -33,6 +34,48 @@ provider content. The owner has not authorized spending or commercial APIs.
 - Jikan public API shutdown notice: https://github.com/jikan-me/jikan-rest/issues/613
 - Kitsu API docs: https://hummingbird-me.github.io/api-docs/
 - TMDB terms/FAQ: https://developer.themoviedb.org/docs/faq
+
+## MyAnimeList permission review — Phase 3.3.1
+
+Review date: 21 December 2026. Both the official API reference and developer
+agreement could not be opened by the research tool. The agreement's effective
+terms and any release-approval process could therefore not be verified.
+Secondary technical documentation describes GET `/anime`, `/anime/{id}`,
+`/manga`, `/manga/{id}`, the Client ID header, `q`, `limit`, `offset`, and `fields`.
+These inform synthetic fixtures only; actual endpoint behavior, allowed fields,
+classification and rights require verification against official materials.
+
+| Intended usage | Verified permission | Decision/restriction |
+|---|---|---|
+| Retrieve/display anime and manga metadata | Unverified | Synthetic fixtures only |
+| Independent personal tracking lists | Unverified | No MAL dependency in tracking or account flows |
+| Store external identifiers | Unverified | Transient synthetic identities only; no database import |
+| Cache metadata | Unverified | Zero MAL retention/cache; no raw payload persistence |
+| Display cover images/artwork | Unverified | No image requests or references returned |
+| Attribute metadata | Requirements unverified | Synthetic provenance explicitly labeled; live attribution pending |
+
+**Decision: PENDING.** `MAL_API_ENABLED=false` is mandatory at runtime, and
+switching it to true fails configuration validation. Test-only HTTP mocks use
+fictional data and Client IDs. No live requests, credentials, cached MAL records,
+imagery, OAuth or write operations were used. Approved existing Wikidata opt-in
+is unchanged. Do not infer permission from technical access or possession of a
+Client ID. Reopen the official materials, record explicit tracker, attribution,
+ID retention, cache/expiry, image and release approval requirements, then obtain
+any required permission before enabling a bounded local smoke test.
+
+Phase 3.4 authentication uses Supabase solely for user identity. Its availability
+and profile bootstrap do not depend on metadata providers. The MAL decision
+remains PENDING and its live configuration remains disabled.
+
+Sources attempted (official, inaccessible during review):
+
+- https://myanimelist.net/apiconfig/references/api/v2
+- https://myanimelist.net/apiconfig/agreement
+
+Secondary technical reference (not evidence of licensing permission):
+
+- https://github.com/nstratos/go-myanimelist/blob/main/mal/doc.go
+- https://github.com/patmendoza330/animelistextract
 
 ## Bounded live evidence
 

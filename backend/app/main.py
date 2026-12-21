@@ -1,9 +1,14 @@
+from uuid import UUID, uuid4
+
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from app.config import settings
 from app.db.session import engine
+from app.modules.auth.profiles import router as profile_router
+from app.modules.auth.verification import BoundaryError
 from app.modules.catalogue.providers.base import ProviderError
 from app.modules.catalogue.providers.router import router as metadata_router
 
@@ -14,6 +19,46 @@ app = FastAPI(title="AniChronicles", version=VERSION)
 settings()
 if settings().app_env in ("local", "test"):
     app.include_router(metadata_router)
+app.include_router(profile_router)
+
+
+def request_id(request: Request) -> str:
+    try:
+        return str(UUID(request.headers.get("x-request-id", "")))
+    except ValueError:
+        return str(uuid4())
+
+
+@app.middleware("http")
+async def private_profile_responses(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path == "/v1/me" or request.url.path.startswith("/v1/me/"):
+        response.headers["Cache-Control"] = "private, no-store"
+        response.headers["X-Request-ID"] = getattr(request.state, "request_id", request_id(request))
+    return response
+
+
+@app.exception_handler(BoundaryError)
+async def boundary_error(request: Request, exc: BoundaryError) -> JSONResponse:
+    identifier = request_id(request)
+    request.state.request_id = identifier
+    headers = {"WWW-Authenticate": "Bearer"} if exc.status == 401 else {}
+    return JSONResponse(
+        {"error": {"code": exc.code, "message": exc.message, "request_id": identifier}},
+        status_code=exc.status,
+        headers=headers,
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def safe_validation_error(request: Request, exc: RequestValidationError):
+    if request.url.path == "/v1/me" or request.url.path.startswith("/v1/me/"):
+        return await boundary_error(
+            request, BoundaryError(422, "INVALID_REQUEST", "Invalid profile request.")
+        )
+    from fastapi.exception_handlers import request_validation_exception_handler
+
+    return await request_validation_exception_handler(request, exc)
 
 
 @app.exception_handler(ProviderError)
@@ -55,7 +100,7 @@ async def version() -> dict[str, str]:
 @app.get("/v1/capabilities")
 async def capabilities() -> dict[str, bool]:
     return {
-        "authentication": False,
+        "authentication": settings().auth_enabled,
         "catalogue": False,
         "manual_tracking": False,
         "library": False,

@@ -4,11 +4,14 @@ Python 3.12 / uv 0.13.15. Install `uv sync --locked`. Start local PostgreSQL wit
 `docker compose up -d --wait`, copy .env.example to .env, run
 `uv run alembic upgrade head`. The migration role is separate from the
 restricted application role. Do not apply the local bootstrap SQL to Supabase.
-Auth provisioning, including the foreign key/link to auth.users, is Phase 3.4.
+Phase 3.4 implements verified Supabase identity, private profile bootstrap and
+an Auth-user foreign key provisioning step for a database containing auth.users.
+See [the local real Auth proof instructions](../docs/security.md).
 
-Run `uv run uvicorn app.main:app --reload --port 8000`. No private domain
-endpoints are enabled; the transaction helper requires a verified UUID subject
-provided by future auth code, never a user-supplied body/header.
+Run `uv run python -m scripts.run_api --port 8000` for a loopback API with a
+psycopg-compatible event loop on Windows and Linux. The two private profile
+endpoints require a verified UUID subject obtained from Supabase Auth. The
+transaction helper checks the restricted database role and sets local scope.
 
 ## Tests
 ```sh
@@ -28,11 +31,16 @@ it seeds fictional accounts/titles. The integration tests roll back their
 own writes; fixture installation is idempotent. CI uses an isolated service
 database. Never run fixtures against production or real user records.
 
+Set `TEST_ADMIN_DATABASE_URL` only for the disposable unauthorized-role probe.
+On Windows run the full async PostgreSQL suite with the psycopg-compatible
+selector loop: `uv run python -c "import asyncio, pytest; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); raise SystemExit(pytest.main(['-q']))"`.
+
 Settings in .env are for convenience locally. Keep MIGRATION_DATABASE_URL
 outside the API runtime environment in a deployed system. Never commit .env.
 Migrations are forward-only; back up and rehearse restore before structural
 changes. Do not rerun generation or edit an already-shared applied revision.
-Hosted role creation, auth/RLS provisioning and real account tests remain pending.
+The real local Supabase proof is documented in `docs/security.md`; a hosted
+project and managed deployment credentials are still pending.
 
 
 ## Local metadata proof (Phase 3.3)
@@ -70,3 +78,49 @@ totals and relations. A live provider is never selected in test/preview/prod.
 To disable, stop the API and set METADATA_PROVIDER=none, METADATA_LIVE_ENABLED=false,
 DEV_FIXTURE_MODE=false; restart. No migration or DB reseed is required for 3.3.
 The current frontend remains the Phase 3 foundation status page.
+
+## MyAnimeList offline proof (Phase 3.3.1)
+
+Permission is PENDING. Normal API startup never constructs a MyAnimeList network
+client. `METADATA_PROVIDER=myanimelist` with live flags disabled resolves to the
+disabled provider. Existing explicitly selected Wikidata and fixture modes continue
+to work. In tests, the registry accepts an explicitly injected `httpx.MockTransport`
+with APP_ENV=test and DEV_FIXTURE_MODE=true; optional mocked Wikidata demonstrates
+fallback. No real Client ID is needed.
+
+| Backend variable | Default | Effect |
+|---|---|---|
+| `MAL_CLIENT_ID` | empty | Secret Client ID, server-side read header only; use a fictional value in tests |
+| `MAL_API_ENABLED` | `false` | `true` fails startup while permission is PENDING |
+| `MAL_API_BASE_URL` | `https://api.myanimelist.net/v2` | Exact fixed HTTPS origin and version; other values fail validation |
+| `MAL_REQUEST_TIMEOUT_SECONDS` | `8` | Per-attempt timeout, greater than zero and at most 15 seconds |
+
+Keep these settings in backend `.env` or the backend process environment. Run
+`uv run python -m pytest -q tests/test_myanimelist.py` for the offline proof.
+Never put the identifier in `frontend/.env.local`, request query strings or logs.
+
+### Development API contract
+
+The existing `/v1/dev/metadata/provider`, `/search` and
+`/titles/{provider}/{media_type}/{source_id}` routes accept the normalized
+MyAnimeList identity in the mock-backed tests (`myanimelist/anime/42` or
+`myanimelist/manga/42`). Search keeps the existing `q`, `media_type`, `limit`
+(1–10) and `offset` (0–40) bounds. With no media type, the adapter allocates
+alternating result slots to anime and manga; sparse pages can continue. Only a
+positive numeric MAL ID is accepted for detail. Reading records explicitly
+classified as non-manga formats are excluded. Known counts are reported separately
+from final totals, which require completed status. Unknown data remains nullable.
+New optional normalized fields include synopsis, partial ISO start/end dates,
+genres, studios/authors, source popularity/rank and reported reading counts.
+
+The synthetic adapter declares search/detail only. Units, relations and release
+lists return 501; invalid identities 422; missing titles 404; rate limits 429
+with Retry-After; other upstream failures 503. Responses use `Cache-Control:
+no-store`. The fallback proof switches search providers on unavailable/throttled
+or unsupported media searches, preserving source identities and never combining
+conflicting records. Detail queries dispatch by exact source identity. A switched
+search may have different paging coverage; restart at offset zero for fresh results.
+No covers, cached MAL responses, account sync, writes or persistent catalogue
+ingestion are enabled. Public `/v1/capabilities` still reports catalogue and
+tracking as unavailable. The frontend continues to call the FastAPI backend for
+foundation status and has no MAL credentials or direct provider calls.

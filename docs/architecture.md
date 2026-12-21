@@ -24,10 +24,10 @@ The runtime credential is trusted solely by our backend, not client-exposed;
 RLS is defense in depth, not JWT verification. Schema version readiness is
 exposed by a restricted function without exposing the migration schema.
 
-Local schema uses UUID profiles independent of managed auth; no real auth
-provider is configured until 3.4. Supabase-specific provisioning and auth FK,
-email recovery and step-up must be tested in 3.4. Hosted deployment currently
-fails closed at settings validation. Specified extended tables, domain
+Plain local PostgreSQL fixtures use UUID profiles independent of managed auth.
+Phase 3.4 adds explicit Auth-user FK provisioning in an actual Supabase Auth
+database and verified identity before private profile operations. Hosted
+deployment fails closed at settings validation. Specified extended tables, domain
 transaction services and account deletion remain later work.
 
 ## Core ER diagram
@@ -70,3 +70,52 @@ kind and source ID. Future catalogue ingestion requires authenticated selection,
 source provenance and explicit ambiguity handling. Missing totals remain null.
 No public business endpoints or production/preview support are enabled by this
 decision. Local-only proof routes are separate from the Phase 3.5 API contract.
+
+## ADR-004 MyAnimeList permission-gated offline adapter (Phase 3.3.1)
+
+MyAnimeList permission and official endpoint details remain PENDING. `Settings`
+rejects MAL live opt-in, permits only the fixed HTTPS v2 origin and stores the
+Client ID as a secret. The provider registry requires explicit test mode and a
+synthetic HTTP transport to select the adapter. The existing Wikidata provider
+remains independently selectable under its approved local-development rules.
+
+The adapter implements the existing `MetadataProvider` protocol and local
+FastAPI proof routes. The canonical candidate contract is extended with optional
+synopsis, partial dates, reported reading counts, genres, authors/studios and
+source popularity/rank. Covers remain null. Source identity uses the provider,
+media kind and numeric ID; same-name candidates are never merged and duplicate
+identities within a page are removed. There are no migrations, persistent
+metadata changes or credential-bearing frontend calls.
+
+The mock client uses a server-side request header, no redirects, bounded response
+size, finite per-attempt timeout, at most two attempts on transient failure and
+serialized rate-limit cooldown with Retry-After. It retains no MAL metadata.
+An injectable mock Wikidata fallback handles unavailable/throttled search and
+unsupported media. Source-specific detail never substitutes another provider's
+identifier. Incomplete results retain their original provenance and null fields.
+Manual title creation and user tracking remain planned as in the earlier ADRs.
+Any live MAL selection requires a new verified permission decision, official
+parameter review and bounded live smoke test using a legitimate registered key.
+
+## ADR-005 Verified identity and private same-origin gateway (Phase 3.4)
+
+Supabase Auth is the sole issuer of user sessions. The FastAPI verifier binds
+asymmetric JWT verification to the configured project issuer and audience,
+allowlisted algorithms and bounded JWKS cache. Legacy HS256 is supported only
+against local Auth through its server-side user verification endpoint. Private
+database operations derive their UUID from verified claims, assert the actual
+runtime role and use the existing transaction-local RLS scope. The `profiles`
+primary key and PostgreSQL `ON CONFLICT DO NOTHING` make bootstrap concurrent-safe.
+
+The existing migration chain remains frozen. A separate managed Auth linking
+SQL step validates the FK to `auth.users(id)` and removes direct domain access
+for Supabase API roles. This step runs only in a database that contains Auth.
+The plain disposable PostgreSQL fixture database keeps its original schema.
+
+Next.js 16 uses `proxy.ts` and official Supabase SSR cookie handling. The minimal
+account route verifies user identity, and the gateway separately checks the
+session before forwarding the access token to two explicit FastAPI routes. The
+backend verifies the token independently. The same-origin unsafe-method checks,
+safe redirects, timeout, correlation ID and private no-store behavior apply
+before domain responses reach the browser. Metadata provider availability is
+independent of identity. See [security and local verification](security.md).

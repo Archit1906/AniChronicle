@@ -32,6 +32,15 @@ async def owned_transaction(
         raise TypeError("A verified UUID subject is required")
     async with AsyncSession(db_engine or engine(), expire_on_commit=False) as session:
         async with session.begin():
+            restricted = await session.scalar(
+                text("""
+                SELECT current_user = 'ani_app' AND NOT rolsuper AND NOT rolbypassrls
+                  AND NOT pg_has_role(current_user, 'ani_migrator', 'MEMBER')
+                FROM pg_roles WHERE rolname = current_user
+            """)
+            )
+            if restricted is not True:
+                raise RuntimeError("Restricted ani_app database role required")
             await session.execute(
                 text("SELECT set_config('ani.user_id', :subject, true)"),
                 {"subject": str(verified_subject)},
