@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import { ApiClientError, fetchOrBootstrapProfile } from "../../lib/api-client";
+import type { AccountProfile } from "../../lib/contracts/types";
 
-type Profile = { display_name: string; time_zone: string; theme: string };
-type State = { status: "loading" } | { status: "error" } | { status: "ready"; profile: Profile };
+type State = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; profile: AccountProfile };
 
 export default function ProfileFoundation() {
   const [state, setState] = useState<State>({ status: "loading" });
@@ -13,21 +14,16 @@ export default function ProfileFoundation() {
     window.addEventListener("pageshow", checkRestoredPage);
     async function load() {
       try {
-        let response = await fetch("/api/v1/me", { cache: "no-store", signal: controller.signal });
-        if (response.status === 409 && (await response.json()).error?.code === "BOOTSTRAP_REQUIRED") {
-          response = await fetch("/api/v1/me/bootstrap", {
-            method: "POST", headers: { "X-Ani-CSRF": "1" }, cache: "no-store", signal: controller.signal,
-          });
-        }
-        if (!response.ok) throw new Error("Profile unavailable");
-        const profile: Profile = await response.json();
+        const profile = await fetchOrBootstrapProfile({ signal: controller.signal });
         if (!controller.signal.aborted) setState({ status: "ready", profile });
-      } catch { if (!controller.signal.aborted) setState({ status: "error" }); }
+      } catch (error) {
+        if (!controller.signal.aborted) setState({ status: "error", message: error instanceof ApiClientError ? error.message : "Unable to load your profile." });
+      }
     }
     void load();
     return () => { controller.abort(); window.removeEventListener("pageshow", checkRestoredPage); };
   }, [attempt]);
   if (state.status === "loading") return <p role="status">Loading your profile…</p>;
-  if (state.status === "error") return <div role="alert"><p>Unable to load your profile.</p><button onClick={() => { setState({ status: "loading" }); setAttempt(n => n + 1); }}>Retry</button></div>;
+  if (state.status === "error") return <div role="alert"><p>{state.message}</p><button onClick={() => { setState({ status: "loading" }); setAttempt(n => n + 1); }}>Retry</button></div>;
   return <dl><dt>Display name</dt><dd>{state.profile.display_name}</dd><dt>Time zone</dt><dd>{state.profile.time_zone}</dd><dt>Theme</dt><dd>{state.profile.theme}</dd></dl>;
 }

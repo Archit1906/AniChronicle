@@ -1,0 +1,118 @@
+/** Typed same-origin client for actual gateway endpoints only. */
+
+import { accountProfile, isRecord, isUuid, type AccountProfile, type ApiError } from "./contracts/types.ts";
+import { readBoundedBody } from "./bounded-body.ts";
+
+export type ApiFailureKind = "authentication" | "permission" | "validation" | "conflict" | "rate-limit" | "unavailable" | "request" | "network" | "invalid-response";
+const messages: Record<ApiFailureKind, string> = {
+  authentication: "Sign in to continue.",
+  permission: "Request is not permitted.",
+  validation: "Check the request and try again.",
+  conflict: "The request conflicts with the current resource state.",
+  "rate-limit": "Too many requests. Try again later.",
+  unavailable: "The service is temporarily unavailable.",
+  request: "The request failed.",
+  network: "Could not contact the service.",
+  "invalid-response": "The service returned an unexpected response.",
+};
+
+function kind(status: number): ApiFailureKind {
+  if (status === 401) return "authentication";
+  if (status === 403) return "permission";
+  if (status === 422 || status === 400 || status === 413) return "validation";
+  if (status === 409) return "conflict";
+  if (status === 429) return "rate-limit";
+  if (status >= 500 || status === 408) return "unavailable";
+  return "request";
+}
+
+export class ApiClientError extends Error {
+  readonly kind: ApiFailureKind;
+  readonly status: number;
+  readonly error: ApiError;
+  readonly retryAfter: number | null;
+  constructor(
+    kind: ApiFailureKind,
+    status: number,
+    error: ApiError,
+    retryAfter: number | null = null,
+  ) {
+    super(messages[kind]);
+    this.name = "ApiClientError";
+    this.kind = kind;
+    this.status = status;
+    this.error = error;
+    this.retryAfter = retryAfter;
+  }
+}
+
+function safeCode(value: unknown): value is string {
+  return typeof value === "string" && /^[A-Z0-9_]{1,80}$/.test(value);
+}
+
+function errorFrom(value: unknown, status: number, id: string): ApiError {
+  const raw = isRecord(value) && isRecord(value.error) ? value.error : {};
+  const field_errors = Array.isArray(raw.field_errors) ? raw.field_errors.slice(0, 20).flatMap(field => {
+    if (!isRecord(field) || typeof field.field !== "string" || typeof field.code !== "string" ||
+        !/^[a-zA-Z_0-9.]{1,200}$/.test(field.field) || !/^[a-z_0-9]{1,80}$/.test(field.code)) return [];
+    return [{ field: field.field, code: field.code, message: "Invalid field." }];
+  }) : null;
+  const details = raw.details;
+  const conflict = isRecord(details) && typeof details.resource_type === "string" &&
+    /^[a-z_]{1,80}$/.test(details.resource_type) &&
+    typeof details.expected_revision === "number" && Number.isSafeInteger(details.expected_revision) && details.expected_revision > 0 &&
+    typeof details.current_revision === "number" && Number.isSafeInteger(details.current_revision) && details.current_revision > 0 &&
+    (details.retry_mode === "review" || details.retry_mode === "refresh")
+    ? { resource_type: details.resource_type, expected_revision: details.expected_revision,
+      current_revision: details.current_revision, retry_mode: details.retry_mode as "review" | "refresh" } : null;
+  return {
+    code: safeCode(raw.code) ? raw.code : "REQUEST_FAILED",
+    message: messages[kind(status)], request_id: id, field_errors, details: conflict,
+  };
+}
+
+export type ApiOptions = { signal?: AbortSignal; timeoutMs?: number; fetcher?: typeof fetch };
+async function profileRequest(method: "GET" | "POST", options: ApiOptions): Promise<AccountProfile> {
+  const id = crypto.randomUUID();
+  const signal = AbortSignal.any([AbortSignal.timeout(options.timeoutMs ?? 8000), ...(options.signal ? [options.signal] : [])]);
+  const path = method === "GET" ? "/api/v1/me" : "/api/v1/me/bootstrap";
+  const headers: Record<string, string> = { Accept: "application/json", "X-Request-ID": id };
+  if (method === "POST") headers["X-Ani-CSRF"] = "1";
+  let response: Response;
+  try {
+    response = await (options.fetcher ?? fetch)(path, { method, headers, cache: "no-store", credentials: "same-origin", redirect: "error", signal });
+  } catch (error) {
+    if (options.signal?.aborted) throw error;
+    throw new ApiClientError("network", 0, { code: "NETWORK_ERROR", message: messages.network, request_id: id, field_errors: null, details: null });
+  }
+  const returnedId = response.headers.get("x-request-id");
+  const requestId = isUuid(returnedId) ? returnedId : id;
+  let data: unknown;
+  try {
+    const content = await readBoundedBody(response.body, 65536, options.timeoutMs ?? 8000);
+    data = content === null ? null : JSON.parse(content);
+  } catch { data = null; }
+  if (options.signal?.aborted) throw options.signal.reason;
+  if (!response.ok) {
+    const retry = response.headers.get("retry-after");
+    const retryAfter = retry !== null && /^\d{1,6}$/.test(retry) ? Number(retry) : null;
+    throw new ApiClientError(kind(response.status), response.status, errorFrom(data, response.status, requestId), retryAfter);
+  }
+  const profile = accountProfile(data);
+  if (!profile) throw new ApiClientError("invalid-response", response.status, { code: "INVALID_RESPONSE", message: messages["invalid-response"], request_id: requestId, field_errors: null, details: null });
+  return profile;
+}
+
+export const apiClient = {
+  getMe: (options: ApiOptions = {}) => profileRequest("GET", options),
+  bootstrapMe: (options: ApiOptions = {}) => profileRequest("POST", options),
+};
+
+export async function fetchOrBootstrapProfile(options: ApiOptions = {}): Promise<AccountProfile> {
+  try { return await apiClient.getMe(options); }
+  catch (error) {
+    if (error instanceof ApiClientError && error.status === 409 && error.error.code === "BOOTSTRAP_REQUIRED")
+      return await apiClient.bootstrapMe(options);
+    throw error;
+  }
+}

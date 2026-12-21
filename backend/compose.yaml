@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: local_admin_password
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${ANICHRONICLES_DB_PORT:-5432}:5432"
     volumes:
       - ani_pg_data:/var/lib/postgresql/data
       - ./sql/bootstrap-local.sql:/docker-entrypoint-initdb.d/00-bootstrap.sql:ro

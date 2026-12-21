@@ -1,12 +1,18 @@
-from uuid import UUID, uuid4
+import asyncio
+import logging
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
+from starlette.exceptions import HTTPException
 
 from app.config import settings
-from app.db.session import engine
+from app.contracts.body_limit import ProfileBodyLimit
+from app.contracts.common import CONTRACT_VERSION
+from app.contracts.errors import error_response, error_responses, request_id, validation_fields
+from app.contracts.foundation import Capabilities, LiveStatus, ReadyStatus, VersionInfo
+from app.db.session import engine, runtime_role_is_restricted
 from app.modules.auth.profiles import router as profile_router
 from app.modules.auth.verification import BoundaryError
 from app.modules.catalogue.providers.base import ProviderError
@@ -14,97 +20,92 @@ from app.modules.catalogue.providers.router import router as metadata_router
 
 VERSION = "0.1.0"
 EXPECTED_SCHEMA = "0004_policies"
-app = FastAPI(title="AniChronicles", version=VERSION)
+app = FastAPI(title="AniChronicles", version=CONTRACT_VERSION)
 # Validate configured safety rules immediately during application import.
 settings()
 if settings().app_env in ("local", "test"):
     app.include_router(metadata_router)
 app.include_router(profile_router)
-
-
-def request_id(request: Request) -> str:
-    try:
-        return str(UUID(request.headers.get("x-request-id", "")))
-    except ValueError:
-        return str(uuid4())
+app.add_middleware(ProfileBodyLimit)
+LOGGER = logging.getLogger(__name__)
 
 
 @app.middleware("http")
-async def private_profile_responses(request: Request, call_next):
-    response = await call_next(request)
+async def contract_headers(request: Request, call_next):
+    identifier = request_id(request)
+    try:
+        response = await call_next(request)
+    except Exception:
+        # Do not log exception messages, URLs, body, tokens, SQL or traceback data.
+        LOGGER.error("Unhandled API error request_id=%s", identifier)
+        response = error_response(request, 500)
+    response.headers["X-Request-ID"] = str(identifier)
     if request.url.path == "/v1/me" or request.url.path.startswith("/v1/me/"):
         response.headers["Cache-Control"] = "private, no-store"
-        response.headers["X-Request-ID"] = getattr(request.state, "request_id", request_id(request))
     return response
 
 
 @app.exception_handler(BoundaryError)
 async def boundary_error(request: Request, exc: BoundaryError) -> JSONResponse:
-    identifier = request_id(request)
-    request.state.request_id = identifier
-    headers = {"WWW-Authenticate": "Bearer"} if exc.status == 401 else {}
-    return JSONResponse(
-        {"error": {"code": exc.code, "message": exc.message, "request_id": identifier}},
-        status_code=exc.status,
-        headers=headers,
-    )
+    return error_response(request, exc.status, exc.code, exc.message)
 
 
 @app.exception_handler(RequestValidationError)
 async def safe_validation_error(request: Request, exc: RequestValidationError):
-    if request.url.path == "/v1/me" or request.url.path.startswith("/v1/me/"):
-        return await boundary_error(
-            request, BoundaryError(422, "INVALID_REQUEST", "Invalid profile request.")
-        )
-    from fastapi.exception_handlers import request_validation_exception_handler
-
-    return await request_validation_exception_handler(request, exc)
+    return error_response(request, 422, field_errors=validation_fields(list(exc.errors())))
 
 
 @app.exception_handler(ProviderError)
 async def provider_error(request: Request, exc: ProviderError) -> JSONResponse:
-    headers = {"Retry-After": str(exc.retry_after)} if exc.retry_after is not None else {}
-    headers["Cache-Control"] = "no-store"
-    return JSONResponse(
-        {"error": {"code": exc.code, "message": exc.public_message}},
-        status_code=exc.status_code,
-        headers=headers,
+    return error_response(
+        request, exc.status_code, exc.code, exc.public_message, retry_after=exc.retry_after
     )
 
 
+@app.exception_handler(HTTPException)
+async def safe_http_error(request: Request, exc: HTTPException) -> JSONResponse:
+    response = error_response(request, exc.status_code)
+    if exc.status_code == 405 and exc.headers and "Allow" in exc.headers:
+        response.headers["Allow"] = exc.headers["Allow"]
+    return response
+
+
+@app.exception_handler(Exception)
+async def unexpected_error(request: Request, exc: Exception) -> JSONResponse:
+    return error_response(request, 500)
+
+
 @app.get("/health/live")
-async def live() -> dict[str, str]:
-    return {"status": "live"}
+async def live() -> LiveStatus:
+    return LiveStatus()
 
 
-@app.get("/health/ready")
-async def ready() -> JSONResponse:
+@app.get(
+    "/health/ready",
+    response_model=ReadyStatus,
+    responses={
+        503: {"model": ReadyStatus, "description": "Database unavailable or schema incompatible."}
+    },
+)
+async def ready() -> ReadyStatus | JSONResponse:
     try:
-        async with engine().connect() as conn:
-            # Minimal metadata access through a public-schema-independent
-            # restricted SECURITY DEFINER function, with no private data exposed.
-            revision = await conn.scalar(text("SELECT ani.schema_revision()"))
-            if revision != EXPECTED_SCHEMA:
-                return JSONResponse({"status": "not_ready"}, status_code=503)
-        return JSONResponse({"status": "ready"})
+        async with asyncio.timeout(5):
+            async with engine().connect() as conn:
+                # Verify the actual runtime role before reporting schema readiness.
+                if await runtime_role_is_restricted(conn):
+                    revision = await conn.scalar(text("SELECT ani.schema_revision()"))
+                    if revision == EXPECTED_SCHEMA:
+                        return ReadyStatus(status="ready")
     except Exception:
-        # Never send DB details or secrets to the client.
-        return JSONResponse({"status": "not_ready"}, status_code=503)
+        pass
+    return JSONResponse(ReadyStatus(status="not_ready").model_dump(), status_code=503)
 
 
 @app.get("/v1/version")
-async def version() -> dict[str, str]:
-    return {"version": VERSION, "api": "v1"}
+async def version() -> VersionInfo:
+    return VersionInfo(version=VERSION)
 
 
-@app.get("/v1/capabilities")
-async def capabilities() -> dict[str, bool]:
-    return {
-        "authentication": settings().auth_enabled,
-        "catalogue": False,
-        "manual_tracking": False,
-        "library": False,
-        "progress": False,
-        "analytics": False,
-        "offline_sync": False,
-    }
+@app.get("/v1/capabilities", responses=error_responses(500))
+async def capabilities() -> Capabilities:
+    return Capabilities(authentication=settings().auth_enabled)

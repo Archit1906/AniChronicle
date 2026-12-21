@@ -12,6 +12,7 @@ const messages: Record<string, string> = {
 
 export default async function Login({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const status = (await searchParams).status;
+  const message = typeof status === "string" && Object.hasOwn(messages, status) ? messages[status] : undefined;
   let configured = false;
   try { configured = authConfig() !== null; } catch { configured = false; }
   return (
@@ -21,7 +22,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <p>Your private collection of anime and manga.</p>
       <section aria-label="Authentication">
         <h2>Sign in or register</h2>
-        {status && messages[status] && <p role="status">{messages[status]}</p>}
+        {message && <p role="status">{message}</p>}
         {configured ? (
           <form method="post" action="/auth/login">
             <label htmlFor="email">Email</label>

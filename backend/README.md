@@ -1,12 +1,18 @@
 # Backend workspace
 
-Python 3.12 / uv 0.13.15. Install `uv sync --locked`. Start local PostgreSQL with
+Python 3.12.16 / uv 0.13.16. Install `uv sync --locked`. Start local PostgreSQL with
 `docker compose up -d --wait`, copy .env.example to .env, run
 `uv run alembic upgrade head`. The migration role is separate from the
 restricted application role. Do not apply the local bootstrap SQL to Supabase.
 Phase 3.4 implements verified Supabase identity, private profile bootstrap and
 an Auth-user foreign key provisioning step for a database containing auth.users.
 See [the local real Auth proof instructions](../docs/security.md).
+
+Phase 3.5 publishes the reproducible foundation OpenAPI and separate draft
+business specification in `contracts/`. Export with
+`uv run python -m scripts.export_contract --pin-frontend ../frontend/contracts`.
+Verify with `uv run python -m scripts.export_contract --check --pin-frontend ../frontend/contracts`.
+The draft models never register routes. See [API conventions and inventory](../docs/api-contracts.md).
 
 Run `uv run python -m scripts.run_api --port 8000` for a loopback API with a
 psycopg-compatible event loop on Windows and Linux. The two private profile
@@ -124,3 +130,7 @@ No covers, cached MAL responses, account sync, writes or persistent catalogue
 ingestion are enabled. Public `/v1/capabilities` still reports catalogue and
 tracking as unavailable. The frontend continues to call the FastAPI backend for
 foundation status and has no MAL credentials or direct provider calls.
+
+## Phase 3.6 validation and handoff
+
+See [environment setup](../docs/environment-setup.md), [verification](../docs/verification-report.md), [final report](../docs/phase3-report.md) and [handoff](../docs/phase4-handoff.md). Runtime pins are Python 3.12.16 / uv 0.13.16 and Node 24.14.0 / pnpm 11.25.0. Contract version 1.0.1. Local Auth proof passed; hosted deployment and Phase 4 require owner approval.

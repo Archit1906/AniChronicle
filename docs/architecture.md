@@ -119,3 +119,22 @@ backend verifies the token independently. The same-origin unsafe-method checks,
 safe redirects, timeout, correlation ID and private no-store behavior apply
 before domain responses reach the browser. Metadata provider availability is
 independent of identity. See [security and local verification](security.md).
+
+## ADR-006 Versioned API contracts and generated frontend integration (Phase 3.5)
+
+The actual six foundation endpoints generate an OpenAPI 3.1 snapshot with
+Supabase bearer authentication, typed success and error envelopes, and an
+explicit contract version. The separately exported draft document defines
+future business schemas and validated examples, without registering their
+routes. The local metadata engineering proof retains its existing bounded
+contracts outside the foundation snapshot. Backend and frontend share a
+byte-identical pinned snapshot and SHA-256 version manifest; CI checks exported
+and generated artifacts for drift. TypeScript account views derive from
+generated path response types and call only the verified same-origin gateway.
+Development fixtures are explicit, fictional and typed from validated draft
+examples, and have no automatic fallback or production route. See the
+[API contract and integration guide](api-contracts.md).
+
+## ADR-007 — Phase 3.6 verification boundary
+
+Preserve the independently installable workspaces and existing migration history. `ani_migrator` must be the actual migration role; readiness verifies restricted `ani_app` privileges and schema revision. Autogeneration is restricted to the `ani` schema and excludes only the reviewed, externally provisioned Auth-user FK. Contract 1.0.1 adds bounded bootstrap errors. Auth form and gateway body reads are bounded; logs avoid sensitive exception details. [Database recovery](database-and-backup.md) and [verification](verification-report.md) document the isolated proof. Owner confirmation of ADR-001 remains an acceptance gate.

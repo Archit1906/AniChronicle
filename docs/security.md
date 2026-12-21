@@ -226,3 +226,7 @@ runtime role ownership, BYPASSRLS, admin privileges or direct Auth-table access.
 - Supabase JWT verification and claim reference: https://supabase.com/docs/guides/auth/jwts and https://supabase.com/docs/guides/auth/jwt-fields
 - Supabase self-hosted Auth configuration: https://supabase.com/docs/guides/self-hosting/auth/config
 - Supabase official Auth container configuration: https://github.com/supabase/supabase/blob/master/docker/docker-compose.yml
+
+## Phase 3.6 audit
+
+Real local two-user Auth proof passed registration, login, logout, refresh, idempotent bootstrap, CSRF, unsafe redirect and allowlist rejection, restricted DB access and pool isolation. Backend tests cover invalid JWTs, signature/issuer/audience/expiry/subject/key handling, SQL rollback and RLS. Added request/response limits, safe error logging, hidden SQL parameters, restricted readiness and migration role checks. Secret scan reports redacted findings by path/category; dependency audits are clear after the PostCSS override. See [verification evidence](verification-report.md) and [risk register](risk-register.md). Hosted Auth confirmation/recovery, managed connection and monitoring, production CSP, backup/retention and hosted log/caching checks remain a closed deployment gate.

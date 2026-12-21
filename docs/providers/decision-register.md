@@ -157,3 +157,7 @@ provider by switching METADATA_PROVIDER=none and METADATA_LIVE_ENABLED=false.
 Preview/production remains blocked until Phase 3.4 has real verified Supabase
 auth, tenant isolation and deployment safety proof; hosting the provider also
 requires a separate permission, capacity and privacy review.
+
+## Phase 3.6 confirmation
+
+MAL remains PENDING and live access is disabled, including startup rejection of live opt-in. No live MAL requests occurred. Wikidata local-only authorized capabilities and previous live evidence remain unchanged; this phase reran provider regression tests. Fixture provider requires explicit local/test mode and uses synthetic data. Manual entry is future connected functionality, and no approved automatic production discovery provider exists. The default disabled provider did not prevent health/readiness or actual Auth integration.

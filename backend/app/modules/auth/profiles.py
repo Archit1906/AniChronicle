@@ -1,38 +1,18 @@
 """The authenticated profile foundation: read and idempotent bootstrap only."""
 
-from datetime import datetime
-from typing import Any, Literal
-from uuid import UUID
-
 from fastapi import APIRouter, Request, Response
-from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.contracts.errors import error_responses
+from app.contracts.foundation import BootstrapRequest, Profile
 from app.db.models import profiles
 from app.db.session import owned_transaction
 
 from .verification import BoundaryError, User
 
 router = APIRouter(prefix="/v1/me", tags=["Authenticated profile"])
-
-
-class Profile(BaseModel):
-    user_id: UUID
-    display_name: str
-    avatar_url: str | None
-    time_zone: str
-    theme: Literal["system", "light", "dark"]
-    preferences: dict[str, Any]
-    account_state: Literal["active", "deletion_pending"]
-    revision: int
-    created_at: datetime
-    updated_at: datetime
-
-
-class BootstrapRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
 
 
 async def profile(user: User, bootstrap: bool) -> Profile:
@@ -59,13 +39,17 @@ def private_response(response: Response) -> None:
     response.headers["Cache-Control"] = "private, no-store"
 
 
-@router.get("", response_model=Profile)
+@router.get("", response_model=Profile, responses=error_responses(401, 403, 409, 500, 503))
 async def read_me(user: User, response: Response) -> Profile:
     private_response(response)
     return await profile(user, False)
 
 
-@router.post("/bootstrap", response_model=Profile)
+@router.post(
+    "/bootstrap",
+    response_model=Profile,
+    responses=error_responses(400, 401, 403, 408, 413, 422, 500, 503),
+)
 async def bootstrap_me(
     user: User, response: Response, request: Request, command: BootstrapRequest | None = None
 ) -> Profile:

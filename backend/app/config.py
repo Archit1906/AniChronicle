@@ -12,7 +12,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
     app_env: Literal["local", "test", "preview", "production"] = "local"
-    database_url: str | None = None
+    database_url: str | None = Field(default=None, repr=False)
     metadata_provider: Literal["none", "fixture", "wikidata", "myanimelist"] = "none"
     dev_fixture_mode: bool = False
     metadata_live_enabled: bool = False
@@ -99,8 +99,8 @@ class Settings(BaseSettings):
                 raise ValueError("Metadata providers are forbidden in deployed environments")
             if not self.database_url:
                 raise ValueError("A restricted database URL is required")
-            # Auth arrives in 3.4. No preview/production deployment before that gate.
-            raise ValueError("Preview/production disabled until authentication gate is verified")
+            # Local Auth is verified; managed deployment has a separate gate.
+            raise ValueError("Preview/production disabled until hosted security is verified")
         if self.metadata_provider == "fixture" and not self.dev_fixture_mode:
             raise ValueError("Fixture mode requires an explicit local/test opt-in")
         if self.metadata_provider == "wikidata" and (

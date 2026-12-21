@@ -1,9 +1,9 @@
 name: Frontend foundation
 on:
   push:
-    paths: ['frontend/**', '.github/workflows/frontend.yml']
+    paths: ['frontend/**', 'backend/contracts/**', '.github/workflows/frontend.yml']
   pull_request:
-    paths: ['frontend/**', '.github/workflows/frontend.yml']
+    paths: ['frontend/**', 'backend/contracts/**', '.github/workflows/frontend.yml']
 permissions:
   contents: read
 jobs:
@@ -21,10 +21,12 @@ jobs:
           package_json_file: frontend/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version-file: frontend/.node-version
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      - run: pnpm audit
+      - run: pnpm contract:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
