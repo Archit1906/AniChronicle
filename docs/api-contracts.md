@@ -1,7 +1,7 @@
 # Phase 3.5 — API contracts and frontend integration
 
 The API major version is `v1` and the first published contract version is
-`1.0.0`. The backend source is identified by the `api-contract-v1.0.0` Git tag.
+`1.0.1`. The backend source is identified by the `api-contract-v1.0.1` Git tag.
 The implementation uses the existing independent backend and frontend
 workspaces within the AniChronicles engineering repository (ADR-001).
 
@@ -257,3 +257,7 @@ Midnight Violet UX. Implement actual business commands only in their assigned
 phases. Hosted deployment and email verification remain gated.
 
 Tool reference: https://openapi-ts.dev/cli
+
+## Phase 3.6 patch
+
+Contract 1.0.1 adds HTTP 408 REQUEST_TIMEOUT and 413 PAYLOAD_TOO_LARGE to the bootstrap operation, preserving the existing route and schemas. Backend and frontend checks regenerate matching artifacts. The 1.0.0 release reference remains historical. Real typed frontend gateway verification passed.
