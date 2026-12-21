@@ -167,3 +167,15 @@ remain non-operational; hosting and verified email delivery remain gated.
 Phase 3.5 local contract and authenticated integration verification is complete.
 Hosted preview/production remains gated; MAL permission remains PENDING.
 Phase 3.6 has not started.
+
+## Phase 3.6 verification and readiness (21 Dec 2026)
+
+- [x] Clean GitHub checkout installed, explicit Python/Node/uv/pnpm pins.
+- [x] Dependency scan remediated PostCSS advisories; backend and frontend audit clear.
+- [x] Real PostgreSQL migrations and Auth-linked schema checks; synthetic backup restoration and full 104-test suite on both original synthetic and restored DB (zero failed/skipped).
+- [x] Actual two-account Auth and typed gateway proof; 16 frontend tests passed (zero failed/skipped), lint, typecheck, build, contract checks.
+- [x] Contract 1.0.1 with bounded request errors, matching snapshots/types.
+- [x] All 77 requirement IDs, security/deployment/runbook and handoff documentation.
+- [ ] Owner confirmation of ADR-001, high-fidelity UI approval and Phase 4 authorization; hosted deployment gates still closed.
+
+**CONDITIONALLY READY**. MAL stays PENDING; automatic production catalogue unavailable. See [final report](phase3-report.md) and [evidence](verification-report.md).
