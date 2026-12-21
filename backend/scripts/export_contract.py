@@ -7,6 +7,7 @@ import re
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+from uuid import UUID
 
 from pydantic import BaseModel
 from pydantic.json_schema import models_json_schema
@@ -32,7 +33,7 @@ from app.contracts.foundation import (
 )
 from app.main import VERSION, app
 
-BACKEND_REVISION = "refs/tags/api-contract-v1.0.0"
+BACKEND_REVISION = "refs/tags/api-contract-v1.0.1"
 BASE = Path(__file__).resolve().parents[1]
 OUTPUT = BASE / "contracts"
 
@@ -65,7 +66,7 @@ def error_example(status: int, code: str | None = None) -> dict[str, Any]:
             error=ApiError(
                 code=code or default_code,
                 message=message,
-                request_id=uid(99),
+                request_id=UUID(uid(99)),
                 field_errors=fields,
                 details=details,
             )
