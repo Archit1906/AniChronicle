@@ -69,3 +69,9 @@ No live MAL connection, no repeat external Wikidata network call (prior bounded 
 ## Final pre-publication scan
 
 At audited revision 3b3bacdd826e7f6094ce2116db1e9bc444b5ea59, the heuristic scanner inspected 128 tracked files and 213 historical blobs, reporting zero potential findings (exit 0). The frontend lockfile was reinstalled with the explicit PostCSS 8.5.35 manifest pin and the final pnpm audit reported no known vulnerabilities (exit 0).
+
+## Published GitHub Actions verification
+
+- Backend foundation [run 50798219083](https://github.com/Archit1906/AniChronicle/actions/runs/50798219083), commit 089b30662ce4338873908d102d81ccb7e76d840f: success. All workflow steps passed, including `uv audit`, redacted secret scan, Ruff, mypy, contract pin, migrations, `alembic check` and 104 tests (0 failed, 0 skipped, 1 warning).
+- Frontend foundation [run 50798227938](https://github.com/Archit1906/AniChronicle/actions/runs/50798227938), commit 3b3bacdd826e7f6094ce2116db1e9bc444b5ea59: success. All workflow steps passed, including frozen lock install, audit (no known vulnerabilities), contract check, lint, typing, 16 tests (0 failed, 0 skipped) and production build.
+- The API contract tag `api-contract-v1.0.1` resolves to 671482c739128d49b55b35dd6308d891a1172f89. Later documentation-only commits record final CI evidence. Every changed file was committed and pushed individually on `phase-3.6-readiness`.
