@@ -1,4 +1,4 @@
-# Implementation status — Phase 3.1 / 3.2 / 3.3 / 3.3.1 / 3.4
+# Implementation status — Phase 3.1 / 3.2 / 3.3 / 3.3.1 / 3.4 / 3.5
 
 ## Delivered
 - [x] One Git repository with separate independent frontend/backend workspaces
@@ -114,8 +114,47 @@ SMTP email confirmation/recovery and real hosted deployment remain pending.
 The isolated local proof uses auto-confirmed fictional accounts. The Phase 3.5
 contract generation work remains outside this phase.
 
+## Phase 3.5 API contracts and frontend integration (21 Dec 2026)
+
+- [x] Six actual foundation endpoints with typed Pydantic request/response
+  contracts, bearer scheme, standardized safe error envelopes, request IDs,
+  UTC timestamps, major API version and explicit disabled capability flags.
+- [x] Reusable cursor pagination (20 default, 100 maximum), revision and
+  operation identity contracts. Local-only metadata proof retains its bounds.
+- [x] 62 Section 10 future method/path contracts with Pydantic-validated
+  examples, detailed core Phase 5 models, explicit draft status and target
+  phases. No draft handler was registered in FastAPI or the gateway.
+- [x] Reproducible exported OpenAPI 3.1, separate draft document and validated
+  fixture examples under `backend/contracts/`. Frontend snapshots are
+  byte-identical and SHA-256 pinned. Contract version 1.0.0, backend version
+  0.1.0, version reference `api-contract-v1.0.0`.
+- [x] Pinned openapi-typescript 7.13.0 generated foundation/draft types plus
+  typed fixtures. Reproducibility, manifest and cross-workspace pin checks
+  pass; CI checks for drift.
+- [x] Account page uses the typed same-origin client with bounded timeouts,
+  cancellation, safe typed error mapping, correlation IDs and bootstrap only
+  on the documented conflict. The gateway retains the verified subject,
+  CSRF, allowlist, private no-store and response projection safeguards.
+- [x] Development-only fixture service for dashboard, all media kinds,
+  detail, library, progress, activity, collections and analytics, including
+  empty/loading/error states, unknown totals, fictional data and local
+  placeholder artwork. Preview/production fixture mode fails closed.
+- [x] All 98 backend tests passed on migrated, seeded disposable PostgreSQL
+  17, including signed-token, RLS, contract validation and artifact tests.
+  Backend Ruff lint/format and mypy passed. All 13 frontend tests, generated
+  type checking, ESLint, production build and contract checks passed.
+- [x] Recreated real Supabase Auth v2.199.0 and PostgreSQL 16 proof stack.
+  Existing Phase 3.4 two-account acceptance suite passed again. The new
+  generated-type API client independently registered a fictional account,
+  received the typed bootstrap-required response, created and re-read the
+  profile through the running Next.js/FastAPI gateway, verified request ID
+  propagation and proved logout. No hosted credentials or personal data used.
+- [x] [Contract documentation, command reference and Phase 4 handoff](api-contracts.md).
+
+The Phase 3.5 local acceptance criteria are verified. Draft business contracts
+remain non-operational; hosting and verified email delivery remain gated.
+
 ## Not yet implemented or validated
-- Phase 3.5: published/pinned OpenAPI business contract and generated frontend types.
 - Phase 3.6: full handoff, cloud/backup/restore and final acceptance.
 - Core progress service, idempotent replay, sync conflicts, correction/undo,
   CRUD and analytics endpoints remain later work; DB constraints are not those services.
@@ -125,6 +164,6 @@ contract generation work remains outside this phase.
 - CI definitions are committed; new CI results must be checked for each commit.
 
 ## Next action
-Phase 3.4 local verification is complete. Hosted preview/production remains
-disabled pending managed deployment and email security verification. Phase 3.3.1
-MAL permission remains PENDING. Phase 3.5 has not started.
+Phase 3.5 local contract and authenticated integration verification is complete.
+Hosted preview/production remains gated; MAL permission remains PENDING.
+Phase 3.6 has not started.
