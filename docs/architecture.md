@@ -24,10 +24,10 @@ The runtime credential is trusted solely by our backend, not client-exposed;
 RLS is defense in depth, not JWT verification. Schema version readiness is
 exposed by a restricted function without exposing the migration schema.
 
-Local schema uses UUID profiles independent of managed auth; no real auth
-provider is configured until 3.4. Supabase-specific provisioning and auth FK,
-email recovery and step-up must be tested in 3.4. Hosted deployment currently
-fails closed at settings validation. Specified extended tables, domain
+Plain local PostgreSQL fixtures use UUID profiles independent of managed auth.
+Phase 3.4 adds explicit Auth-user FK provisioning in an actual Supabase Auth
+database and verified identity before private profile operations. Hosted
+deployment fails closed at settings validation. Specified extended tables, domain
 transaction services and account deletion remain later work.
 
 ## Core ER diagram
@@ -96,3 +96,26 @@ identifier. Incomplete results retain their original provenance and null fields.
 Manual title creation and user tracking remain planned as in the earlier ADRs.
 Any live MAL selection requires a new verified permission decision, official
 parameter review and bounded live smoke test using a legitimate registered key.
+
+## ADR-005 Verified identity and private same-origin gateway (Phase 3.4)
+
+Supabase Auth is the sole issuer of user sessions. The FastAPI verifier binds
+asymmetric JWT verification to the configured project issuer and audience,
+allowlisted algorithms and bounded JWKS cache. Legacy HS256 is supported only
+against local Auth through its server-side user verification endpoint. Private
+database operations derive their UUID from verified claims, assert the actual
+runtime role and use the existing transaction-local RLS scope. The `profiles`
+primary key and PostgreSQL `ON CONFLICT DO NOTHING` make bootstrap concurrent-safe.
+
+The existing migration chain remains frozen. A separate managed Auth linking
+SQL step validates the FK to `auth.users(id)` and removes direct domain access
+for Supabase API roles. This step runs only in a database that contains Auth.
+The plain disposable PostgreSQL fixture database keeps its original schema.
+
+Next.js 16 uses `proxy.ts` and official Supabase SSR cookie handling. The minimal
+account route verifies user identity, and the gateway separately checks the
+session before forwarding the access token to two explicit FastAPI routes. The
+backend verifies the token independently. The same-origin unsafe-method checks,
+safe redirects, timeout, correlation ID and private no-store behavior apply
+before domain responses reach the browser. Metadata provider availability is
+independent of identity. See [security and local verification](security.md).
