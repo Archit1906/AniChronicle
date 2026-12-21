@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: anichronicles
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: local_admin_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ani_pg_data:/var/lib/postgresql/data
+      - ./sql/bootstrap-local.sql:/docker-entrypoint-initdb.d/00-bootstrap.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d anichronicles"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  ani_pg_data:

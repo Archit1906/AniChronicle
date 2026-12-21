@@ -1,0 +1,1 @@
+"""AniChronicles API foundation."""
