@@ -46,7 +46,9 @@ async def read_me(user: User, response: Response) -> Profile:
 
 
 @router.post(
-    "/bootstrap", response_model=Profile, responses=error_responses(401, 403, 422, 500, 503)
+    "/bootstrap",
+    response_model=Profile,
+    responses=error_responses(400, 401, 403, 408, 413, 422, 500, 503),
 )
 async def bootstrap_me(
     user: User, response: Response, request: Request, command: BootstrapRequest | None = None
