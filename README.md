@@ -1,7 +1,7 @@
 # AniChronicles
 
 A private anime, manga, manhwa and manhua tracking application. This repository
-contains the **Phase 3.1–3.5 engineering foundation** and a local-only metadata
+contains the **Phase 3.1–3.6 engineering foundation** and a local-only metadata
 provider proof. MyAnimeList permission is PENDING and its adapter runs only with
 synthetic HTTP responses in tests. Phase 3.4 adds verified Supabase authentication,
 private profile bootstrap and a protected account page with an explicit local
@@ -34,7 +34,7 @@ enabling unfinished routes. See [API contract and Phase 4 handoff](docs/api-cont
 ## Local setup (Windows PowerShell, macOS or Linux)
 
 Prerequisites: Git, Docker Desktop (or an equivalent local PostgreSQL 16 setup),
-Python 3.12, uv 0.13.15, Node 24, pnpm 11.25.0. These are development tools,
+Python 3.12.16, uv 0.13.16, Node 24.14.0, pnpm 11.25.0. These are development tools,
 not cloud services. The lockfiles record dependencies.
 
 ```sh
@@ -86,10 +86,15 @@ For testing, create a disposable local DB as documented in backend/README.md.
 Never seed a real account/database. See [frontend instructions](frontend/README.md)
 and [backend instructions](backend/README.md). No Supabase account required yet.
 
-## Next
+## Phase 3.6 verification and handoff
 
-Phase 3.3 provider evaluation is documented in the [decision register](docs/providers/decision-register.md).
-See [backend instructions](backend/README.md#local-metadata-proof-phase-33) for
-explicit opt-in to Wikidata or synthetic fixtures. Phase 3.4 is next: real
-Supabase Auth verification, hosted schema provisioning and protected routes.
-The current API **blocks preview/production** until the auth gate is complete.
+**CONDITIONALLY READY**. The local foundation passed real PostgreSQL, backup/restore, two-user Auth and gateway proofs. Owner approval of high-fidelity UI and Phase 4 remains outstanding. Preview/production remain gated.
+
+- [Final implementation report](docs/phase3-report.md)
+- [Environment setup](docs/environment-setup.md)
+- [Database ERD, migrations and backup](docs/database-and-backup.md)
+- [Verification report](docs/verification-report.md)
+- [Free-tier deployment readiness](docs/deployment-readiness.md)
+- [77-requirement traceability matrix](docs/requirements-traceability.md)
+- [Risk register](docs/risk-register.md)
+- [Phase 4 handoff](docs/phase4-handoff.md)
