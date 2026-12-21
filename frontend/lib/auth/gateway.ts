@@ -1,5 +1,6 @@
 import { privateHeaders, sameOrigin, type AuthConfig } from "./config.ts";
 import { accountProfile, isRecord, type ErrorEnvelope } from "../contracts/types.ts";
+import { readBoundedBody } from "../bounded-body.ts";
 
 export function gatewayPath(method: string, segments: string[]): string | null {
   if (method === "GET" && segments.length === 1 && segments[0] === "me") return "/v1/me";
@@ -16,15 +17,7 @@ export function gatewayRequestAllowed(request: Request, config: AuthConfig): boo
 }
 
 export async function emptyRequestBody(request: Request): Promise<boolean> {
-  const reader = request.body?.getReader();
-  if (!reader) return true;
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) return true;
-      if (value.byteLength) { await reader.cancel(); return false; }
-    }
-  } catch { return false; }
+  return await readBoundedBody(request.body, 0) === "";
 }
 
 export function safeError(status: number, id: string, code?: string, retryAfter?: string | null): Response {
@@ -33,8 +26,10 @@ export function safeError(status: number, id: string, code?: string, retryAfter?
     403: ["FORBIDDEN", "Request is not permitted."],
     404: ["NOT_FOUND", "Requested endpoint is unavailable."],
     405: ["METHOD_NOT_ALLOWED", "Request method is not permitted."],
+    408: ["REQUEST_TIMEOUT", "The request timed out."],
     409: ["BOOTSTRAP_REQUIRED", "Create your profile to continue."],
     422: ["INVALID_REQUEST", "Invalid profile request."],
+    413: ["PAYLOAD_TOO_LARGE", "The request exceeds the allowed size."],
     429: ["RATE_LIMITED", "Too many requests. Try again later."],
     503: ["SERVICE_UNAVAILABLE", "Profile service is unavailable."],
   };
@@ -49,19 +44,9 @@ export function safeError(status: number, id: string, code?: string, retryAfter?
 }
 
 async function readJson(response: Response): Promise<unknown> {
-  const reader = response.body?.getReader();
-  if (!reader) throw new Error("Missing response body");
-  const decoder = new TextDecoder();
-  let size = 0;
-  let data = "";
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > 65536) { await reader.cancel(); throw new Error("Response too large"); }
-    data += decoder.decode(value, { stream: true });
-  }
-  return JSON.parse(data + decoder.decode());
+  const data = await readBoundedBody(response.body, 65536);
+  if (data === null) throw new Error("Invalid or oversized response body");
+  return JSON.parse(data);
 }
 
 export async function forwardProfile(
