@@ -65,3 +65,7 @@ pnpm build
 ```
 
 No live MAL connection, no repeat external Wikidata network call (prior bounded local live proof + this phase provider tests), no hosted preview deployment, no owner-approved high-fidelity UI mockups. Local proof test results are distinct from those outstanding gates.
+
+## Final pre-publication scan
+
+At audited revision 3b3bacdd826e7f6094ce2116db1e9bc444b5ea59, the heuristic scanner inspected 128 tracked files and 213 historical blobs, reporting zero potential findings (exit 0). The frontend lockfile was reinstalled with the explicit PostCSS 8.5.35 manifest pin and the final pnpm audit reported no known vulnerabilities (exit 0).
