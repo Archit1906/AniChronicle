@@ -1,6 +1,7 @@
 /** Typed same-origin client for actual gateway endpoints only. */
 
 import { accountProfile, isRecord, isUuid, type AccountProfile, type ApiError } from "./contracts/types.ts";
+import { readBoundedBody } from "./bounded-body.ts";
 
 export type ApiFailureKind = "authentication" | "permission" | "validation" | "conflict" | "rate-limit" | "unavailable" | "request" | "network" | "invalid-response";
 const messages: Record<ApiFailureKind, string> = {
@@ -18,10 +19,10 @@ const messages: Record<ApiFailureKind, string> = {
 function kind(status: number): ApiFailureKind {
   if (status === 401) return "authentication";
   if (status === 403) return "permission";
-  if (status === 422 || status === 400) return "validation";
+  if (status === 422 || status === 400 || status === 413) return "validation";
   if (status === 409) return "conflict";
   if (status === 429) return "rate-limit";
-  if (status >= 500) return "unavailable";
+  if (status >= 500 || status === 408) return "unavailable";
   return "request";
 }
 
@@ -87,7 +88,11 @@ async function profileRequest(method: "GET" | "POST", options: ApiOptions): Prom
   const returnedId = response.headers.get("x-request-id");
   const requestId = isUuid(returnedId) ? returnedId : id;
   let data: unknown;
-  try { data = await response.json(); } catch { data = null; }
+  try {
+    const content = await readBoundedBody(response.body, 65536, options.timeoutMs ?? 8000);
+    data = content === null ? null : JSON.parse(content);
+  } catch { data = null; }
+  if (options.signal?.aborted) throw options.signal.reason;
   if (!response.ok) {
     const retry = response.headers.get("retry-after");
     const retryAfter = retry !== null && /^\d{1,6}$/.test(retry) ? Number(retry) : null;
