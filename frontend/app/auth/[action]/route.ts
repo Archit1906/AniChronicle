@@ -1,22 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authConfig, privateHeaders, sameOrigin } from "../../../lib/auth/config";
 import { serverAuth } from "../../../lib/auth/server";
+import { readBoundedBody } from "../../../lib/bounded-body";
 
 async function readForm(request: Request) {
-  if (!request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded")) return null;
-  const reader = request.body?.getReader();
-  if (!reader) return null;
-  const decoder = new TextDecoder();
-  let size = 0;
-  let data = "";
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > 16384) { await reader.cancel(); return null; }
-    data += decoder.decode(value, { stream: true });
-  }
-  return new URLSearchParams(data + decoder.decode());
+  if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/x-www-form-urlencoded") return null;
+  const data = await readBoundedBody(request.body, 16384);
+  if (data === null) return null;
+  const form = new URLSearchParams(data);
+  if (form.getAll("email").length !== 1 || form.getAll("password").length !== 1 ||
+      [...form.keys()].some(name => name !== "email" && name !== "password")) return null;
+  return form;
 }
 
 function redirect(path: string) {
@@ -33,6 +27,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ac
     const client = await serverAuth(config);
     if (!client) return redirect("/login?status=unavailable");
     if (action === "logout") {
+      if (await readBoundedBody(request.body, 0) !== "") return new NextResponse(null, { status: 400, headers: privateHeaders() });
       const { error } = await client.auth.signOut({ scope: "local" });
       return redirect(error ? "/account?status=logout-error" : "/login?status=signed-out");
     }
