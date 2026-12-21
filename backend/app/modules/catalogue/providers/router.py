@@ -5,6 +5,8 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, Path, Query, Response
 from pydantic import ValidationError
 
+from app.contracts.errors import error_responses
+
 from .base import InvalidSearch, MetadataProvider
 from .models import (
     MediaKind,
@@ -29,6 +31,7 @@ router = APIRouter(
     prefix="/v1/dev/metadata",
     tags=["Development metadata proof"],
     dependencies=[Depends(no_store)],
+    responses=error_responses(404, 422, 429, 501, 503),
 )
 Provider = Annotated[MetadataProvider, Depends(get_provider)]
 Offset = Annotated[int, Query(ge=0, le=40)]
