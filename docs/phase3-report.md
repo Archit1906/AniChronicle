@@ -53,3 +53,7 @@ MAL PENDING, no live network requests. Wikidata only authorized local developmen
 Baseline Git SHA: 59573ca82cfd4d72e2ab69b00c646cbe4ca16cc4. Audited contract reference: api-contract-v1.0.1. Phase 3.6 commits are on phase-3.6-readiness; the release tag and branch identify the immutable published contract revision. See [verification](verification-report.md), [traceability](requirements-traceability.md), [risk register](risk-register.md) and [handoff](phase4-handoff.md).
 
 **Stop at Phase 3.6.** Phase 4 requires explicit owner approval.
+
+## Publication and CI acceptance
+
+The final audited contract commit is 671482c739128d49b55b35dd6308d891a1172f89 (`api-contract-v1.0.1`). Backend CI passed at 089b30662ce4338873908d102d81ccb7e76d840f ([run 50798219083](https://github.com/Archit1906/AniChronicle/actions/runs/50798219083)), and frontend CI passed at 3b3bacdd826e7f6094ce2116db1e9bc444b5ea59 ([run 50798227938](https://github.com/Archit1906/AniChronicle/actions/runs/50798227938)). Both CI jobs used complete audited source and independently reproduced their required checks. The original local database container remained running after disposable audit containers and synthetic volumes were removed. The owner-gated readiness decision above is unchanged.
