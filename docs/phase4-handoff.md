@@ -11,3 +11,7 @@ The existing Next.js App Router has a foundation status page, login/registration
 - No live MAL; it stays PENDING. Manual entry is in architectural scope and requires future connected services. Production/preview gate remains closed.
 
 Phase 3.6 stops at handoff. Owner must approve the high-fidelity review, accept the independent workspace arrangement (ADR-001), and explicitly authorize Phase 4. No Phase 4 implementation or public deployment is included.
+
+## Phase 4 transition decision
+
+Owner confirmed the current single Git repository/independent workspaces and approved representative desktop/mobile light/dark visual previews on 21 December 2026. See [approval record](phase4-review.md). The Phase 4 local fixture-based implementation and evidence are in [the Phase 4 report](phase4-report.md). Hosted deployment and MAL remain gated.
