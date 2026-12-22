@@ -22,10 +22,10 @@ function Supporting({ path }: { path: string }) {
       <PreviewBoundary>
         {path === "activity" && data?.activity.length ? (
           <ActivityRows events={data.activity} />
-        ) : path === "collections" && data ? (
+        ) : path === "activity" ? (<EmptyState title="No recorded activity">Log a unit to begin your history.</EmptyState>) : path === "collections" && data ? (
           <>
             <p className="notice">
-              Development collection preview. Collection editing is a future
+              Collection editing is a future
               service.
             </p>
             <div className="section-title">
@@ -40,7 +40,7 @@ function Supporting({ path }: { path: string }) {
                   ))}
               </div>
             ) : (
-              <EmptyState title="No favorites in the current preview">
+              <EmptyState title="No favorites in your library">
                 Collection management is planned for a later phase.
               </EmptyState>
             )}
@@ -48,7 +48,7 @@ function Supporting({ path }: { path: string }) {
         ) : path === "statistics" && data ? (
           <>
             <p className="notice">
-              Local preview counts only. Complete historical analytics are not
+              Current library counts only. Complete historical analytics are not
               enabled.
             </p>
             <div className="stats">

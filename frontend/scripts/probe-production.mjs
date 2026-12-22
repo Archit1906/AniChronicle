@@ -49,18 +49,17 @@ try{
     await page.getByRole("button",{name:"Create account",exact:true}).click();
     await expect(page).toHaveURL(/\/account$/);
     await page.getByRole("link",{name:"Open dashboard"}).click();
-    await expect(page.getByRole("heading",{name:"Library services are unavailable"})).toBeVisible();
+    await expect(page.getByRole("heading",{name:"Your library is empty"})).toBeVisible();
     await expect(page.getByText("Lantern Orbit",{exact:true})).toHaveCount(0);
     console.log("Real authenticated production build with fixture mode disabled: PASS");
   }else{
     await expect(page.getByText("Authentication setup is pending.",{exact:false})).toBeVisible();
     await page.goto(origin+"/",{waitUntil:"networkidle"});
     await expect(page.getByRole("heading",{name:"Welcome to AniChronicles"})).toBeVisible();
-    await expect(page.getByText("Connected tracking and automatic catalogue features are not enabled.",{exact:false})).toBeVisible();
+    await expect(page.getByText("Manual tracking is available after sign-in. Automatic catalogue discovery is unavailable.",{exact:false})).toBeVisible();
     console.log("Production landing, protected route rejection and disabled Auth: PASS");
   }
 }finally{
   if(browser)await browser.close();
   server.kill();
 }
-

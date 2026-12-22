@@ -29,11 +29,13 @@ export const fixtureData: FixtureData = {
         "session_id": "00000000-0000-0000-0000-00000000001e",
         "time_precision": "instant",
         "title": {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Violet Observatory",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -65,11 +67,13 @@ export const fixtureData: FixtureData = {
     "has_more": false,
     "items": [
       {
+        "aliases": [],
         "chapter_total": null,
         "cover_url": null,
         "display_title": "Lantern Orbit",
         "end_date": null,
         "episode_total": 12,
+        "format": null,
         "genres": [],
         "medium": "anime",
         "metadata_state": "fixture",
@@ -88,11 +92,13 @@ export const fixtureData: FixtureData = {
     "has_more": false,
     "items": [
       {
+        "aliases": [],
         "chapter_total": null,
         "cover_url": null,
         "display_title": "Lantern Orbit",
         "end_date": null,
         "episode_total": 12,
+        "format": null,
         "genres": [],
         "medium": "anime",
         "metadata_state": "fixture",
@@ -105,11 +111,13 @@ export const fixtureData: FixtureData = {
         "volume_total": null
       },
       {
+        "aliases": [],
         "chapter_total": null,
         "cover_url": null,
         "display_title": "Paper Moon Archive",
         "end_date": null,
         "episode_total": null,
+        "format": null,
         "genres": [],
         "medium": "reading",
         "metadata_state": "fixture",
@@ -122,11 +130,13 @@ export const fixtureData: FixtureData = {
         "volume_total": null
       },
       {
+        "aliases": [],
         "chapter_total": null,
         "cover_url": null,
         "display_title": "Violet Observatory",
         "end_date": null,
         "episode_total": null,
+        "format": null,
         "genres": [],
         "medium": "reading",
         "metadata_state": "fixture",
@@ -139,11 +149,13 @@ export const fixtureData: FixtureData = {
         "volume_total": null
       },
       {
+        "aliases": [],
         "chapter_total": null,
         "cover_url": null,
         "display_title": "Cloud Crane Ledger",
         "end_date": null,
         "episode_total": null,
+        "format": null,
         "genres": [],
         "medium": "reading",
         "metadata_state": "fixture",
@@ -199,11 +211,13 @@ export const fixtureData: FixtureData = {
         "started_on": null,
         "status": "active",
         "title": {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Violet Observatory",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -214,12 +228,15 @@ export const fixtureData: FixtureData = {
           "synopsis": null,
           "title_id": "00000000-0000-0000-0000-000000000003",
           "volume_total": null
-        }
+        },
+        "updated_at": null,
+        "volume_progress": null
       }
     ],
     "dropped": 0,
     "on_hold": 0,
     "planned": 0,
+    "reading": 0,
     "recent_activity": [
       {
         "action": "complete",
@@ -231,11 +248,13 @@ export const fixtureData: FixtureData = {
         "session_id": "00000000-0000-0000-0000-00000000001e",
         "time_precision": "instant",
         "title": {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Violet Observatory",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -249,7 +268,8 @@ export const fixtureData: FixtureData = {
         },
         "unit_label": "12.5"
       }
-    ]
+    ],
+    "watching": 0
   },
   "emptyLibrary": {
     "has_more": false,
@@ -281,11 +301,13 @@ export const fixtureData: FixtureData = {
         "started_on": null,
         "status": "active",
         "title": {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Violet Observatory",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -296,7 +318,9 @@ export const fixtureData: FixtureData = {
           "synopsis": null,
           "title_id": "00000000-0000-0000-0000-000000000003",
           "volume_total": null
-        }
+        },
+        "updated_at": null,
+        "volume_progress": null
       }
     ],
     "next_cursor": null
@@ -310,6 +334,7 @@ export const fixtureData: FixtureData = {
     "display_title": "Violet Observatory",
     "end_date": null,
     "episode_total": null,
+    "format": null,
     "genres": [],
     "medium": "reading",
     "metadata_state": "fixture",
@@ -327,11 +352,13 @@ export const fixtureData: FixtureData = {
     "has_more": false,
     "items": [
       {
+        "aliases": [],
         "chapter_total": null,
         "cover_url": null,
         "display_title": "Paper Moon Archive",
         "end_date": null,
         "episode_total": null,
+        "format": null,
         "genres": [],
         "medium": "reading",
         "metadata_state": "fixture",
@@ -344,11 +371,13 @@ export const fixtureData: FixtureData = {
         "volume_total": null
       },
       {
+        "aliases": [],
         "chapter_total": null,
         "cover_url": null,
         "display_title": "Violet Observatory",
         "end_date": null,
         "episode_total": null,
+        "format": null,
         "genres": [],
         "medium": "reading",
         "metadata_state": "fixture",
@@ -361,11 +390,13 @@ export const fixtureData: FixtureData = {
         "volume_total": null
       },
       {
+        "aliases": [],
         "chapter_total": null,
         "cover_url": null,
         "display_title": "Cloud Crane Ledger",
         "end_date": null,
         "episode_total": null,
+        "format": null,
         "genres": [],
         "medium": "reading",
         "metadata_state": "fixture",
@@ -406,6 +437,7 @@ export const fixtureData: FixtureData = {
     ],
     "next_cursor": null,
     "session": {
+      "completed_at": null,
       "entry_id": "00000000-0000-0000-0000-000000000014",
       "progress": {
         "completed_canonical": 7,
@@ -422,6 +454,7 @@ export const fixtureData: FixtureData = {
       "revision": 1,
       "session_id": "00000000-0000-0000-0000-00000000001e",
       "session_number": 1,
+      "started_at": null,
       "status": "active"
     }
   }
@@ -430,6 +463,7 @@ export const fixtureCapabilities: Live["schemas"]["Capabilities"] = {
   "ai": false,
   "analytics": false,
   "authentication": false,
+  "automatic_discovery": false,
   "catalogue": false,
   "collections": false,
   "library": false,

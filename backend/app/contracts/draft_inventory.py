@@ -172,7 +172,9 @@ def examples() -> tuple[dict[Model, BaseModel], dict[str, BaseModel]]:
     catalog_page = page(d.TitleSummary, anime, *reading)
     anime_page = Page[d.TitleSummary](items=[anime], next_cursor=None, has_more=False)
     reading_page = Page[d.TitleSummary](items=reading, next_cursor=None, has_more=False)
-    detail = add(d.TitleDetail, **reading[1].model_dump(), aliases=["Observatory of Violet"])
+    detail = add(
+        d.TitleDetail, **(reading[1].model_dump() | {"aliases": ["Observatory of Violet"]})
+    )
     source = add(
         d.SourceReference,
         provider="fixture",

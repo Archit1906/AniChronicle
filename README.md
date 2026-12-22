@@ -108,3 +108,9 @@ The owner approved the representative visual mockups and the existing independen
 - [Phase 4 implementation report](docs/phase4-report.md)
 
 MAL remains PENDING and disabled. Hosted deployment is still gated. Phase 5 business API implementation is outside this release.
+
+## Phase 5 — Manual tracking preview
+
+After starting PostgreSQL, apply the new migration from the backend workspace using the migration database URL: **uv run alembic upgrade head**. Keep an existing database backup before upgrading. Run the backend and frontend using the existing local Auth setup. Sign in, select Discover → Add manually, create a title and log a unit. The library and progress will persist after reload and sign-in in another browser to the same local backend.
+
+Read [Phase 5 report](docs/phase5-report.md) and [tracking engine](docs/tracking-engine.md). Automatic discovery and hosted deployment remain gated.

@@ -270,7 +270,7 @@ export default function Library({
                             type="button"
                             onClick={() => setConfirm(entry)}
                           >
-                            Remove from preview
+                            Remove from library
                           </button>
                         </div>
                       </details>
@@ -293,8 +293,7 @@ export default function Library({
       {confirm && (
         <Dialog title="Remove title?" onClose={() => setConfirm(null)}>
           <p>
-            Remove {confirm.title.display_title} and its local preview history
-            from this session?
+            Remove {confirm.title.display_title} from your library. Its history is retained.
           </p>
           <div className="actions">
             <button className="btn" onClick={() => setConfirm(null)}>
@@ -302,12 +301,12 @@ export default function Library({
             </button>
             <button
               className="btn danger"
-              onClick={() => {
-                remove(confirm.entry_id);
+              onClick={async () => {
+                if (!await remove(confirm.entry_id)) return;
                 setConfirm(null);
               }}
             >
-              Remove preview entry
+              Remove library entry
             </button>
           </div>
         </Dialog>

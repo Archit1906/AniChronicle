@@ -30,6 +30,7 @@ const types = [
   ["manga", "Manga"],
   ["manhwa", "Manhwa"],
   ["manhua", "Manhua"],
+  ["unclassified", "Unclassified reading"],
 ] as const;
 const statuses = [
   ["", "All statuses"],
@@ -39,17 +40,25 @@ const statuses = [
   ["unknown", "Unknown"],
 ] as const;
 
-export function ManualDialog({ onClose }: { onClose: () => void }) {
-  const { add } = useWorkspace();
-  const [title, setTitle] = useState("");
-  const [type, setType] = useState<MediaKind>("anime");
-  const [count, setCount] = useState("");
+export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) => void; initial?:Title }) {
+  const { add, editTitle, pending } = useWorkspace();
+  const [title, setTitle] = useState(initial?.display_title ?? "");
+  const [type, setType] = useState<MediaKind>(initial?.medium==="reading"?initial.reading_type??"unclassified":"anime");
+  const [count, setCount] = useState(String(initial?.episode_total??initial?.chapter_total??""));
+  const [volumes,setVolumes]=useState(String(initial?.volume_total??""));
+  const [aliases,setAliases]=useState(initial?.aliases?.join(", ")??"");
+  const [genres,setGenres]=useState(initial?.genres?.join(", ")??"");
+  const [format,setFormat]=useState(initial?.format??"");
+  const [synopsis,setSynopsis]=useState(initial?.synopsis??"");
+  const [release,setRelease]=useState<Title["release_status"]>(initial?.release_status??"unknown");
+  const [startDate,setStartDate]=useState(initial?.start_date??"");
+  const [endDate,setEndDate]=useState(initial?.end_date??"");
   const [status, setStatus] = useState<EntryStatus>("planned");
   const [error, setError] = useState("");
   return (
-    <Dialog title="Add a title manually" onClose={onClose}>
+    <Dialog title={initial?"Edit manual title":"Add a title manually"} onClose={()=>onClose()}>
       <form
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault();
           const clean = title.trim();
           const total = count === "" ? null : Number(count);
@@ -57,33 +66,33 @@ export function ManualDialog({ onClose }: { onClose: () => void }) {
             !clean ||
             clean.length > 200 ||
             (total !== null &&
-              (!Number.isInteger(total) || total < 1 || total > 500))
+              (!Number.isInteger(total) || total < 1 || total > 2000))
           ) {
             setError(
-              "Enter a title and a whole number between 1 and 500, or leave total unknown.",
+              "Enter a title and a whole number between 1 and 2000, or leave total unknown.",
             );
             return;
           }
           const item: Title = {
-            title_id: crypto.randomUUID(),
+            title_id: initial?.title_id??crypto.randomUUID(),
             display_title: clean,
             medium: type === "anime" ? "anime" : "reading",
             reading_type: type === "anime" ? null : type,
             episode_total: type === "anime" ? total : null,
             chapter_total: type === "anime" ? null : total,
-            volume_total: null,
-            metadata_state: "fixture",
-            release_status: "unknown",
-            revision: 1,
+            volume_total: type==="anime"||!volumes?null:Number(volumes),
+            metadata_state: "manual",
+            release_status: release, start_date:startDate||null,end_date:endDate||null,
+            revision: initial?.revision??1,
             cover_url: null,
-            genres: [],
+            genres: genres.split(",").map(item=>item.trim()).filter(Boolean), aliases: aliases.split(",").map(item=>item.trim()).filter(Boolean), format:format||null, synopsis:synopsis||null,
           };
-          add(item, status);
-          onClose();
+          if (!(initial?await editTitle(item):await add(item,status))) return;
+          onClose(true);
         }}
       >
         <p className="muted">
-          This title is created only in the development preview.
+          {initial?"Update your private catalogue metadata.":"Create a private manual catalogue title and add it to your library."}
         </p>
         <div className="field">
           <label htmlFor="manual-title">Title</label>
@@ -98,7 +107,7 @@ export function ManualDialog({ onClose }: { onClose: () => void }) {
         <div className="field">
           <label htmlFor="manual-type">Media type</label>
           <select
-            id="manual-type"
+            id="manual-type" disabled={!!initial}
             value={type}
             onChange={(event) => setType(event.target.value as MediaKind)}
           >
@@ -117,13 +126,21 @@ export function ManualDialog({ onClose }: { onClose: () => void }) {
             id="manual-count"
             type="number"
             min={1}
-            max={500}
+            max={2000}
             step={1}
             value={count}
             placeholder="Unknown"
             onChange={(event) => setCount(event.target.value)}
           />
         </div>
+        {type!=="anime"&&<label className="field">Volume total (optional)<input type="number" min={1} max={2000} value={volumes} onChange={e=>setVolumes(e.target.value)}/></label>}
+        <label className="field">Alternative titles (comma separated)<input value={aliases} onChange={e=>setAliases(e.target.value)}/></label>
+        <label className="field">Genres (comma separated)<input value={genres} onChange={e=>setGenres(e.target.value)}/></label>
+        <label className="field">Format<input value={format} maxLength={80} onChange={e=>setFormat(e.target.value)}/></label>
+        <label className="field">Release status<select value={release} onChange={e=>setRelease(e.target.value as Title["release_status"])}>{statuses.slice(1).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+        <label className="field">Start date<input type="date" value={startDate} onChange={e=>setStartDate(e.target.value)}/></label>
+        <label className="field">End date<input type="date" value={endDate} onChange={e=>setEndDate(e.target.value)}/></label>
+        <label className="field">Synopsis<textarea value={synopsis} maxLength={5000} onChange={e=>setSynopsis(e.target.value)}/></label>
         <div className="field">
           <label htmlFor="manual-status">Library status</label>
           <select
@@ -144,11 +161,11 @@ export function ManualDialog({ onClose }: { onClose: () => void }) {
           </p>
         )}
         <div className="actions">
-          <button className="btn" type="button" onClick={onClose}>
+          <button className="btn" type="button" onClick={()=>onClose()}>
             Cancel
           </button>
-          <button className="btn primary" type="submit">
-            Preview add
+          <button className="btn primary" type="submit" disabled={pending}>
+            {initial?"Save metadata":"Add to library"}
           </button>
         </div>
       </form>
@@ -267,7 +284,7 @@ export default function Discover() {
         ]}
       />
       <SelectField
-        label="Format (fixture)"
+        label="Format"
         value={format}
         onChange={setFormat}
         options={[
@@ -373,7 +390,7 @@ export default function Discover() {
                   <h2 className="cinematic">{featured.display_title}</h2>
                   <p>
                     {featured.synopsis ??
-                      "Fictional development fixture. Synopsis and release date unavailable."}
+                      "Manual catalogue title. Synopsis and release date may be unknown."}
                   </p>
                   <div className="actions">
                     <ButtonLink href={`/title/${featured.title_id}`} primary>
@@ -396,7 +413,7 @@ export default function Discover() {
                           (entry) => entry.title.title_id === title.title_id,
                         ) ? (
                           <span className="status completed">
-                            In preview library
+                            In library
                           </span>
                         ) : (
                           <button
@@ -404,7 +421,7 @@ export default function Discover() {
                             type="button"
                             onClick={() => add(title)}
                           >
-                            Preview add
+                            Add to library
                           </button>
                         )
                       }
@@ -428,7 +445,7 @@ export default function Discover() {
                     </>
                   }
                 >
-                  Try a different title or create a manual preview entry.
+                  Try a different title or create a manual title.
                 </EmptyState>
               )}
               {matches.length > limit && (
@@ -445,9 +462,9 @@ export default function Discover() {
       </PreviewBoundary>
       {manual && data && (
         <ManualDialog
-          onClose={() => {
+          onClose={(saved) => {
             setManual(false);
-            if (params.get("manual") === "1")
+            if (!saved && params.get("manual") === "1")
               router.replace("/discover", { scroll: false });
           }}
         />

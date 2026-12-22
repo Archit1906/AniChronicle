@@ -261,3 +261,7 @@ Tool reference: https://openapi-ts.dev/cli
 ## Phase 3.6 patch
 
 Contract 1.0.1 adds HTTP 408 REQUEST_TIMEOUT and 413 PAYLOAD_TOO_LARGE to the bootstrap operation, preserving the existing route and schemas. Backend and frontend checks regenerate matching artifacts. The 1.0.0 release reference remains historical. Real typed frontend gateway verification passed.
+
+## Phase 5 actual contract (v1.1.0)
+
+The earlier inventory above is historical. The actual snapshot includes the private profile, manual catalogue, library, session, progress, dashboard and activity routes listed in the [Phase 5 report](phase5-report.md). The generated gateway allowlist follows the actual methods and UUID paths. Unimplemented draft endpoints are still absent from the live contract. Mutating requests require verified Auth and revision/operation identities as applicable. DELETE library requires an explicit confirmation query. Read-only results and errors are private, no-store.

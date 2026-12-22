@@ -97,7 +97,7 @@ def inspect(db: psycopg.Connection) -> dict[str, Any]:
         assert len(roles) == 2 and not any(any(row[1:]) for row in roles)
         cursor.execute("SELECT version_num FROM ani_migrations.alembic_version")
         version = cursor.fetchone()
-        assert version == ("0004_policies",)
+        assert version == ("0005_core_release",)
     return {
         "records": records,
         "tables": tables,

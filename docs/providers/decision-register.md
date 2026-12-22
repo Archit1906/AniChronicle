@@ -161,3 +161,7 @@ requires a separate permission, capacity and privacy review.
 ## Phase 3.6 confirmation
 
 MAL remains PENDING and live access is disabled, including startup rejection of live opt-in. No live MAL requests occurred. Wikidata local-only authorized capabilities and previous live evidence remain unchanged; this phase reran provider regression tests. Fixture provider requires explicit local/test mode and uses synthetic data. Manual entry is future connected functionality, and no approved automatic production discovery provider exists. The default disabled provider did not prevent health/readiness or actual Auth integration.
+
+## Phase 5 provider decision
+
+Manual title entry and owner-visible local catalogue search are active. The controlled local Wikidata proof and earlier decision register remain valid. The live core API does not import provider metadata or artwork, and automatic discovery is disabled. MAL remains pending. Provider candidate additions return a typed disabled error. Canonical title UUIDs and existing external identity constraints protect identity; similarly named manual titles remain distinct.

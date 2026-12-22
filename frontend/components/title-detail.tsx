@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useWorkspace, PreviewBoundary } from "./workspace-state";
 import { ActivityRows, QuickLog } from "./dashboard";
+import { ManualDialog } from "./discover";
 import {
   ButtonLink,
   Cover,
@@ -70,7 +71,7 @@ function ProgressEditor({
   return (
     <Dialog title="Edit progress" onClose={onClose}>
       <p className="muted">
-        {entry.title.display_title} · Pass {currentSession(entry).number}
+        {entry.title.display_title} · {currentSession(entry).number ? "Pass "+currentSession(entry).number : "No session"}
       </p>
       <div className="field">
         <label htmlFor="unit-kind">Unit type</label>
@@ -112,7 +113,7 @@ function ProgressEditor({
             : "Clears only the explicitly selected completed unit; history is retained."}
       </p>
       <form
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault();
           if (
             !label.trim() ||
@@ -127,13 +128,13 @@ function ProgressEditor({
             setConfirm(true);
             return;
           }
-          log(
+          if (!await log(
             entry.entry_id,
             unitKind,
             label.trim(),
             precision === "date" ? date : null,
             mode,
-          );
+          )) return;
           onClose();
         }}
       >
@@ -212,7 +213,7 @@ function ProgressEditor({
                 ? `Complete ${affected} ordered units through`
                 : "Log"}{" "}
             {unitKind} {label}. Date: {precision === "date" ? date : "unknown"}.
-            This change is local to the mock workspace.
+            Confirm to save this change to your account.
           </div>
         )}
         {error && (
@@ -225,7 +226,7 @@ function ProgressEditor({
             Cancel
           </button>
           <button className="btn primary" type="submit">
-            {confirm ? "Confirm preview change" : "Review change"}
+            {confirm ? "Confirm change" : "Review change"}
           </button>
         </div>
       </form>
@@ -245,10 +246,12 @@ function EntryEditor({
     entry.rating === null ? "" : String(entry.rating),
   );
   const [confirm, setConfirm] = useState(false);
+  const [started,setStarted]=useState(entry.started_on??"");
+  const [finished,setFinished]=useState(entry.finished_on??"");
   return (
     <Dialog title="Edit library entry" onClose={onClose}>
       <form
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault();
           if (
             status === "completed" &&
@@ -258,10 +261,10 @@ function EntryEditor({
             setConfirm(true);
             return;
           }
-          edit(entry.entry_id, {
+          if (!await edit(entry.entry_id, {
             status,
-            rating: rating === "" ? null : Number(rating),
-          });
+            rating: rating === "" ? null : Number(rating), started_on:started||null,finished_on:finished||null,
+          })) return;
           onClose();
         }}
       >
@@ -299,6 +302,8 @@ function EntryEditor({
             ))}
           </select>
         </div>
+        <label className="field">Started on<input type="date" value={started} onChange={e=>setStarted(e.target.value)}/></label>
+        <label className="field">Finished on<input type="date" value={finished} onChange={e=>setFinished(e.target.value)}/></label>
         {confirm && (
           <div className="notice" role="status">
             Mark this title completed? Unlogged units will remain unlogged and
@@ -310,7 +315,7 @@ function EntryEditor({
             Cancel
           </button>
           <button className="btn primary" type="submit">
-            {confirm ? "Confirm completion" : "Preview update"}
+            {confirm ? "Confirm completion" : "Save changes"}
           </button>
         </div>
       </form>
@@ -320,6 +325,7 @@ function EntryEditor({
 export default function TitleDetail({ id }: { id: string }) {
   const { data, add, edit, remove, startPass } = useWorkspace();
   const [tab, setTab] = useState("overview");
+  const [metadataEditor,setMetadataEditor]=useState(false);
   const [editor, setEditor] = useState(false);
   const [entryEditor, setEntryEditor] = useState(false);
   const [newPass, setNewPass] = useState(false);
@@ -328,6 +334,7 @@ export default function TitleDetail({ id }: { id: string }) {
   const [notes, setNotes] = useState<string | null>(null);
   const title = data?.titles.find((item) => item.title_id === id);
   const entry = data?.entries.find((item) => item.title.title_id === id);
+  if (!data) return <PreviewBoundary><></></PreviewBoundary>;
   if (!title)
     return (
       <>
@@ -336,7 +343,7 @@ export default function TitleDetail({ id }: { id: string }) {
           title="This title could not be found"
           action={<ButtonLink href="/discover">Back to Discover</ButtonLink>}
         >
-          The title is unavailable or is not part of your development session.
+          The title is unavailable to this account.
         </EmptyState>
       </>
     );
@@ -391,7 +398,7 @@ export default function TitleDetail({ id }: { id: string }) {
               </>
             ) : (
               <button className="btn primary" onClick={() => add(title)}>
-                Preview add to library
+                Add to library
               </button>
             )}
           </div>
@@ -412,9 +419,10 @@ export default function TitleDetail({ id }: { id: string }) {
           {tab === "overview" ? (
             <>
               <h2>Overview</h2>
+              {title.metadata_state==="manual"&&<button className="btn" onClick={()=>setMetadataEditor(true)}>Edit metadata</button>}
               <p>
                 {title.synopsis ??
-                  "Synopsis unavailable for this fictional title."}
+                  "Synopsis unavailable."}
               </p>
               <dl className="facts">
                 <div>
@@ -423,7 +431,7 @@ export default function TitleDetail({ id }: { id: string }) {
                 </div>
                 <div>
                   <dt>Format</dt>
-                  <dd>{data?.formats[id] ?? "Unknown"}</dd>
+                  <dd>{data?.formats[id] || "Unknown"}</dd>
                 </div>
                 <div>
                   <dt>Release status</dt>
@@ -441,7 +449,7 @@ export default function TitleDetail({ id }: { id: string }) {
                 )}
                 <div>
                   <dt>Source</dt>
-                  <dd>Development fixture</dd>
+                  <dd>Manual catalogue</dd>
                 </div>
               </dl>
               {title.genres?.length ? <p>{title.genres.join(", ")}</p> : null}
@@ -464,7 +472,7 @@ export default function TitleDetail({ id }: { id: string }) {
                   </div>
                 </>
               ) : (
-                <p>Add this title to preview tracking.</p>
+                <p>Add this title to your library.</p>
               )}
             </>
           ) : tab === "progress" ? (
@@ -558,7 +566,7 @@ export default function TitleDetail({ id }: { id: string }) {
                   )}
                 />
               ) : (
-                <p>No recorded activity in this preview.</p>
+                <p>No recorded activity.</p>
               )}
             </>
           ) : (
@@ -567,7 +575,7 @@ export default function TitleDetail({ id }: { id: string }) {
               {entry ? (
                 <>
                   <p>
-                    Plain-text preview notes. Changes do not leave this session.
+                    Private notes saved to your account.
                   </p>
                   <label className="field">
                     Notes
@@ -579,14 +587,14 @@ export default function TitleDetail({ id }: { id: string }) {
                   </label>
                   <button
                     className="btn primary"
-                    onClick={() => {
-                      edit(entry.entry_id, {
+                    onClick={async () => {
+                      if (!await edit(entry.entry_id, {
                         private_notes: notes ?? entry.private_notes ?? null,
-                      });
+                      })) return;
                       setNotes(null);
                     }}
                   >
-                    Preview save
+                    Save notes
                   </button>
                 </>
               ) : (
@@ -600,7 +608,7 @@ export default function TitleDetail({ id }: { id: string }) {
           {entry ? (
             <>
               <p className="meta">
-                Pass {currentSession(entry).number} · {statusLabel(entry)}
+                {currentSession(entry).number ? "Pass "+currentSession(entry).number : "No session"} · {statusLabel(entry)}
               </p>
               <ProgressDisplay progress={entry.progress} />
               <hr />
@@ -640,7 +648,7 @@ export default function TitleDetail({ id }: { id: string }) {
                   className="btn danger"
                   onClick={() => setRemoveConfirm(true)}
                 >
-                  Remove preview entry
+                  Remove library entry
                 </button>
               </div>
             </>
@@ -662,7 +670,7 @@ export default function TitleDetail({ id }: { id: string }) {
         >
           <p>
             The new pass begins with zero logged units. All previous sessions,
-            ratings and notes are preserved in this development preview.
+            ratings and notes are preserved in your account.
           </p>
           <div className="actions">
             <button className="btn" onClick={() => setNewPass(false)}>
@@ -670,24 +678,23 @@ export default function TitleDetail({ id }: { id: string }) {
             </button>
             <button
               className="btn primary"
-              onClick={() => {
-                startPass(entry.entry_id);
+              onClick={async () => {
+                if (!await startPass(entry.entry_id)) return;
                 setNewPass(false);
               }}
             >
-              Start preview session
+              Start session
             </button>
           </div>
         </Dialog>
       )}
       {entry && removeConfirm && (
         <Dialog
-          title="Remove preview title?"
+          title="Remove library title?"
           onClose={() => setRemoveConfirm(false)}
         >
           <p>
-            This removes this entry and its local session history from the
-            development preview.
+            This removes the title from your library. Its history is retained.
           </p>
           <div className="actions">
             <button className="btn" onClick={() => setRemoveConfirm(false)}>
@@ -702,6 +709,7 @@ export default function TitleDetail({ id }: { id: string }) {
           </div>
         </Dialog>
       )}
+      {metadataEditor&&<ManualDialog initial={title} onClose={()=>setMetadataEditor(false)}/>}
     </PreviewBoundary>
   );
 }

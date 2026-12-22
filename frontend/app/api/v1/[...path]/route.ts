@@ -1,5 +1,5 @@
 import { authConfig } from "../../../../lib/auth/config";
-import { gatewayPath, gatewayRequestAllowed, emptyRequestBody, forwardProfile, safeError } from "../../../../lib/auth/gateway";
+import { gatewayPath, gatewayRequestAllowed, emptyRequestBody, forwardProfile, forwardCore, safeError } from "../../../../lib/auth/gateway";
 import { serverAuth, verifiedSession } from "../../../../lib/auth/server";
 import { isUuid } from "../../../../lib/contracts/types";
 
@@ -14,18 +14,19 @@ async function handle(request: Request, context: Context) {
     const config = authConfig();
     if (!config) return safeError(503, id);
     if (!gatewayRequestAllowed(request, config)) return safeError(403, id);
-    if (request.method === "POST" && !await emptyRequestBody(request)) return safeError(422, id);
+    if (path === "/v1/me/bootstrap" && !await emptyRequestBody(request)) return safeError(422, id);
     const client = await serverAuth(config);
     const session = client && await verifiedSession(client);
     if (!session) return safeError(401, id);
-    return await forwardProfile(config, path, request.method, session, id);
+    if (request.method === "GET" && path === "/v1/me" || path === "/v1/me/bootstrap") return await forwardProfile(config, path, request.method, session, id);
+    return await forwardCore(config, path, request, session, id);
   } catch { return safeError(503, id); }
 }
 export const dynamic = "force-dynamic";
 export const GET = handle;
 export const POST = handle;
 export function HEAD() { return safeError(405, crypto.randomUUID()); }
-export const PATCH = HEAD;
-export const DELETE = HEAD;
+export const PATCH = handle;
+export const DELETE = handle;
 export const PUT = HEAD;
 export const OPTIONS = HEAD;

@@ -1,4 +1,4 @@
-"""Bound the direct profile bootstrap request before parsing it."""
+"""Bound authenticated mutation bodies before parsing them."""
 
 import asyncio
 
@@ -25,19 +25,20 @@ class ProfileBodyLimit:
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if (
             scope["type"] != "http"
-            or scope["path"] != "/v1/me/bootstrap"
-            or scope["method"] != "POST"
+            or not scope["path"].startswith("/v1/")
+            or scope["method"] not in ("POST", "PATCH", "DELETE")
         ):
             await self.app(scope, receive, send)
             return
 
+        limit = self.max_bytes if scope["path"] == "/v1/me/bootstrap" else 65536
         request = Request(scope, receive)
         declared = request.headers.getlist("content-length")
         if declared:
             if len(declared) != 1 or not declared[0].isascii() or not declared[0].isdecimal():
                 await error_response(request, 400)(scope, receive, send)
                 return
-            if len(declared[0]) > 10 or int(declared[0]) > self.max_bytes:
+            if len(declared[0]) > 10 or int(declared[0]) > limit:
                 await error_response(request, 413)(scope, receive, send)
                 return
 
@@ -49,7 +50,7 @@ class ProfileBodyLimit:
                     if message["type"] == "http.disconnect":
                         return
                     chunk = message.get("body", b"")
-                    if len(buffer) + len(chunk) > self.max_bytes:
+                    if len(buffer) + len(chunk) > limit:
                         await error_response(request, 413)(scope, receive, send)
                         return
                     buffer.extend(chunk)

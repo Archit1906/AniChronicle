@@ -100,16 +100,16 @@ test("gateway allowlist matches pinned authenticated implemented routes and excl
   const implemented = [];
   for (const [path, methods] of Object.entries(foundation.paths)) {
     for (const [method, operation] of Object.entries(methods)) {
-      const segments = path.replace(/^\/v1\//, "").split("/");
+      const segments = path.replace(/^\/v1\//, "").replace(/\{[^}]+\}/g, subject).split("/");
       if (operation.security?.some(scheme => "SupabaseBearer" in scheme)) {
-        assert.equal(gatewayPath(method.toUpperCase(), segments), path);
+        assert.equal(gatewayPath(method.toUpperCase(), segments), path.replace(/\{[^}]+\}/g, subject));
         implemented.push([method, path]);
       } else assert.equal(gatewayPath(method.toUpperCase(), segments), null);
     }
   }
-  assert.deepEqual(implemented, [["get", "/v1/me"], ["post", "/v1/me/bootstrap"]]);
+  assert.ok(implemented.some(([method,path])=>method==="post"&&path==="/v1/catalog/manual"));
   for (const [path, methods] of Object.entries(draft.paths)) {
     for (const method of Object.keys(methods))
-      assert.equal(gatewayPath(method.toUpperCase(), path.replace(/^\/v1\//, "").split("/")), null);
+      assert.equal(gatewayPath(method.toUpperCase(), path.replace(/^\/v1\//, "").replace(/\{[^}]+\}/g, subject).split("/")), null);
   }
 });

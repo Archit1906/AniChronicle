@@ -230,3 +230,7 @@ runtime role ownership, BYPASSRLS, admin privileges or direct Auth-table access.
 ## Phase 3.6 audit
 
 Real local two-user Auth proof passed registration, login, logout, refresh, idempotent bootstrap, CSRF, unsafe redirect and allowlist rejection, restricted DB access and pool isolation. Backend tests cover invalid JWTs, signature/issuer/audience/expiry/subject/key handling, SQL rollback and RLS. Added request/response limits, safe error logging, hidden SQL parameters, restricted readiness and migration role checks. Secret scan reports redacted findings by path/category; dependency audits are clear after the PostCSS override. See [verification evidence](verification-report.md) and [risk register](risk-register.md). Hosted Auth confirmation/recovery, managed connection and monitoring, production CSP, backup/retention and hosted log/caching checks remain a closed deployment gate.
+
+## Phase 5 threat boundary verification
+
+Verified Auth subject is the sole owner source. Gateway routes are fixed methods and UUID paths with bounded bodies, private no-store responses and same-origin mutation checks. User-supplied ownership is absent from core commands. The runtime role uses forced RLS; owner mutation locking, revision checks, and operation fingerprints prevent overwrites or duplicate event application. PostgreSQL regressions tested account and session isolation. The independent real-browser proof denied an outsider title ID. See [Phase 5 report](phase5-report.md).

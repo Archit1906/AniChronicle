@@ -37,11 +37,11 @@ def test_foundation_response_shapes_and_capabilities():
     with TestClient(app) as client:
         assert LiveStatus.model_validate(client.get("/health/live").json()).status == "live"
         version = VersionInfo.model_validate(client.get("/v1/version").json())
-        assert version.version == "0.1.0" and version.api == "v1"
-        assert version.contract_version == "1.0.1"
+        assert version.version == "0.2.0" and version.api == "v1"
+        assert version.contract_version == "1.1.0"
         flags = Capabilities.model_validate(client.get("/v1/capabilities").json())
         assert flags.myanimelist is False
-        assert not any(flags.model_dump().values())
+        assert flags.automatic_discovery is False
         ready = client.get("/health/ready")
         status = ReadyStatus.model_validate(ready.json()).status
         assert (status, ready.status_code) in (("ready", 200), ("not_ready", 503))
@@ -74,7 +74,7 @@ def test_standard_errors_correlation_and_redaction():
             )
         finally:
             app.dependency_overrides.pop(authenticated_user, None)
-        not_found = client.get("/v1/library")
+        not_found = client.get("/v1/collections")
         assert not_found.status_code == 404
         assert ErrorEnvelope.model_validate(not_found.json()).error.code == "NOT_FOUND"
 
@@ -149,16 +149,24 @@ def test_openapi_security_and_draft_separation():
     draft, _ = draft_artifacts()
     assert draft["x-implementation-status"] == "draft"
     for endpoint in ENDPOINTS:
-        assert endpoint.method.lower() not in runtime["paths"].get(endpoint.path, {})
+        if endpoint.method.lower() in runtime["paths"].get(endpoint.path, {}):
+            assert endpoint.method.lower() not in draft["paths"].get(endpoint.path, {})
+            continue
         operation = draft["paths"][endpoint.path][endpoint.method.lower()]
         assert operation["x-implementation-status"] == "draft"
-    assert len(ENDPOINTS) == sum(len(methods) for methods in draft["paths"].values())
+    assert all(
+        method not in runtime["paths"].get(path, {})
+        for path, methods in draft["paths"].items()
+        for method in methods
+    )
 
 
 def test_all_draft_examples_and_fixtures_roundtrip():
     samples, fixtures = examples()
     document, fixture_data = draft_artifacts()
     for endpoint in ENDPOINTS:
+        if endpoint.method.lower() not in document["paths"].get(endpoint.path, {}):
+            continue
         operation = document["paths"][endpoint.path][endpoint.method.lower()]
         for model in (endpoint.request, endpoint.response, endpoint.query):
             if model is not None:
