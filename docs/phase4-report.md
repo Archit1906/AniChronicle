@@ -1,6 +1,6 @@
 # Phase 4 implementation report — AniChronicles
 
-**Delivery: Core frontend implemented for authenticated local development review.** The owner approved the representative light/dark desktop/mobile mockups and confirmed the current Git arrangement before implementation. Use [the local preview guide](phase4-local-preview.md) to run it. Real Supabase authentication and the existing profile API are connected; all unfinished business operations are explicit typed development previews. Phase 5 requires a separate owner decision.
+**Delivery: Phase 4 COMPLETE - owner accepted the core frontend handoff.** The owner approved the representative light/dark desktop/mobile mockups and confirmed the current Git arrangement before implementation. Use [the local preview guide](phase4-local-preview.md) to run it. Real Supabase authentication and the existing profile API are connected; all unfinished business operations are explicit typed development previews. Phase 5 requires a separate owner decision.
 
 ## Delivered scope
 
@@ -75,7 +75,15 @@ See also [empty dashboard](phase4-screenshots/dashboard-empty.png) and [mobile n
 - Connect real authorized catalogue/manual entry, library CRUD, account preference updates, session/progress commands, revision/idempotency/correction and history transactions using the pinned contracts. Backend remains the sole authority.
 - MAL permission remains PENDING. No production automatic catalogue discovery or permitted external artwork. Format and genre samples are synthetic; missing dates and season remain unknown.
 - Full calendar, collections, franchise, analytics, recommendations, offline/PWA sync, import/export, deletion and reminders are later phases with dependencies. Hosted email recovery and public deployment require their existing gates. Optional onboarding display name/media/genre fields are illustrative; device appearance preferences are stored locally.
-- Owner final review of the actual screens and explicit Phase 5 authorization required.
+- Owner approved the actual rendered Phase 4 screens on 22 December 2026. Separate explicit Phase 5 authorization is required.
 
-Git baseline is dcb69dd084c418f08c757e1d5c56bc54cae13293 (Phase 3.6), API contract v1.0.1. Phase 4 is published on the dedicated `phase-4-core-frontend` branch; the final publication and CI evidence will be recorded after verification. No Phase 5 implementation was started. The isolated synthetic Auth stack was removed after verification; the owner’s existing PostgreSQL container remained healthy on port 5433.
+Git baseline is dcb69dd084c418f08c757e1d5c56bc54cae13293 (Phase 3.6), API contract v1.0.1. Phase 4 is published on the dedicated `phase-4-core-frontend` branch; the publication and CI evidence are recorded below. No Phase 5 implementation was started. The isolated synthetic Auth stack was removed after verification; the owner’s existing PostgreSQL container remained healthy on port 5433.
 
+
+## Final publication, verification and acceptance (22 December 2026)
+
+- Verified source revision: f124d870f4fb148b7b79feef22b0a74c4121141f. The 77 changed files, including 30 actual screenshot files, were individually committed and pushed to the dedicated branch. Later individual documentation-only commits record owner approval and CI evidence.
+- Backend [GitHub Actions run 50970358483](https://github.com/Archit1906/AniChronicle/actions/runs/50970358483) at e8a568e5cb0a0c074700daa8bce984217d6cf2bb: success, 104 passed, zero failed or skipped, one existing Starlette/httpx warning. Migration, schema drift, secret and dependency checks passed.
+- Frontend [GitHub Actions run 50970369138](https://github.com/Archit1906/AniChronicle/actions/runs/50970369138) at f124d870f4fb148b7b79feef22b0a74c4121141f: success, 19 passed, zero failed or skipped. Locked install, audit, generated contracts, lint, typecheck, production build, Playwright Chromium install and the new fixture-disabled production smoke all succeeded. No fictional fixture title was present in production client bundles.
+- Pre-publication heuristic redacted scan on the verified source scanned 186 tracked files and 293 historical blobs with zero potential findings. The original project frontend also installed its frozen dependencies and passed TypeScript checks. The owner's existing database configuration and records were preserved.
+- The owner approved the actual rendered UI for Phase 4 handoff. Final status **COMPLETE**. No Phase 5 server business functionality or live MyAnimeList integration was introduced.
