@@ -1,4 +1,4 @@
-# Implementation status — Phase 3.1 / 3.2 / 3.3 / 3.3.1 / 3.4 / 3.5
+# Implementation status — Phase 3 / 4
 
 ## Delivered
 - [x] One Git repository with separate independent frontend/backend workspaces
@@ -155,7 +155,7 @@ The Phase 3.5 local acceptance criteria are verified. Draft business contracts
 remain non-operational; hosting and verified email delivery remain gated.
 
 ## Not yet implemented or validated
-- Phase 3.6: full handoff, cloud/backup/restore and final acceptance.
+- Hosted deployment remains pending; local Phase 3.6 recovery was later verified.
 - Core progress service, idempotent replay, sync conflicts, correction/undo,
   CRUD and analytics endpoints remain later work; DB constraints are not those services.
 - UI design pages and advanced data tables remain later phases.
@@ -166,7 +166,7 @@ remain non-operational; hosting and verified email delivery remain gated.
 ## Next action
 Phase 3.5 local contract and authenticated integration verification is complete.
 Hosted preview/production remains gated; MAL permission remains PENDING.
-Phase 3.6 has not started.
+This historical next action was superseded by the Phase 3.6 verification below.
 
 ## Phase 3.6 verification and readiness (21 Dec 2026)
 
@@ -179,3 +179,16 @@ Phase 3.6 has not started.
 - [ ] Owner confirmation of ADR-001, high-fidelity UI approval and Phase 4 authorization; hosted deployment gates still closed.
 
 **CONDITIONALLY READY**. MAL stays PENDING; automatic production catalogue unavailable. See [final report](phase3-report.md) and [evidence](verification-report.md).
+
+## Phase 4 core frontend (21 Dec 2026)
+
+- [x] Owner confirmed the existing independent workspace arrangement and approved the representative visual mockups before implementation.
+- [x] Semantic Midnight Violet tokens, locally self-hosted licensed Noto Japanese typography, Lucide icons, shared UI and responsive top navigation.
+- [x] Real Auth screens, profile, sign-out, optional onboarding, authenticated dashboard and protected route shell.
+- [x] Typed local fixture discovery/search, manual title entry, two libraries, grid/list, sorting, progress, rating and status preview, title detail, history and notes.
+- [x] Device theme and preferences, disabled supporting functions, explicit fixture state selector.
+- [x] Fixture data remains opt-in and memory-only; actual foundation contract pin unchanged. No new backend domain APIs or migrations.
+- [x] 19 frontend tests, local real Auth and production smoke, seven responsive widths, 30 actual screenshots, lint/types/build/contract/audit passed. Owner final review remains outstanding.
+- [ ] Connected catalogue, manual creation, persistence, progress transactions, account preference mutations and hosted recovery remain upcoming work.
+
+Read [approval](phase4-review.md), [run instructions](phase4-local-preview.md), [components](phase4-components.md) and [Phase 4 report](phase4-report.md). Phase 5 requires owner authorization.
