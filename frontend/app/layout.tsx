@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/noto-sans-jp";
+import "@fontsource-variable/noto-serif-jp";
 import "./globals.css";
-export const metadata: Metadata = { title: "AniChronicles — Foundation", description: "Engineering foundation status" };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+import { themeScript } from "../lib/theme-init";
+export const metadata: Metadata = {
+  title: "AniChronicles",
+  description: "Your private anime and reading collection",
+};
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
 }
