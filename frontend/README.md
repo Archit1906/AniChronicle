@@ -6,8 +6,7 @@ BACKEND_API_BASE_URL to the fixed local FastAPI origin. No client-side domain
 token or metadata provider key exists. The status route and local authentication
 foundation are implemented.
 The web server fetches live backend version/readiness with timeout and no
-cache; no fake catalogue or login is shown. Midnight Violet base tokens are
-included; the main design system/pages are reserved for Phase 4.
+cache; no fake catalogue or login is shown. The approved Midnight Violet design system and core Phase 4 pages are implemented.
 
 Set the Auth values in `.env.local`, or use the isolated proof setup in
 [docs/security.md](../docs/security.md). `/login` provides password registration
@@ -23,10 +22,16 @@ Phase 3.5 uses pinned backend snapshots in `contracts/` and generated
 TypeScript in `lib/contracts/`. Run `pnpm contract:generate` after a reviewed
 backend contract export and `pnpm contract:check` to verify digest and generated
 outputs. The account page uses the same-origin typed client in `lib/api-client.ts`.
-For future UI work, use the explicit dev/test fixture service with
+The Phase 4 UI uses the explicit dev/test fixture service with
 `APP_ENV=local` and `DEV_FIXTURE_MODE=true`; real API failures remain errors.
 See [integration and fixture documentation](../docs/api-contracts.md).
 
 ## Phase 3.6 validation and handoff
 
 See [environment setup](../docs/environment-setup.md), [verification](../docs/verification-report.md), [final report](../docs/phase3-report.md) and [handoff](../docs/phase4-handoff.md). Runtime pins are Python 3.12.16 / uv 0.13.16 and Node 24.14.0 / pnpm 11.25.0. Contract version 1.0.1. Local Auth proof passed; hosted deployment and Phase 4 require owner approval.
+
+## Phase 4 authenticated frontend preview
+
+Follow [Phase 4 local preview](../docs/phase4-local-preview.md) to start the isolated real Supabase Auth proof and Next.js in development mode. The protected Dashboard, Discover, Anime and Reading libraries, detail, settings and supporting preview screens use typed, fictional in-memory data only when `APP_ENV=local` and `DEV_FIXTURE_MODE=true`. Actual auth and profile calls remain the implemented foundation endpoints. Production builds reject fixtures. See [component inventory](../docs/phase4-components.md) and [implementation report](../docs/phase4-report.md).
+
+The browser smoke command is `node scripts/probe-phase4.mjs` after the explicitly opted-in local setup. It uses installed Edge by default and captures actual screenshots.
