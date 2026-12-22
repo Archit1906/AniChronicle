@@ -1,12 +1,11 @@
 # AniChronicles
 
 A private anime, manga, manhwa and manhua tracking application. This repository
-contains the **Phase 3.1–3.6 engineering foundation** and a local-only metadata
+contains the **Phase 3 engineering foundation and Phase 4 core frontend** and a local-only metadata
 provider proof. MyAnimeList permission is PENDING and its adapter runs only with
 synthetic HTTP responses in tests. Phase 3.4 adds verified Supabase authentication,
 private profile bootstrap and a protected account page with an explicit local
-setup. Catalogue and tracking UI remain later work. Authentication and metadata
-providers are disabled by default.
+setup. The approved Phase 4 interface uses authenticated development-only fixtures. Real catalogue and tracking business services remain future work. Authentication and metadata providers are disabled by default.
 
 ## Layout
 
@@ -98,3 +97,14 @@ and [backend instructions](backend/README.md). No Supabase account required yet.
 - [77-requirement traceability matrix](docs/requirements-traceability.md)
 - [Risk register](docs/risk-register.md)
 - [Phase 4 handoff](docs/phase4-handoff.md)
+
+## Phase 4 core frontend
+
+The owner approved the representative visual mockups and the existing independent workspace arrangement. Real local Auth and profile APIs remain connected. Dashboard, Discover, Anime/Reading libraries, title detail, progress editing and Settings are available through the explicit local development fixture preview.
+
+- [Run the Phase 4 local preview](docs/phase4-local-preview.md)
+- [Design approval](docs/phase4-review.md)
+- [Shared components](docs/phase4-components.md)
+- [Phase 4 implementation report](docs/phase4-report.md)
+
+MAL remains PENDING and disabled. Hosted deployment is still gated. Phase 5 business API implementation is outside this release.

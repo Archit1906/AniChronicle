@@ -24,6 +24,6 @@ export default function ProfileFoundation() {
     return () => { controller.abort(); window.removeEventListener("pageshow", checkRestoredPage); };
   }, [attempt]);
   if (state.status === "loading") return <p role="status">Loading your profile…</p>;
-  if (state.status === "error") return <div role="alert"><p>{state.message}</p><button onClick={() => { setState({ status: "loading" }); setAttempt(n => n + 1); }}>Retry</button></div>;
+  if (state.status === "error") return <div role="alert"><p>{state.message}</p><button className="btn" onClick={() => { setState({ status: "loading" }); setAttempt(n => n + 1); }}>Retry</button></div>;
   return <dl><dt>Display name</dt><dd>{state.profile.display_name}</dd><dt>Time zone</dt><dd>{state.profile.time_zone}</dd><dt>Theme</dt><dd>{state.profile.theme}</dd></dl>;
 }

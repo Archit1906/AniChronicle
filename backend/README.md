@@ -83,7 +83,7 @@ totals and relations. A live provider is never selected in test/preview/prod.
 
 To disable, stop the API and set METADATA_PROVIDER=none, METADATA_LIVE_ENABLED=false,
 DEV_FIXTURE_MODE=false; restart. No migration or DB reseed is required for 3.3.
-The current frontend remains the Phase 3 foundation status page.
+The frontend includes the approved Phase 4 workspace with authenticated development-only fixtures; catalogue and tracking business APIs remain unavailable.
 
 ## MyAnimeList offline proof (Phase 3.3.1)
 
@@ -134,3 +134,5 @@ foundation status and has no MAL credentials or direct provider calls.
 ## Phase 3.6 validation and handoff
 
 See [environment setup](../docs/environment-setup.md), [verification](../docs/verification-report.md), [final report](../docs/phase3-report.md) and [handoff](../docs/phase4-handoff.md). Runtime pins are Python 3.12.16 / uv 0.13.16 and Node 24.14.0 / pnpm 11.25.0. Contract version 1.0.1. Local Auth proof passed; hosted deployment and Phase 4 require owner approval.
+
+Phase 4 did not modify backend domain services or migrations. See [Phase 4 local preview](../docs/phase4-local-preview.md) for running the existing isolated Auth stack with the revised frontend.
