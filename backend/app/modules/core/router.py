@@ -1,7 +1,7 @@
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Path, Query
 from sqlalchemy import select
 
 from app.contracts import draft as d
@@ -10,9 +10,12 @@ from app.contracts.errors import error_responses
 from app.contracts.foundation import Profile
 from app.db.models import media_units, tracking_sessions
 from app.modules.auth.verification import User
+from app.modules.catalogue.providers.base import MetadataProvider
+from app.modules.catalogue.providers.models import MediaKind, SearchRequest, SourceIdentity
 
 from . import service as s
 from . import tracking as t
+from .candidate import candidate_view, get_candidate_provider
 
 router = APIRouter(prefix="/v1", tags=["Core tracking"])
 ERRORS = error_responses(400, 401, 403, 404, 408, 409, 413, 422, 503)
@@ -35,6 +38,48 @@ async def patch_profile(user: User, body: d.PreferencesPatch) -> Profile:
 async def search(user: User, query: Annotated[d.CatalogueQuery, Query()]) -> Page[d.TitleSummary]:
     async with s.account(user.subject) as db:
         return await s.search(db, query)
+
+
+CandidateProvider = Annotated[MetadataProvider, Depends(get_candidate_provider)]
+CANDIDATE_ERRORS = error_responses(400, 401, 403, 404, 408, 409, 422, 429, 501, 503)
+
+
+@router.get("/catalog/candidates", response_model=d.CandidatePage, responses=CANDIDATE_ERRORS)
+async def candidates(
+    user: User, adapter: CandidateProvider, query: Annotated[d.CandidateQuery, Query()]
+) -> d.CandidatePage:
+    result = await adapter.search(
+        SearchRequest(
+            query=query.query,
+            media_type=MediaKind(query.media_type) if query.media_type else None,
+            limit=query.limit,
+            offset=query.offset,
+        )
+    )
+    return d.CandidatePage(
+        items=[candidate_view(item) for item in result.items],
+        next_offset=result.next_offset,
+        partial_coverage=result.partial_coverage,
+    )
+
+
+@router.get(
+    "/catalog/candidates/{provider}/{source_type}/{source_id}",
+    response_model=d.CatalogueCandidate,
+    responses=CANDIDATE_ERRORS,
+)
+async def candidate_detail(
+    user: User,
+    adapter: CandidateProvider,
+    provider: Literal["kitsu", "wikidata"],
+    source_type: MediaKind,
+    source_id: Annotated[str, Path(pattern=r"^[A-Za-z0-9_-]{1,80}$")],
+) -> d.CatalogueCandidate:
+    return candidate_view(
+        await adapter.get_title(
+            SourceIdentity(provider=provider, source_type=source_type, source_id=source_id)
+        )
+    )
 
 
 @router.get("/catalog/titles/{title_id}", response_model=d.TitleDetail, responses=ERRORS)

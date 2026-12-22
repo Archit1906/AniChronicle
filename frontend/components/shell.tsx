@@ -6,6 +6,7 @@ import { Search, Menu, MoreHorizontal, UserRound, X } from "lucide-react";
 import { Brand } from "./ui";
 import { ThemeSwitcher } from "./theme";
 import WorkspaceState, { PreviewBanner } from "./workspace-state";
+import type { CatalogueCapabilities } from "../lib/status";
 
 const primary = [
   ["/dashboard", "Dashboard"],
@@ -25,8 +26,10 @@ const active = (path: string, href: string) =>
   path === href || path.startsWith(href + "/");
 export function Shell({
   children,
+  catalogueCapabilities,
 }: {
   children: ReactNode;
+  catalogueCapabilities: CatalogueCapabilities;
 }) {
   const path = usePathname();
   const [mobile, setMobile] = useState(false);
@@ -45,7 +48,7 @@ export function Shell({
     mobileButton.current?.focus();
   }
   return (
-    <WorkspaceState>
+    <WorkspaceState catalogueCapabilities={catalogueCapabilities}>
       <div className="viewport">
         <a href="#main-content" className="skip">
           Skip to content

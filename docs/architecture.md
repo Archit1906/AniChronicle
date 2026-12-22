@@ -142,3 +142,32 @@ Preserve the independently installable workspaces and existing migration history
 ## ADR-008 — Phase 4 workspace and fixture boundary
 
 The owner confirmed ADR-001 and approved representative high-fidelity desktop/mobile light/dark previews before frontend implementation. Workspace pages require the existing verified Supabase identity in both the protected proxy and server layout. The server alone invokes the explicitly gated fixture service, passing typed data to a session-memory React context. Without fixture opt-in, connected account pages render honest unavailable states. Fixture data is never a real-API fallback. Theme and device appearance preferences are local; no new backend domain endpoints or migrations are introduced. Browser tests use a real isolated Auth stack. The document referrer policy permits same-origin referrers so genuine browser form POSTs retain an Origin header; the exact origin/Fetch Metadata check and API no-store policy remain intact.
+
+## ADR-006 Kitsu candidate boundary (Phase 5.2.1)
+
+Kitsu is the preferred provider candidate. JSON:API anime/manga namespace and explicit
+subtype classification are separate, so correcting a reading classification does not change
+external resource identity. The adapter uses the existing normalized protocol and transient
+source records. The official schema documents categories, genres, episode number, length,
+dates and related-resource linkage. Known final totals require completed status.
+Reported counts and community score retain their original meaning and scale.
+
+The transport permits only injected synthetic HTTP responses, fixed HTTPS origin,
+GET routes, a bounded payload and offset, two attempts for transient errors, and
+rate-limit cooldown. Server-supplied continuation and artwork URLs are never fetched.
+The existing registry's preferred/fallback provider handles search availability and
+source-exact details, units and relations. Kitsu is preferred over mock Wikidata in tests.
+Manual tracking uses its own PostgreSQL transactions and cannot depend on provider availability.
+
+Candidate search and detail project into a separate Phase 5 contract without a fake UUID.
+The gateway requires verified authentication, fixed routes and bounded queries. Discover
+renders a candidate only when automatic_discovery is true and passes the source reference
+to the existing library command only when candidate_import is true. Both flags are false
+in the ordinary runtime. Community ratings and ownership data remain separate. Fallback
+poster cards remain in use.
+
+The existing shared catalogue policy and RLS stay intact. Actual provider ingestion requires
+confirmed data storage/retention rights and a reviewed canonical identity admission service
+that uses the existing unique external identifier and preserves current UUIDs. Client
+candidate fields must be verified from the approved provider before any persistence.
+No schema migration was required for this permission-gated release.

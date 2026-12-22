@@ -102,3 +102,12 @@ test("only typed bootstrap-required conflict is forwarded safely", async () => {
   assert.equal(data.error.code, "BOOTSTRAP_REQUIRED");
   assert.doesNotMatch(JSON.stringify(data), new RegExp(token));
 });
+
+
+test("candidate query forwarding accepts only bounded search parameters", () => {
+  const root=env.APP_ORIGIN + "/api/v1/catalog/candidates";
+  assert.equal(gatewayRequestAllowed(new Request(root + "?query=Garden&media_type=anime&offset=10&limit=5"), config), true);
+  for (const invalid of ["?query=Garden&url=https://evil.invalid", "?query=one&query=two", "?limit="+"x".repeat(513)]) {
+    assert.equal(gatewayRequestAllowed(new Request(root+invalid), config), false);
+  }
+});

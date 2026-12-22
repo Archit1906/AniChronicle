@@ -25,7 +25,7 @@ class ProviderError(Exception):
 
 class ProviderDisabled(ProviderError):
     code = "PROVIDER_DISABLED"
-    public_message = "No metadata provider is enabled. Manual tracking remains planned."
+    public_message = "No metadata provider is enabled. Manual tracking is available."
 
 
 class FeatureUnavailable(ProviderError):

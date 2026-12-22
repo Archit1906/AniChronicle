@@ -8,8 +8,14 @@ export function gatewayPath(method: string, segments: string[]): string | null {
   if (segments.some(segment => !/^[a-z0-9-]+$/i.test(segment))) return null;
   const path = segments.join("/");
   if (method === "PATCH" && path === "me") return "/v1/me";
-  if (method === "GET" && ["catalog/search","library","dashboard","activity"].includes(path)) return "/v1/" + path;
+  if (method === "GET" && ["catalog/search","catalog/candidates","library","dashboard","activity"].includes(path)) return "/v1/" + path;
   if (method === "POST" && ["catalog/manual","library"].includes(path)) return "/v1/" + path;
+  if (method === "GET" && segments.length === 5 && segments[0] === "catalog" && segments[1] === "candidates") {
+    const [, , provider, kind, sourceId] = segments;
+    const validKitsu = provider === "kitsu" && ["anime","manga"].includes(kind) && /^[1-9][0-9]{0,15}$/.test(sourceId);
+    const validWiki = provider === "wikidata" && ["anime","manga","manhwa","manhua"].includes(kind) && /^Q[1-9][0-9]{0,15}$/.test(sourceId);
+    return validKitsu || validWiki ? "/v1/" + path : null;
+  }
   if (segments.length === 3 && segments[0] === "catalog" && isUuid(segments[2]) &&
     ((segments[1] === "titles" && method === "GET") || (segments[1] === "manual" && method === "PATCH"))) return "/v1/" + path;
   if (segments.length === 4 && segments[0] === "catalog" && segments[1] === "titles" && isUuid(segments[2]) && segments[3] === "units" && method === "GET") return "/v1/" + path;
@@ -29,6 +35,7 @@ export function gatewayRequestAllowed(request: Request, config: AuthConfig): boo
   let allowed: string[] = [];
   if (request.method === "GET") {
     if (path === "catalog/search") allowed = [...page,"query","medium","reading_type","sort"];
+    else if (path === "catalog/candidates") allowed = ["query","media_type","offset","limit"];
     else if (path === "library") allowed = [...page,"query","medium","reading_type","status","genre","sort"];
     else if (path === "activity") allowed = [...page,"from_date","to_date"];
     else if (/(\/units|\/sessions|\/progress)$/.test(path)) allowed = page;

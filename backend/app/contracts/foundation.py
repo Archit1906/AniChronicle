@@ -17,13 +17,15 @@ class ReadyStatus(Contract):
 class VersionInfo(Contract):
     version: str
     api: Literal["v1"] = "v1"
-    contract_version: Literal["1.1.0"] = "1.1.0"
+    contract_version: Literal["1.2.0"] = "1.2.0"
 
 
 class Capabilities(Contract):
     authentication: bool
     catalogue: bool = False
-    automatic_discovery: Literal[False] = False
+    automatic_discovery: bool = False
+    candidate_import: bool = False
+    kitsu: Literal[False] = False
     manual_tracking: bool = False
     library: bool = False
     progress: bool = False
@@ -63,6 +65,8 @@ FOUNDATION_PATHS = frozenset(
         "/v1/me",
         "/v1/me/bootstrap",
         "/v1/catalog/search",
+        "/v1/catalog/candidates",
+        "/v1/catalog/candidates/{provider}/{source_type}/{source_id}",
         "/v1/catalog/titles/{title_id}",
         "/v1/catalog/manual",
         "/v1/catalog/manual/{title_id}",

@@ -200,3 +200,19 @@ Final CI verification on 22 December 2026: backend run 50970358483 passed all 10
 The authenticated core API and connected frontend are implemented and locally verified. Contract v1.1.0 and migration 0005_core_release supersede the Phase 4 fixture-only runtime. Real local Auth, persistent episode/chapter tracking across independent browser contexts, account preferences and cross-account denial were verified. Backend: 105 passed. Frontend: 19 passed. Lint, type checks, contract checks, production build, and browser smoke passed.
 
 See [Phase 5 report](phase5-report.md), [tracking engine](tracking-engine.md), and [environment setup](environment-setup.md). External discovery and hosted deployment remain gated. Await owner review before Phase 6.
+
+## Phase 5.2.1 — Kitsu preferred provider candidate
+
+- [x] Official technical documentation and subtype schemas reviewed.
+- [x] Mock-only adapter, bounded asynchronous transport, normalized identities, episode details,
+  classifications, source ratings, categories, artwork references and related media.
+- [x] Authenticated candidate discovery and detail contracts, generated TypeScript, existing
+  Discover layout and details dialog, typed import command with explicit permission gate.
+- [x] Fallback to synthetic Wikidata on unavailable Kitsu. Manual catalogue and tracking remain independent.
+- [x] 136 backend tests and 22 frontend tests passed. Isolated browser tested synthetic candidate
+  search/details and provider outage while persisting manual progress. Ordinary production build
+  and authenticated smoke also passed.
+- [ ] Kitsu terms, data and artwork rights, bounded live smoke and actual provider import approval.
+
+The offline implementation is delivered. Live Kitsu remains PENDING and disabled. See
+[Phase 5.2.1 report](phase5.2.1-kitsu-report.md) and the [provider decision register](providers/decision-register.md).

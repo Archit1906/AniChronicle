@@ -27,12 +27,12 @@ export type PreviewData = {
 };
 export type Scenario = "ready" | "empty" | "loading" | "error";
 
-export function kind(title: Title): MediaKind {
+export function kind(title: Pick<Title, "medium" | "reading_type">): MediaKind {
   return title.medium === "anime"
     ? "anime"
     : (title.reading_type ?? "unclassified");
 }
-export function kindLabel(title: Title): string {
+export function kindLabel(title: Pick<Title, "medium" | "reading_type">): string {
   const value = kind(title);
   return value[0].toUpperCase() + value.slice(1);
 }
@@ -256,4 +256,11 @@ export function seasonFor(title: Title): string {
         : month <= 12 && month >= 10
           ? "fall"
           : "unknown";
+}
+
+
+export function communityRatingLabel(rating: Title["community_rating"]): string | null {
+  if (!rating || !Number.isFinite(rating.value) || !Number.isFinite(rating.scale) ||
+      rating.scale <= 0 || rating.value < 0 || rating.value > rating.scale) return null;
+  return `Community rating: ${rating.value} / ${rating.scale}`;
 }

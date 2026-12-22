@@ -37,6 +37,23 @@ async def test_persistent_core_account_boundaries(monkeypatch):
             transport=httpx.ASGITransport(app=app), base_url="http://test"
         ) as client:
             await request(client, "POST", "/me/bootstrap")
+            unavailable = await request(
+                client,
+                "POST",
+                "/library",
+                503,
+                json={
+                    **op(),
+                    "candidate": {
+                        "provider": "kitsu",
+                        "source_type": "manga",
+                        "source_id": "42",
+                        "attribution": "Synthetic Kitsu candidate",
+                    },
+                },
+            )
+            assert unavailable["error"]["code"] == "PROVIDER_DISABLED"
+            assert (await request(client, "GET", "/library"))["items"] == []
             initial = {
                 **op(),
                 "display_title": "Synthetic Phase Five",

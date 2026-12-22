@@ -100,9 +100,10 @@ test("gateway allowlist matches pinned authenticated implemented routes and excl
   const implemented = [];
   for (const [path, methods] of Object.entries(foundation.paths)) {
     for (const [method, operation] of Object.entries(methods)) {
-      const segments = path.replace(/^\/v1\//, "").replace(/\{[^}]+\}/g, subject).split("/");
+      const concrete = path.replace("{provider}","kitsu").replace("{source_type}","anime").replace("{source_id}","42").replace(/\{[^}]+\}/g, subject);
+      const segments = concrete.replace(/^\/v1\//, "").split("/");
       if (operation.security?.some(scheme => "SupabaseBearer" in scheme)) {
-        assert.equal(gatewayPath(method.toUpperCase(), segments), path.replace(/\{[^}]+\}/g, subject));
+        assert.equal(gatewayPath(method.toUpperCase(), segments), concrete);
         implemented.push([method, path]);
       } else assert.equal(gatewayPath(method.toUpperCase(), segments), null);
     }
@@ -112,4 +113,16 @@ test("gateway allowlist matches pinned authenticated implemented routes and excl
     for (const method of Object.keys(methods))
       assert.equal(gatewayPath(method.toUpperCase(), path.replace(/^\/v1\//, "").replace(/\{[^}]+\}/g, subject).split("/")), null);
   }
+});
+
+
+
+test("Kitsu candidate routes accept only valid namespaced identities", () => {
+  assert.equal(gatewayPath("GET", ["catalog","candidates"]), "/v1/catalog/candidates");
+  assert.equal(gatewayPath("GET", ["catalog","candidates","kitsu","manga","42"]),
+    "/v1/catalog/candidates/kitsu/manga/42");
+  assert.equal(gatewayPath("GET", ["catalog","candidates","kitsu","manhwa","42"]), null);
+  assert.equal(gatewayPath("GET", ["catalog","candidates","kitsu","anime","http://evil.invalid"]), null);
+  assert.equal(gatewayPath("GET", ["catalog","candidates","myanimelist","anime","42"]), null);
+  assert.equal(gatewayPath("POST", ["catalog","candidates","kitsu","anime","42"]), null);
 });

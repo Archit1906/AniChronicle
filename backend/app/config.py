@@ -13,13 +13,16 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
     app_env: Literal["local", "test", "preview", "production"] = "local"
     database_url: str | None = Field(default=None, repr=False)
-    metadata_provider: Literal["none", "fixture", "wikidata", "myanimelist"] = "none"
+    metadata_provider: Literal["none", "fixture", "wikidata", "myanimelist", "kitsu"] = "none"
     dev_fixture_mode: bool = False
     metadata_live_enabled: bool = False
     mal_client_id: SecretStr = SecretStr("")
     mal_api_enabled: bool = False
     mal_api_base_url: Literal["https://api.myanimelist.net/v2"] = "https://api.myanimelist.net/v2"
     mal_request_timeout_seconds: float = Field(default=8, gt=0, le=15)
+    kitsu_api_enabled: bool = False
+    kitsu_api_base_url: Literal["https://kitsu.app/api/edge"] = "https://kitsu.app/api/edge"
+    kitsu_request_timeout_seconds: float = Field(default=8, gt=0, le=15)
     supabase_url: str = ""
     supabase_jwt_issuer: str = ""
     supabase_jwt_audience: Literal["authenticated"] = "authenticated"
@@ -90,6 +93,8 @@ class Settings(BaseSettings):
             raise ValueError(
                 "MyAnimeList live API permission is pending; keep MAL_API_ENABLED=false"
             )
+        if self.kitsu_api_enabled:
+            raise ValueError("Kitsu live API permission is pending; keep KITSU_API_ENABLED=false")
         if self.app_env in ("preview", "production"):
             if (
                 self.dev_fixture_mode

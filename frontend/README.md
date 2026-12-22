@@ -39,3 +39,10 @@ The browser smoke command is `node scripts/probe-phase4.mjs` after the explicitl
 ## Phase 5 connected workspace
 
 With local Auth and backend configured, sign in and open the dashboard. The workspace now uses the real API for manual title creation, tracking, library and profile preferences. Use DEV_FIXTURE_MODE=false. Run pnpm contract:check and pnpm build to verify the pinned contract and bundle. The local real Auth browser proof is scripts/probe-phase5.mjs and requires ANI_RUN_AUTH_PROOF=true and APP_ENV=local with the disposable proof services. See [Phase 5 report](../docs/phase5-report.md).
+
+## Gated catalogue candidates
+
+Contract v1.2.0 adds candidate search/details to the existing Discover page.
+The frontend reads capability flags server-side and only requests external candidates
+when the backend enables automatic discovery. Candidate import has a separate flag.
+The normal release keeps both false. Existing manual titles and tracking remain functional.

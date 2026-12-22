@@ -79,3 +79,21 @@ At audited revision 3b3bacdd826e7f6094ce2116db1e9bc444b5ea59, the heuristic scan
 ## Phase 5 verification
 
 105 backend tests passed against the isolated PostgreSQL database, 19 frontend tests passed, zero failed or skipped. Ruff, mypy, ESLint, TypeScript, generated contract checks, production build and both unauthenticated/authenticated production browser smoke passed. Real browser proof created private manual anime and reading titles, logged episode and fractional chapter progress, saved profile preferences and verified persistence and isolation. See [Phase 5 report and screenshots](phase5-report.md).
+
+## Phase 5.2.1 verification
+
+- 31 new Kitsu adapter and candidate API tests, 136 total backend tests passed on real
+  isolated PostgreSQL (zero failures/skips). PostgreSQL migration and Alembic model
+  check passed. The existing owner-scoped tracking tests now explicitly assert that
+  Kitsu candidate imports are denied without creating library rows.
+- 22 frontend tests passed (zero failures/skips), ESLint, TypeScript, Ruff, mypy and
+  backend/frontend pinned contract checks passed. The production build passed.
+- Real authenticated production browser smoke passed. The isolated synthetic Kitsu UI
+  proof verified candidate search, details, source attribution, separate community score,
+  disabled import, provider outage, and persistent manual episode logs. It observed
+  zero browser requests to Kitsu or its image hosts.
+- Ordinary runtime capabilities explicitly report automatic_discovery, candidate_import,
+  kitsu and myanimelist false. Live Kitsu coverage was not exercised because permission
+  remains pending.
+
+See [Phase 5.2.1 report](phase5.2.1-kitsu-report.md).

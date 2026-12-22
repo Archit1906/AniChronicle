@@ -16,6 +16,7 @@ import {
 } from "./ui";
 import {
   currentSession,
+  communityRatingLabel,
   kindLabel,
   mainKind,
   progressFor,
@@ -449,9 +450,10 @@ export default function TitleDetail({ id }: { id: string }) {
                 )}
                 <div>
                   <dt>Source</dt>
-                  <dd>Manual catalogue</dd>
+                  <dd>{title.source_attribution ?? (title.metadata_state === "manual" ? "Manual catalogue" : "Source unavailable")}</dd>
                 </div>
               </dl>
+              {communityRatingLabel(title.community_rating) && <p>{communityRatingLabel(title.community_rating)}</p>}
               {title.genres?.length ? <p>{title.genres.join(", ")}</p> : null}
               <hr />
               <h2>Progress</h2>

@@ -143,6 +143,13 @@ async function domainRequest<T>(path:string, method:"GET"|"POST"|"PATCH"|"DELETE
   return value as T;
 }
 export const coreApi={
+  candidates: (query: Query, signal?: AbortSignal) => domainRequest<Schema["CandidatePage"]>(
+    "/catalog/candidates", "GET", undefined, query, signal
+  ),
+  candidate: (source: Schema["SourceReference-Output"], signal?: AbortSignal) => domainRequest<Schema["CatalogueCandidate"]>(
+    "/catalog/candidates/" + [source.provider, source.source_type, source.source_id].map(encodeURIComponent).join("/"),
+    "GET", undefined, {}, signal
+  ),
   catalogue:(query:Query={},signal?:AbortSignal)=>domainRequest<Schema["Page_TitleSummary_"]>("/catalog/search","GET",undefined,query,signal),
   title:(id:string,signal?:AbortSignal)=>domainRequest<Schema["TitleDetail"]>(`/catalog/titles/${id}`,"GET",undefined,{},signal),
   units:(id:string,query:Query={},signal?:AbortSignal)=>domainRequest<Schema["Page_Unit_"]>(`/catalog/titles/${id}/units`,"GET",undefined,query,signal),

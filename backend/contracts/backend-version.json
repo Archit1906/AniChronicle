@@ -1,11 +1,11 @@
 {
   "api_major_version": "v1",
-  "backend_revision": "refs/tags/api-contract-v1.1.0",
-  "backend_version": "0.2.0",
-  "contract_version": "1.1.0",
+  "backend_revision": "refs/tags/api-contract-v1.2.0",
+  "backend_version": "0.2.1",
+  "contract_version": "1.2.0",
   "sha256": {
-    "draft-openapi.json": "f6e2300240424886db057ea64b1c4b5f42215b28f08e06cf25aa4e07e86d603f",
-    "fixtures.json": "7661bb2c0f284fbb4b2f553b0dab865ce3a7b3cda79b4a10cdf6f6f105959dad",
-    "openapi.json": "046c6a27dfc32147ff2d77e5419dd7a824640c980a6a72d13c15bc0d72d86cbc"
+    "draft-openapi.json": "1b056d53077d021869520cde4034e00c4951592f0a2c143d50ba29328429ce10",
+    "fixtures.json": "45990de8c1c5359beffc578e543d54274b6d8b004d847f5f1edece1cda24aefe",
+    "openapi.json": "36cfeb0d28c70cae0c35a536556b39d9412d9c0a3f3b350f3f6756f8e1ed7153"
   }
 }

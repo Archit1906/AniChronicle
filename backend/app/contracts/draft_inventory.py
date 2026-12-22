@@ -39,6 +39,13 @@ def ep(
 ENDPOINTS = (
     ep("PATCH", "/me", "5", Profile, d.PreferencesPatch),
     ep("GET", "/catalog/search", "5", Page[d.TitleSummary], query=d.CatalogueQuery),
+    ep("GET", "/catalog/candidates", "5.2.1", d.CandidatePage, query=d.CandidateQuery),
+    ep(
+        "GET",
+        "/catalog/candidates/{provider}/{source_type}/{source_id}",
+        "5.2.1",
+        d.CatalogueCandidate,
+    ),
     ep("GET", "/catalog/titles/{title_id}", "5", d.TitleDetail),
     ep("POST", "/catalog/manual", "5", d.ManualResult, d.ManualCreate, success_status=201),
     ep("PATCH", "/catalog/manual/{title_id}", "5", d.ManualResult, d.ManualPatch),
@@ -135,6 +142,7 @@ def examples() -> tuple[dict[Model, BaseModel], dict[str, BaseModel]]:
     revision = {**operation, "expected_revision": 1}
     add(PageQuery)
     add(d.CatalogueQuery, query="Violet", medium="reading")
+    add(d.CandidateQuery, query="Synthetic Garden", media_type="anime")
     add(d.LibraryQuery, status="active", sort="updated_at")
     add(d.DateRange, from_date="2026-01-01", to_date="2026-01-31")
     add(RetryableCommand, **operation)
@@ -191,6 +199,20 @@ def examples() -> tuple[dict[Model, BaseModel], dict[str, BaseModel]]:
         add_to_library=True,
     )
     add(d.ManualPatch, **revision, chapter_total=None, synopsis="Fictional description")
+    candidate = add(
+        d.CatalogueCandidate,
+        source={
+            "provider": "kitsu",
+            "source_type": "anime",
+            "source_id": "42",
+            "attribution": "Synthetic Kitsu candidate",
+        },
+        display_title="Synthetic Garden",
+        medium="anime",
+        episode_total=12,
+        community_rating={"value": 82.25, "scale": 100},
+    )
+    add(d.CandidatePage, items=[candidate], next_offset=None)
     unit = add(
         d.Unit,
         unit_id=uid(10),

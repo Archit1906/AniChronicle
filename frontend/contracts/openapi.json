@@ -154,6 +154,44 @@
         "title": "BootstrapRequest",
         "type": "object"
       },
+      "CandidatePage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogueCandidate"
+            },
+            "maxItems": 10,
+            "title": "Items",
+            "type": "array"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "maximum": 40.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "partial_coverage": {
+            "default": true,
+            "title": "Partial Coverage",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next_offset",
+          "partial_coverage"
+        ],
+        "title": "CandidatePage",
+        "type": "object"
+      },
       "Capabilities": {
         "additionalProperties": false,
         "properties": {
@@ -174,9 +212,13 @@
             "type": "boolean"
           },
           "automatic_discovery": {
-            "const": false,
             "default": false,
             "title": "Automatic Discovery",
+            "type": "boolean"
+          },
+          "candidate_import": {
+            "default": false,
+            "title": "Candidate Import",
             "type": "boolean"
           },
           "catalogue": {
@@ -188,6 +230,12 @@
             "const": false,
             "default": false,
             "title": "Collections",
+            "type": "boolean"
+          },
+          "kitsu": {
+            "const": false,
+            "default": false,
+            "title": "Kitsu",
             "type": "boolean"
           },
           "library": {
@@ -240,6 +288,8 @@
           "authentication",
           "catalogue",
           "automatic_discovery",
+          "candidate_import",
+          "kitsu",
           "manual_tracking",
           "library",
           "progress",
@@ -253,6 +303,325 @@
           "tier_lists"
         ],
         "title": "Capabilities",
+        "type": "object"
+      },
+      "CatalogueCandidate": {
+        "additionalProperties": false,
+        "description": "Transient provider candidate; it has no internal catalogue UUID.",
+        "properties": {
+          "aliases": {
+            "items": {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Aliases",
+            "type": "array"
+          },
+          "banner_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Banner Url"
+          },
+          "categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 300,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categories"
+          },
+          "chapter_total": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chapter Total"
+          },
+          "community_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommunityRating"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cover_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Url"
+          },
+          "display_title": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Display Title",
+            "type": "string"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "episode_duration_minutes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Episode Duration Minutes"
+          },
+          "episode_total": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Episode Total"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Format"
+          },
+          "genres": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 300,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genres"
+          },
+          "medium": {
+            "enum": [
+              "anime",
+              "reading"
+            ],
+            "title": "Medium",
+            "type": "string"
+          },
+          "original_title": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Title"
+          },
+          "reading_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "manga",
+                  "manhwa",
+                  "manhua",
+                  "unclassified"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reading Type"
+          },
+          "release_status": {
+            "default": "unknown",
+            "enum": [
+              "ongoing",
+              "completed",
+              "upcoming",
+              "unknown"
+            ],
+            "title": "Release Status",
+            "type": "string"
+          },
+          "reported_chapter_count": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reported Chapter Count"
+          },
+          "reported_episode_count": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reported Episode Count"
+          },
+          "reported_volume_count": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reported Volume Count"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceReference-Output"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "synopsis": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Synopsis"
+          },
+          "volume_total": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volume Total"
+          }
+        },
+        "required": [
+          "display_title",
+          "medium",
+          "reading_type",
+          "episode_total",
+          "chapter_total",
+          "volume_total",
+          "release_status",
+          "synopsis",
+          "start_date",
+          "end_date",
+          "format",
+          "source",
+          "original_title",
+          "aliases",
+          "genres",
+          "categories",
+          "community_rating",
+          "reported_episode_count",
+          "reported_chapter_count",
+          "reported_volume_count",
+          "episode_duration_minutes",
+          "cover_url",
+          "banner_url"
+        ],
+        "title": "CatalogueCandidate",
+        "type": "object"
+      },
+      "CommunityRating": {
+        "additionalProperties": false,
+        "properties": {
+          "scale": {
+            "exclusiveMinimum": 0.0,
+            "title": "Scale",
+            "type": "number"
+          },
+          "value": {
+            "minimum": 0.0,
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "scale"
+        ],
+        "title": "CommunityRating",
         "type": "object"
       },
       "ConflictDetails": {
@@ -1120,6 +1489,17 @@
         ],
         "title": "ManualResult",
         "type": "object"
+      },
+      "MediaKind": {
+        "enum": [
+          "anime",
+          "manga",
+          "manhwa",
+          "manhua",
+          "unclassified"
+        ],
+        "title": "MediaKind",
+        "type": "string"
       },
       "OperationReceipt": {
         "additionalProperties": false,
@@ -2042,7 +2422,8 @@
           "provider": {
             "enum": [
               "wikidata",
-              "fixture"
+              "fixture",
+              "kitsu"
             ],
             "title": "Provider",
             "type": "string"
@@ -2096,7 +2477,8 @@
           "provider": {
             "enum": [
               "wikidata",
-              "fixture"
+              "fixture",
+              "kitsu"
             ],
             "title": "Provider",
             "type": "string"
@@ -2163,6 +2545,16 @@
               }
             ],
             "title": "Chapter Total"
+          },
+          "community_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommunityRating"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "cover_url": {
             "anyOf": [
@@ -2299,6 +2691,19 @@
             "title": "Revision",
             "type": "integer"
           },
+          "source_attribution": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Attribution"
+          },
           "start_date": {
             "anyOf": [
               {
@@ -2356,6 +2761,8 @@
           "title_id",
           "metadata_state",
           "cover_url",
+          "source_attribution",
+          "community_rating",
           "genres",
           "aliases",
           "revision",
@@ -2389,6 +2796,16 @@
               }
             ],
             "title": "Chapter Total"
+          },
+          "community_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommunityRating"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "cover_url": {
             "anyOf": [
@@ -2504,6 +2921,19 @@
             "title": "Revision",
             "type": "integer"
           },
+          "source_attribution": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Attribution"
+          },
           "start_date": {
             "anyOf": [
               {
@@ -2561,6 +2991,8 @@
           "title_id",
           "metadata_state",
           "cover_url",
+          "source_attribution",
+          "community_rating",
           "genres",
           "aliases",
           "revision"
@@ -2652,8 +3084,8 @@
             "type": "string"
           },
           "contract_version": {
-            "const": "1.1.0",
-            "default": "1.1.0",
+            "const": "1.2.0",
+            "default": "1.2.0",
             "title": "Contract Version",
             "type": "string"
           },
@@ -2682,7 +3114,7 @@
   "info": {
     "description": "Implemented foundation and core manual-tracking endpoints. Draft and local metadata proof are separate.",
     "title": "AniChronicles foundation API",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2853,6 +3285,7 @@
                       "title": {
                         "aliases": [],
                         "chapter_total": null,
+                        "community_rating": null,
                         "cover_url": null,
                         "display_title": "Violet Observatory",
                         "end_date": null,
@@ -2864,6 +3297,7 @@
                         "reading_type": "manhwa",
                         "release_status": "ongoing",
                         "revision": 1,
+                        "source_attribution": null,
                         "start_date": null,
                         "synopsis": null,
                         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3227,8 +3661,10 @@
                   "analytics": false,
                   "authentication": false,
                   "automatic_discovery": false,
+                  "candidate_import": false,
                   "catalogue": false,
                   "collections": false,
+                  "kitsu": false,
                   "library": false,
                   "manual_tracking": false,
                   "myanimelist": false,
@@ -3282,6 +3718,943 @@
           }
         },
         "summary": "Capabilities"
+      }
+    },
+    "/v1/catalog/candidates": {
+      "get": {
+        "operationId": "candidates_v1_catalog_candidates_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "maxLength": 120,
+              "minLength": 2,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "media_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "anime",
+                    "manga",
+                    "manhwa",
+                    "manhua",
+                    "unclassified"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Media Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 40,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 10,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "items": [
+                    {
+                      "aliases": [],
+                      "banner_url": null,
+                      "categories": null,
+                      "chapter_total": null,
+                      "community_rating": {
+                        "scale": 100.0,
+                        "value": 82.25
+                      },
+                      "cover_url": null,
+                      "display_title": "Synthetic Garden",
+                      "end_date": null,
+                      "episode_duration_minutes": null,
+                      "episode_total": 12,
+                      "format": null,
+                      "genres": null,
+                      "medium": "anime",
+                      "original_title": null,
+                      "reading_type": null,
+                      "release_status": "unknown",
+                      "reported_chapter_count": null,
+                      "reported_episode_count": null,
+                      "reported_volume_count": null,
+                      "source": {
+                        "attribution": "Synthetic Kitsu candidate",
+                        "provider": "kitsu",
+                        "source_id": "42",
+                        "source_type": "anime",
+                        "source_url": null
+                      },
+                      "start_date": null,
+                      "synopsis": null,
+                      "volume_total": null
+                    }
+                  ],
+                  "next_offset": null,
+                  "partial_coverage": true
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/CandidatePage"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "BAD_REQUEST",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The request is malformed.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request is malformed.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "Sign in to continue.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Sign in to continue.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "FORBIDDEN",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "Request is not permitted.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request is not permitted.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "Requested resource is unavailable.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Requested resource is unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "REQUEST_TIMEOUT",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The request body did not arrive in time.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request body did not arrive in time.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "REVISION_CONFLICT",
+                    "details": {
+                      "current_revision": 2,
+                      "expected_revision": 1,
+                      "resource_type": "library_entry",
+                      "retry_mode": "review"
+                    },
+                    "field_errors": null,
+                    "message": "The request conflicts with the current resource state.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request conflicts with the current resource state.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "details": null,
+                    "field_errors": [
+                      {
+                        "code": "invalid",
+                        "field": "body",
+                        "message": "The value is invalid."
+                      }
+                    ],
+                    "message": "Request validation failed.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "Too many requests. Try again later.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too many requests. Try again later.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "FEATURE_UNAVAILABLE",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "This feature is unavailable.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "This feature is unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The service is temporarily unavailable.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The service is temporarily unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseBearer": []
+          }
+        ],
+        "summary": "Candidates",
+        "tags": [
+          "Core tracking"
+        ]
+      }
+    },
+    "/v1/catalog/candidates/{provider}/{source_type}/{source_id}": {
+      "get": {
+        "operationId": "candidate_detail_v1_catalog_candidates__provider___source_type___source_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "enum": [
+                "kitsu",
+                "wikidata"
+              ],
+              "title": "Provider",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "source_type",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/MediaKind"
+            }
+          },
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,80}$",
+              "title": "Source Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "aliases": [],
+                  "banner_url": null,
+                  "categories": null,
+                  "chapter_total": null,
+                  "community_rating": {
+                    "scale": 100.0,
+                    "value": 82.25
+                  },
+                  "cover_url": null,
+                  "display_title": "Synthetic Garden",
+                  "end_date": null,
+                  "episode_duration_minutes": null,
+                  "episode_total": 12,
+                  "format": null,
+                  "genres": null,
+                  "medium": "anime",
+                  "original_title": null,
+                  "reading_type": null,
+                  "release_status": "unknown",
+                  "reported_chapter_count": null,
+                  "reported_episode_count": null,
+                  "reported_volume_count": null,
+                  "source": {
+                    "attribution": "Synthetic Kitsu candidate",
+                    "provider": "kitsu",
+                    "source_id": "42",
+                    "source_type": "anime",
+                    "source_url": null
+                  },
+                  "start_date": null,
+                  "synopsis": null,
+                  "volume_total": null
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueCandidate"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "BAD_REQUEST",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The request is malformed.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request is malformed.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "Sign in to continue.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Sign in to continue.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "FORBIDDEN",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "Request is not permitted.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request is not permitted.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "Requested resource is unavailable.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Requested resource is unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "REQUEST_TIMEOUT",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The request body did not arrive in time.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request body did not arrive in time.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "REVISION_CONFLICT",
+                    "details": {
+                      "current_revision": 2,
+                      "expected_revision": 1,
+                      "resource_type": "library_entry",
+                      "retry_mode": "review"
+                    },
+                    "field_errors": null,
+                    "message": "The request conflicts with the current resource state.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request conflicts with the current resource state.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "details": null,
+                    "field_errors": [
+                      {
+                        "code": "invalid",
+                        "field": "body",
+                        "message": "The value is invalid."
+                      }
+                    ],
+                    "message": "Request validation failed.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "Too many requests. Try again later.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too many requests. Try again later.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "FEATURE_UNAVAILABLE",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "This feature is unavailable.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "This feature is unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "details": null,
+                    "field_errors": null,
+                    "message": "The service is temporarily unavailable.",
+                    "request_id": "00000000-0000-0000-0000-000000000063"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The service is temporarily unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseBearer": []
+          }
+        ],
+        "summary": "Candidate Detail",
+        "tags": [
+          "Core tracking"
+        ]
       }
     },
     "/v1/catalog/manual": {
@@ -3345,6 +4718,7 @@
                     "title": {
                       "aliases": [],
                       "chapter_total": null,
+                      "community_rating": null,
                       "cover_url": null,
                       "display_title": "Violet Observatory",
                       "end_date": null,
@@ -3356,6 +4730,7 @@
                       "reading_type": "manhwa",
                       "release_status": "ongoing",
                       "revision": 1,
+                      "source_attribution": null,
                       "start_date": null,
                       "synopsis": null,
                       "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3374,6 +4749,7 @@
                       "Observatory of Violet"
                     ],
                     "chapter_total": null,
+                    "community_rating": null,
                     "cover_url": null,
                     "display_title": "Violet Observatory",
                     "end_date": null,
@@ -3387,6 +4763,7 @@
                     "reading_type": "manhwa",
                     "release_status": "ongoing",
                     "revision": 1,
+                    "source_attribution": null,
                     "start_date": null,
                     "synopsis": null,
                     "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3804,6 +5181,7 @@
                     "title": {
                       "aliases": [],
                       "chapter_total": null,
+                      "community_rating": null,
                       "cover_url": null,
                       "display_title": "Violet Observatory",
                       "end_date": null,
@@ -3815,6 +5193,7 @@
                       "reading_type": "manhwa",
                       "release_status": "ongoing",
                       "revision": 1,
+                      "source_attribution": null,
                       "start_date": null,
                       "synopsis": null,
                       "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3833,6 +5212,7 @@
                       "Observatory of Violet"
                     ],
                     "chapter_total": null,
+                    "community_rating": null,
                     "cover_url": null,
                     "display_title": "Violet Observatory",
                     "end_date": null,
@@ -3846,6 +5226,7 @@
                     "reading_type": "manhwa",
                     "release_status": "ongoing",
                     "revision": 1,
+                    "source_attribution": null,
                     "start_date": null,
                     "synopsis": null,
                     "title_id": "00000000-0000-0000-0000-000000000003",
@@ -4313,6 +5694,7 @@
                     {
                       "aliases": [],
                       "chapter_total": null,
+                      "community_rating": null,
                       "cover_url": null,
                       "display_title": "Lantern Orbit",
                       "end_date": null,
@@ -4324,6 +5706,7 @@
                       "reading_type": null,
                       "release_status": "completed",
                       "revision": 1,
+                      "source_attribution": null,
                       "start_date": null,
                       "synopsis": null,
                       "title_id": "00000000-0000-0000-0000-000000000001",
@@ -4332,6 +5715,7 @@
                     {
                       "aliases": [],
                       "chapter_total": null,
+                      "community_rating": null,
                       "cover_url": null,
                       "display_title": "Paper Moon Archive",
                       "end_date": null,
@@ -4343,6 +5727,7 @@
                       "reading_type": "manga",
                       "release_status": "ongoing",
                       "revision": 1,
+                      "source_attribution": null,
                       "start_date": null,
                       "synopsis": null,
                       "title_id": "00000000-0000-0000-0000-000000000002",
@@ -4351,6 +5736,7 @@
                     {
                       "aliases": [],
                       "chapter_total": null,
+                      "community_rating": null,
                       "cover_url": null,
                       "display_title": "Violet Observatory",
                       "end_date": null,
@@ -4362,6 +5748,7 @@
                       "reading_type": "manhwa",
                       "release_status": "ongoing",
                       "revision": 1,
+                      "source_attribution": null,
                       "start_date": null,
                       "synopsis": null,
                       "title_id": "00000000-0000-0000-0000-000000000003",
@@ -4370,6 +5757,7 @@
                     {
                       "aliases": [],
                       "chapter_total": null,
+                      "community_rating": null,
                       "cover_url": null,
                       "display_title": "Cloud Crane Ledger",
                       "end_date": null,
@@ -4381,6 +5769,7 @@
                       "reading_type": "manhua",
                       "release_status": "ongoing",
                       "revision": 1,
+                      "source_attribution": null,
                       "start_date": null,
                       "synopsis": null,
                       "title_id": "00000000-0000-0000-0000-000000000004",
@@ -4754,6 +6143,7 @@
                     "Observatory of Violet"
                   ],
                   "chapter_total": null,
+                  "community_rating": null,
                   "cover_url": null,
                   "display_title": "Violet Observatory",
                   "end_date": null,
@@ -4767,6 +6157,7 @@
                   "reading_type": "manhwa",
                   "release_status": "ongoing",
                   "revision": 1,
+                  "source_attribution": null,
                   "start_date": null,
                   "synopsis": null,
                   "title_id": "00000000-0000-0000-0000-000000000003",
@@ -5564,6 +6955,7 @@
                       "title": {
                         "aliases": [],
                         "chapter_total": null,
+                        "community_rating": null,
                         "cover_url": null,
                         "display_title": "Violet Observatory",
                         "end_date": null,
@@ -5575,6 +6967,7 @@
                         "reading_type": "manhwa",
                         "release_status": "ongoing",
                         "revision": 1,
+                        "source_attribution": null,
                         "start_date": null,
                         "synopsis": null,
                         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -5601,6 +6994,7 @@
                       "title": {
                         "aliases": [],
                         "chapter_total": null,
+                        "community_rating": null,
                         "cover_url": null,
                         "display_title": "Violet Observatory",
                         "end_date": null,
@@ -5612,6 +7006,7 @@
                         "reading_type": "manhwa",
                         "release_status": "ongoing",
                         "revision": 1,
+                        "source_attribution": null,
                         "start_date": null,
                         "synopsis": null,
                         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -6144,6 +7539,7 @@
                       "title": {
                         "aliases": [],
                         "chapter_total": null,
+                        "community_rating": null,
                         "cover_url": null,
                         "display_title": "Violet Observatory",
                         "end_date": null,
@@ -6155,6 +7551,7 @@
                         "reading_type": "manhwa",
                         "release_status": "ongoing",
                         "revision": 1,
+                        "source_attribution": null,
                         "start_date": null,
                         "synopsis": null,
                         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -6559,6 +7956,7 @@
                     "title": {
                       "aliases": [],
                       "chapter_total": null,
+                      "community_rating": null,
                       "cover_url": null,
                       "display_title": "Violet Observatory",
                       "end_date": null,
@@ -6570,6 +7968,7 @@
                       "reading_type": "manhwa",
                       "release_status": "ongoing",
                       "revision": 1,
+                      "source_attribution": null,
                       "start_date": null,
                       "synopsis": null,
                       "title_id": "00000000-0000-0000-0000-000000000003",
@@ -7360,6 +8759,7 @@
                   "title": {
                     "aliases": [],
                     "chapter_total": null,
+                    "community_rating": null,
                     "cover_url": null,
                     "display_title": "Violet Observatory",
                     "end_date": null,
@@ -7371,6 +8771,7 @@
                     "reading_type": "manhwa",
                     "release_status": "ongoing",
                     "revision": 1,
+                    "source_attribution": null,
                     "start_date": null,
                     "synopsis": null,
                     "title_id": "00000000-0000-0000-0000-000000000003",
@@ -7782,6 +9183,7 @@
                     "title": {
                       "aliases": [],
                       "chapter_total": null,
+                      "community_rating": null,
                       "cover_url": null,
                       "display_title": "Violet Observatory",
                       "end_date": null,
@@ -7793,6 +9195,7 @@
                       "reading_type": "manhwa",
                       "release_status": "ongoing",
                       "revision": 1,
+                      "source_attribution": null,
                       "start_date": null,
                       "synopsis": null,
                       "title_id": "00000000-0000-0000-0000-000000000003",
@@ -11142,8 +12545,8 @@
               "application/json": {
                 "example": {
                   "api": "v1",
-                  "contract_version": "1.1.0",
-                  "version": "0.2.0"
+                  "contract_version": "1.2.0",
+                  "version": "0.2.1"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/VersionInfo"

@@ -75,7 +75,7 @@ class FixtureProvider(UnsupportedFeatures):
     def capabilities(self) -> ProviderCapabilities:
         return ProviderCapabilities(
             provider="fixture",
-            media_types=tuple(MediaKind),
+            media_types=tuple(kind for kind in MediaKind if kind != MediaKind.UNCLASSIFIED),
             search=True,
             detail=True,
             units=True,
