@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import {
   kindLabel,
+  communityRatingLabel,
   statusLabel,
   progressFor,
   type Title,
@@ -99,7 +100,7 @@ export function Cover({
   title,
   thumb = false,
 }: {
-  title: Title;
+  title: Pick<Title, "medium" | "display_title">;
   thumb?: boolean;
 }) {
   const Icon = title.medium === "anime" ? Monitor : BookOpen;
@@ -406,6 +407,8 @@ export function Poster({
               ? "Upcoming"
               : "Release status unknown"}
       </div>
+      {title.source_attribution && <p className="meta">Source: {title.source_attribution}</p>}
+      {communityRatingLabel(title.community_rating) && <p className="meta">{communityRatingLabel(title.community_rating)}</p>}
       {entry && (
         <>
           <StatusLabel entry={entry} />

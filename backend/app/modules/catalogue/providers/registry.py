@@ -14,7 +14,17 @@ from .base import (
     UnsupportedFeatures,
 )
 from .fixture import FixtureProvider
-from .models import NormalizedTitle, ProviderCapabilities, SearchPage, SearchRequest, SourceIdentity
+from .kitsu import KitsuProvider, KitsuTransport
+from .models import (
+    NormalizedTitle,
+    PageRequest,
+    ProviderCapabilities,
+    RelationPage,
+    SearchPage,
+    SearchRequest,
+    SourceIdentity,
+    UnitPage,
+)
 from .myanimelist import MALTransport, MyAnimeListProvider
 from .wikidata import WikidataProvider, WikiTransport
 
@@ -43,19 +53,40 @@ class PreferredProvider(UnsupportedFeatures):
                 raise
             return await self.fallback.search(request)
 
-    async def get_title(self, identity: SourceIdentity) -> NormalizedTitle:
+    def source_provider(self, identity: SourceIdentity) -> MetadataProvider:
         for provider in (self.preferred, self.fallback):
             if identity.provider == provider.capabilities().provider:
-                return await provider.get_title(identity)
+                return provider
         raise InvalidIdentity()
+
+    async def get_title(self, identity: SourceIdentity) -> NormalizedTitle:
+        return await self.source_provider(identity).get_title(identity)
+
+    async def list_units(self, identity: SourceIdentity, page: PageRequest) -> UnitPage:
+        return await self.source_provider(identity).list_units(identity, page)
+
+    async def list_related(self, identity: SourceIdentity, page: PageRequest) -> RelationPage:
+        return await self.source_provider(identity).list_related(identity, page)
 
 
 def build_provider(
     config: Settings,
     *,
     mal_transport: httpx.MockTransport | None = None,
+    kitsu_transport: httpx.MockTransport | None = None,
     wikidata_transport: httpx.MockTransport | None = None,
 ) -> MetadataProvider:
+    if (
+        config.metadata_provider == "kitsu"
+        and config.app_env == "test"
+        and config.dev_fixture_mode
+        and not config.kitsu_api_enabled
+        and isinstance(kitsu_transport, httpx.MockTransport)
+    ):
+        kitsu = KitsuProvider(KitsuTransport(config, kitsu_transport))
+        if isinstance(wikidata_transport, httpx.MockTransport):
+            return PreferredProvider(kitsu, WikidataProvider(WikiTransport(wikidata_transport)))
+        return kitsu
     if (
         config.metadata_provider == "myanimelist"
         and config.app_env == "test"

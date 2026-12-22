@@ -219,6 +219,18 @@ async def title_view(db: AsyncSession, row: Row) -> d.TitleDetail:
         for item in source_rows
         if item["source_type"] in ("anime", "manga", "manhwa", "manhua")
     ]
+    source_attribution = origins[0].attribution if origins else None
+    rating = None
+    if (
+        len(origins) == 1
+        and row["source_rating"] is not None
+        and row["source_rating_scale"] is not None
+        and 0 <= row["source_rating"] <= row["source_rating_scale"]
+        and row["source_rating_scale"] > 0
+    ):
+        rating = d.CommunityRating(
+            value=float(row["source_rating"]), scale=float(row["source_rating_scale"])
+        )
     return d.TitleDetail(
         title_id=row["id"],
         display_title=row["display_title"],
@@ -236,6 +248,8 @@ async def title_view(db: AsyncSession, row: Row) -> d.TitleDetail:
         end_date=row["end_date"],
         metadata_state=row["metadata_state"],
         cover_url=None,
+        source_attribution=source_attribution,
+        community_rating=rating,
         genres=tags,
         origins=origins,
         revision=row["revision"],

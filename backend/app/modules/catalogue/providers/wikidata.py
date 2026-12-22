@@ -316,7 +316,7 @@ class WikidataProvider(UnsupportedFeatures):
     def capabilities(self) -> ProviderCapabilities:
         return ProviderCapabilities(
             provider="wikidata",
-            media_types=tuple(MediaKind),
+            media_types=tuple(kind for kind in MediaKind if kind != MediaKind.UNCLASSIFIED),
             search=True,
             detail=True,
             reported_episode_counts=True,

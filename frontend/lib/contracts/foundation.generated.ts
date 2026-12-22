@@ -72,6 +72,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/catalog/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Candidates */
+        get: operations["candidates_v1_catalog_candidates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/catalog/candidates/{provider}/{source_type}/{source_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Candidate Detail */
+        get: operations["candidate_detail_v1_catalog_candidates__provider___source_type___source_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/catalog/manual": {
         parameters: {
             query?: never;
@@ -380,6 +414,18 @@ export interface components {
          * @description Empty command. The verified subject determines ownership.
          */
         BootstrapRequest: Record<string, never>;
+        /** CandidatePage */
+        CandidatePage: {
+            /** Items */
+            items: components["schemas"]["CatalogueCandidate"][];
+            /** Next Offset */
+            next_offset: number | null;
+            /**
+             * Partial Coverage
+             * @default true
+             */
+            partial_coverage: boolean;
+        };
         /** Capabilities */
         Capabilities: {
             /**
@@ -399,9 +445,13 @@ export interface components {
             /**
              * Automatic Discovery
              * @default false
-             * @constant
              */
-            automatic_discovery: false;
+            automatic_discovery: boolean;
+            /**
+             * Candidate Import
+             * @default false
+             */
+            candidate_import: boolean;
             /**
              * Catalogue
              * @default false
@@ -413,6 +463,12 @@ export interface components {
              * @constant
              */
             collections: false;
+            /**
+             * Kitsu
+             * @default false
+             * @constant
+             */
+            kitsu: false;
             /**
              * Library
              * @default false
@@ -458,6 +514,70 @@ export interface components {
              * @constant
              */
             tier_lists: false;
+        };
+        /**
+         * CatalogueCandidate
+         * @description Transient provider candidate; it has no internal catalogue UUID.
+         */
+        CatalogueCandidate: {
+            /** Aliases */
+            aliases: string[];
+            /** Banner Url */
+            banner_url: string | null;
+            /** Categories */
+            categories: string[] | null;
+            /** Chapter Total */
+            chapter_total: number | null;
+            community_rating: components["schemas"]["CommunityRating"] | null;
+            /** Cover Url */
+            cover_url: string | null;
+            /** Display Title */
+            display_title: string;
+            /** End Date */
+            end_date: string | null;
+            /** Episode Duration Minutes */
+            episode_duration_minutes: number | null;
+            /** Episode Total */
+            episode_total: number | null;
+            /** Format */
+            format: string | null;
+            /** Genres */
+            genres: string[] | null;
+            /**
+             * Medium
+             * @enum {string}
+             */
+            medium: "anime" | "reading";
+            /** Original Title */
+            original_title: string | null;
+            /** Reading Type */
+            reading_type: ("manga" | "manhwa" | "manhua" | "unclassified") | null;
+            /**
+             * Release Status
+             * @default unknown
+             * @enum {string}
+             */
+            release_status: "ongoing" | "completed" | "upcoming" | "unknown";
+            /** Reported Chapter Count */
+            reported_chapter_count: number | null;
+            /** Reported Episode Count */
+            reported_episode_count: number | null;
+            /** Reported Volume Count */
+            reported_volume_count: number | null;
+            source: components["schemas"]["SourceReference-Output"];
+            /** Start Date */
+            start_date: string | null;
+            /** Synopsis */
+            synopsis: string | null;
+            /** Volume Total */
+            volume_total: number | null;
+        };
+        /** CommunityRating */
+        CommunityRating: {
+            /** Scale */
+            scale: number;
+            /** Value */
+            value: number;
         };
         /** ConflictDetails */
         ConflictDetails: {
@@ -693,6 +813,11 @@ export interface components {
             receipt: components["schemas"]["OperationReceipt"];
             title: components["schemas"]["TitleDetail"];
         };
+        /**
+         * MediaKind
+         * @enum {string}
+         */
+        MediaKind: "anime" | "manga" | "manhwa" | "manhua" | "unclassified";
         /** OperationReceipt */
         OperationReceipt: {
             /**
@@ -989,7 +1114,7 @@ export interface components {
              * Provider
              * @enum {string}
              */
-            provider: "wikidata" | "fixture";
+            provider: "wikidata" | "fixture" | "kitsu";
             /** Source Id */
             source_id: string;
             /**
@@ -1008,7 +1133,7 @@ export interface components {
              * Provider
              * @enum {string}
              */
-            provider: "wikidata" | "fixture";
+            provider: "wikidata" | "fixture" | "kitsu";
             /** Source Id */
             source_id: string;
             /**
@@ -1025,6 +1150,7 @@ export interface components {
             aliases: string[];
             /** Chapter Total */
             chapter_total: number | null;
+            community_rating: components["schemas"]["CommunityRating"] | null;
             /** Cover Url */
             cover_url: string | null;
             /** Display Title */
@@ -1061,6 +1187,8 @@ export interface components {
             release_status: "ongoing" | "completed" | "upcoming" | "unknown";
             /** Revision */
             revision: number;
+            /** Source Attribution */
+            source_attribution: string | null;
             /** Start Date */
             start_date: string | null;
             /** Synopsis */
@@ -1079,6 +1207,7 @@ export interface components {
             aliases: string[];
             /** Chapter Total */
             chapter_total: number | null;
+            community_rating: components["schemas"]["CommunityRating"] | null;
             /** Cover Url */
             cover_url: string | null;
             /** Display Title */
@@ -1111,6 +1240,8 @@ export interface components {
             release_status: "ongoing" | "completed" | "upcoming" | "unknown";
             /** Revision */
             revision: number;
+            /** Source Attribution */
+            source_attribution: string | null;
             /** Start Date */
             start_date: string | null;
             /** Synopsis */
@@ -1165,10 +1296,10 @@ export interface components {
             api: "v1";
             /**
              * Contract Version
-             * @default 1.1.0
+             * @default 1.2.0
              * @constant
              */
-            contract_version: "1.1.0";
+            contract_version: "1.2.0";
             /** Version */
             version: string;
         };
@@ -1286,6 +1417,7 @@ export interface operations {
                      *           "title": {
                      *             "aliases": [],
                      *             "chapter_total": null,
+                     *             "community_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
@@ -1297,6 +1429,7 @@ export interface operations {
                      *             "reading_type": "manhwa",
                      *             "release_status": "ongoing",
                      *             "revision": 1,
+                     *             "source_attribution": null,
                      *             "start_date": null,
                      *             "synopsis": null,
                      *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1546,8 +1679,10 @@ export interface operations {
                      *       "analytics": false,
                      *       "authentication": false,
                      *       "automatic_discovery": false,
+                     *       "candidate_import": false,
                      *       "catalogue": false,
                      *       "collections": false,
+                     *       "kitsu": false,
                      *       "library": false,
                      *       "manual_tracking": false,
                      *       "myanimelist": false,
@@ -1575,6 +1710,605 @@ export interface operations {
                      *         "details": null,
                      *         "field_errors": null,
                      *         "message": "The service encountered an unexpected error.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    candidates_v1_catalog_candidates_get: {
+        parameters: {
+            query: {
+                limit?: number;
+                media_type?: ("anime" | "manga" | "manhwa" | "manhua" | "unclassified") | null;
+                offset?: number;
+                query: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "aliases": [],
+                     *           "banner_url": null,
+                     *           "categories": null,
+                     *           "chapter_total": null,
+                     *           "community_rating": {
+                     *             "scale": 100,
+                     *             "value": 82.25
+                     *           },
+                     *           "cover_url": null,
+                     *           "display_title": "Synthetic Garden",
+                     *           "end_date": null,
+                     *           "episode_duration_minutes": null,
+                     *           "episode_total": 12,
+                     *           "format": null,
+                     *           "genres": null,
+                     *           "medium": "anime",
+                     *           "original_title": null,
+                     *           "reading_type": null,
+                     *           "release_status": "unknown",
+                     *           "reported_chapter_count": null,
+                     *           "reported_episode_count": null,
+                     *           "reported_volume_count": null,
+                     *           "source": {
+                     *             "attribution": "Synthetic Kitsu candidate",
+                     *             "provider": "kitsu",
+                     *             "source_id": "42",
+                     *             "source_type": "anime",
+                     *             "source_url": null
+                     *           },
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "volume_total": null
+                     *         }
+                     *       ],
+                     *       "next_offset": null,
+                     *       "partial_coverage": true
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CandidatePage"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too many requests. Try again later. */
+            429: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Too many requests. Try again later.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description This feature is unavailable. */
+            501: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FEATURE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "This feature is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    candidate_detail_v1_catalog_candidates__provider___source_type___source_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: "kitsu" | "wikidata";
+                source_id: string;
+                source_type: components["schemas"]["MediaKind"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "aliases": [],
+                     *       "banner_url": null,
+                     *       "categories": null,
+                     *       "chapter_total": null,
+                     *       "community_rating": {
+                     *         "scale": 100,
+                     *         "value": 82.25
+                     *       },
+                     *       "cover_url": null,
+                     *       "display_title": "Synthetic Garden",
+                     *       "end_date": null,
+                     *       "episode_duration_minutes": null,
+                     *       "episode_total": 12,
+                     *       "format": null,
+                     *       "genres": null,
+                     *       "medium": "anime",
+                     *       "original_title": null,
+                     *       "reading_type": null,
+                     *       "release_status": "unknown",
+                     *       "reported_chapter_count": null,
+                     *       "reported_episode_count": null,
+                     *       "reported_volume_count": null,
+                     *       "source": {
+                     *         "attribution": "Synthetic Kitsu candidate",
+                     *         "provider": "kitsu",
+                     *         "source_id": "42",
+                     *         "source_type": "anime",
+                     *         "source_url": null
+                     *       },
+                     *       "start_date": null,
+                     *       "synopsis": null,
+                     *       "volume_total": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CatalogueCandidate"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too many requests. Try again later. */
+            429: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Too many requests. Try again later.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description This feature is unavailable. */
+            501: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FEATURE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "This feature is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
                      *         "request_id": "00000000-0000-0000-0000-000000000063"
                      *       }
                      *     }
@@ -1652,6 +2386,7 @@ export interface operations {
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
@@ -1663,6 +2398,7 @@ export interface operations {
                      *           "reading_type": "manhwa",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1681,6 +2417,7 @@ export interface operations {
                      *           "Observatory of Violet"
                      *         ],
                      *         "chapter_total": null,
+                     *         "community_rating": null,
                      *         "cover_url": null,
                      *         "display_title": "Violet Observatory",
                      *         "end_date": null,
@@ -1694,6 +2431,7 @@ export interface operations {
                      *         "reading_type": "manhwa",
                      *         "release_status": "ongoing",
                      *         "revision": 1,
+                     *         "source_attribution": null,
                      *         "start_date": null,
                      *         "synopsis": null,
                      *         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1984,6 +2722,7 @@ export interface operations {
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
@@ -1995,6 +2734,7 @@ export interface operations {
                      *           "reading_type": "manhwa",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -2013,6 +2753,7 @@ export interface operations {
                      *           "Observatory of Violet"
                      *         ],
                      *         "chapter_total": null,
+                     *         "community_rating": null,
                      *         "cover_url": null,
                      *         "display_title": "Violet Observatory",
                      *         "end_date": null,
@@ -2026,6 +2767,7 @@ export interface operations {
                      *         "reading_type": "manhwa",
                      *         "release_status": "ongoing",
                      *         "revision": 1,
+                     *         "source_attribution": null,
                      *         "start_date": null,
                      *         "synopsis": null,
                      *         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -2280,6 +3022,7 @@ export interface operations {
                      *         {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Lantern Orbit",
                      *           "end_date": null,
@@ -2291,6 +3034,7 @@ export interface operations {
                      *           "reading_type": null,
                      *           "release_status": "completed",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000001",
@@ -2299,6 +3043,7 @@ export interface operations {
                      *         {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Paper Moon Archive",
                      *           "end_date": null,
@@ -2310,6 +3055,7 @@ export interface operations {
                      *           "reading_type": "manga",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000002",
@@ -2318,6 +3064,7 @@ export interface operations {
                      *         {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
@@ -2329,6 +3076,7 @@ export interface operations {
                      *           "reading_type": "manhwa",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -2337,6 +3085,7 @@ export interface operations {
                      *         {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Cloud Crane Ledger",
                      *           "end_date": null,
@@ -2348,6 +3097,7 @@ export interface operations {
                      *           "reading_type": "manhua",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000004",
@@ -2598,6 +3348,7 @@ export interface operations {
                      *         "Observatory of Violet"
                      *       ],
                      *       "chapter_total": null,
+                     *       "community_rating": null,
                      *       "cover_url": null,
                      *       "display_title": "Violet Observatory",
                      *       "end_date": null,
@@ -2611,6 +3362,7 @@ export interface operations {
                      *       "reading_type": "manhwa",
                      *       "release_status": "ongoing",
                      *       "revision": 1,
+                     *       "source_attribution": null,
                      *       "start_date": null,
                      *       "synopsis": null,
                      *       "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3145,6 +3897,7 @@ export interface operations {
                      *           "title": {
                      *             "aliases": [],
                      *             "chapter_total": null,
+                     *             "community_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
@@ -3156,6 +3909,7 @@ export interface operations {
                      *             "reading_type": "manhwa",
                      *             "release_status": "ongoing",
                      *             "revision": 1,
+                     *             "source_attribution": null,
                      *             "start_date": null,
                      *             "synopsis": null,
                      *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3182,6 +3936,7 @@ export interface operations {
                      *           "title": {
                      *             "aliases": [],
                      *             "chapter_total": null,
+                     *             "community_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
@@ -3193,6 +3948,7 @@ export interface operations {
                      *             "reading_type": "manhwa",
                      *             "release_status": "ongoing",
                      *             "revision": 1,
+                     *             "source_attribution": null,
                      *             "start_date": null,
                      *             "synopsis": null,
                      *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3474,6 +4230,7 @@ export interface operations {
                      *           "title": {
                      *             "aliases": [],
                      *             "chapter_total": null,
+                     *             "community_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
@@ -3485,6 +4242,7 @@ export interface operations {
                      *             "reading_type": "manhwa",
                      *             "release_status": "ongoing",
                      *             "revision": 1,
+                     *             "source_attribution": null,
                      *             "start_date": null,
                      *             "synopsis": null,
                      *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3774,6 +4532,7 @@ export interface operations {
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
@@ -3785,6 +4544,7 @@ export interface operations {
                      *           "reading_type": "manhwa",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -4060,6 +4820,7 @@ export interface operations {
                      *       "title": {
                      *         "aliases": [],
                      *         "chapter_total": null,
+                     *         "community_rating": null,
                      *         "cover_url": null,
                      *         "display_title": "Violet Observatory",
                      *         "end_date": null,
@@ -4071,6 +4832,7 @@ export interface operations {
                      *         "reading_type": "manhwa",
                      *         "release_status": "ongoing",
                      *         "revision": 1,
+                     *         "source_attribution": null,
                      *         "start_date": null,
                      *         "synopsis": null,
                      *         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -4603,6 +5365,7 @@ export interface operations {
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
@@ -4614,6 +5377,7 @@ export interface operations {
                      *           "reading_type": "manhwa",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -6868,8 +7632,8 @@ export interface operations {
                     /**
                      * @example {
                      *       "api": "v1",
-                     *       "contract_version": "1.1.0",
-                     *       "version": "0.2.0"
+                     *       "contract_version": "1.2.0",
+                     *       "version": "0.2.1"
                      *     }
                      */
                     "application/json": components["schemas"]["VersionInfo"];

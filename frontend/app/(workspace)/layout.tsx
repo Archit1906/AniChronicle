@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { serverAuth, verifiedIdentity } from "../../lib/auth/server";
 import { Shell } from "../../components/shell";
+import { fetchCatalogueCapabilities } from "../../lib/status";
 
 export const dynamic = "force-dynamic";
 export default async function WorkspaceLayout({
@@ -17,7 +18,7 @@ export default async function WorkspaceLayout({
   }
   if (!subject) redirect("/login");
   return (
-    <Shell key={subject}>
+    <Shell key={subject} catalogueCapabilities={await fetchCatalogueCapabilities()}>
       {children}
     </Shell>
   );

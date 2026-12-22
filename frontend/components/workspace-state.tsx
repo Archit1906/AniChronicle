@@ -8,16 +8,19 @@ import { currentSession, validRating, type EntryStatus, type PreviewData, type P
 import { AlertCircle, X } from "lucide-react";
 import { ErrorState, Skeleton } from "./ui";
 import { applyTheme } from "./theme";
+import type { CatalogueCapabilities } from "../lib/status";
 
 type Schema = components["schemas"];
 type ProfileFields = Omit<Schema["PreferencesPatch"], "operation_id" | "expected_revision">;
 type State = {
+  catalogueCapabilities: CatalogueCapabilities;
   data: PreviewData | null;
   profile: AccountProfile | null;
   scenario: "loading" | "ready" | "error";
   pending: boolean;
   retry: () => void;
   add: (title: Title, status?: EntryStatus) => Promise<boolean>;
+  addCandidate: (candidate: Schema["SourceReference-Output"]) => Promise<boolean>;
   editTitle: (title: Title) => Promise<boolean>;
   edit: (id: string, fields: Partial<Pick<PreviewEntry, "status" | "rating" | "private_notes" | "favorite" | "started_on" | "finished_on">>) => Promise<boolean>;
   remove: (id: string) => Promise<boolean>;
@@ -74,7 +77,7 @@ async function loadData(signal: AbortSignal): Promise<PreviewData> {
   };
 }
 
-export default function WorkspaceState({ children }: { children: ReactNode }) {
+export default function WorkspaceState({ children, catalogueCapabilities }: { children: ReactNode; catalogueCapabilities: CatalogueCapabilities }) {
   const [data, setData] = useState<PreviewData | null>(null);
   const [profile, setProfile] = useState<AccountProfile | null>(null);
   const [scenario, setScenario] = useState<State["scenario"]>("loading");
@@ -156,6 +159,14 @@ export default function WorkspaceState({ children }: { children: ReactNode }) {
       router.push("/title/"+id);
     },"Title saved to your library.");
   }
+  async function addCandidate(candidate: Schema["SourceReference-Output"]) {
+    if (!catalogueCapabilities.candidateImport) return false;
+    const command = { operation_id: uuid(), candidate, status: "planned" as const };
+    return mutate(async () => {
+      const result = await coreApi.add(command);
+      router.push("/title/" + result.entry.title.title_id);
+    }, "Title saved to your library.");
+  }
   async function editTitle(title:Title) {
     const command={operation_id:uuid(),expected_revision:title.revision,display_title:title.display_title,
       aliases:title.aliases,format:title.format,synopsis:title.synopsis,genres:title.genres,release_status:title.release_status,
@@ -214,7 +225,7 @@ export default function WorkspaceState({ children }: { children: ReactNode }) {
     const command={operation_id:uuid(),expected_revision:session.revision,action:"undo_event" as const,event_id:eventId};
     return mutate(async()=>{await coreApi.log(sessionId,command);},"Correction saved.");
   }
-  return <Context.Provider value={{data,profile,scenario,pending,retry,add,editTitle,edit,remove,next,log,startPass,saveProfile,undo,notify:setMessage}}>
+  return <Context.Provider value={{catalogueCapabilities,data,profile,scenario,pending,retry,add,addCandidate,editTitle,edit,remove,next,log,startPass,saveProfile,undo,notify:setMessage}}>
     {children}
     {message && <div className="toast" role="status"><span>{message}</span>
       {retryAction && <button className="btn" disabled={pending} onClick={retryAction}>Retry request</button>}
@@ -223,8 +234,8 @@ export default function WorkspaceState({ children }: { children: ReactNode }) {
   </Context.Provider>;
 }
 export function PreviewBanner() {
-  const {pending}=useWorkspace();
-  return <div className="preview-banner"><span><AlertCircle size={16}/> Manual tracking preview · Private account data · Automatic discovery unavailable</span>{pending && <span role="status">Saving…</span>}</div>;
+  const {pending,catalogueCapabilities}=useWorkspace();
+  return <div className="preview-banner"><span><AlertCircle size={16}/> Private account data · {catalogueCapabilities.automaticDiscovery ? "Catalogue discovery available" : "Manual tracking preview · Automatic discovery unavailable"}</span>{pending && <span role="status">Saving…</span>}</div>;
 }
 export function PreviewBoundary({children}:{children:ReactNode}) {
   const {scenario,retry}=useWorkspace();

@@ -165,3 +165,57 @@ MAL remains PENDING and live access is disabled, including startup rejection of 
 ## Phase 5 provider decision
 
 Manual title entry and owner-visible local catalogue search are active. The controlled local Wikidata proof and earlier decision register remain valid. The live core API does not import provider metadata or artwork, and automatic discovery is disabled. MAL remains pending. Provider candidate additions return a typed disabled error. Canonical title UUIDs and existing external identity constraints protect identity; similarly named manual titles remain distinct.
+
+## Phase 5.2.1 — Kitsu permission review (22 December 2026)
+
+Kitsu is the preferred automatic metadata candidate. The official JSON:API reference
+and public documentation repository were available. The reference describes public
+read operations for anime, manga and episodes, JSON:API filtering, bounded offset
+pagination and related-resource inclusion. Adult-restricted resources require
+authorization and are excluded from our public metadata scope. The official manga
+subtype enum explicitly lists manga, manhwa and manhua. The API uses a shared manga
+resource namespace for these reading types.
+
+The official terms at https://kitsu.app/terms were unavailable to the research
+tool and displayed a security verification page in the browser. The terms link
+from the documentation (https://kitsu.io/terms) returned only a JavaScript shell.
+The Apache 2.0 label on the technical documentation does not establish permission
+to reuse catalogue text, images or data. No live catalogue requests were made.
+
+| Intended use | Evidence | Decision |
+|---|---|---|
+| Independent tracker and public metadata display | Public technical read operations exist. Use permissions in the service terms remain unavailable. | PENDING |
+| Cache normalized or raw data | No verified retention or cache grant. | PENDING, zero Kitsu cache |
+| Persist external IDs, metadata and normalized fields | Documented resource IDs and fields support a technical mapping. Storage and redistribution permission unverified. | PENDING, zero database import |
+| Display poster and banner artwork | Documented image references. Reuse rights unverified. | PENDING, placeholders only |
+| Attribution and normalization | Technical schema supports source identity. Legal requirements unverified. | PENDING, synthetic attribution only |
+
+**Decision: PENDING.** KITSU_API_ENABLED=false, fixed HTTPS base URL and mock-only
+transport. Candidate endpoints are authenticated and fail with PROVIDER_DISABLED
+in the ordinary running release. The capability response explicitly disables
+Kitsu, automatic discovery and candidate imports. The adapter maps only documented
+subtypes and retains unknown reading media as unclassified. It keeps source identity
+as provider plus anime/manga resource namespace plus source ID, independent of
+the classified reading subtype. No Kitsu account, token, secret or artwork request
+is used.
+
+After permissions are documented, confirm the actual kitsu.app legacy API behavior,
+including anime, manga, manhwa and manhua coverage, rate limits, relationship
+pagination, cache/retention, artwork and attribution. The intended selection order
+is Kitsu, approved local Wikidata capabilities, then manual entry. Mocked Kitsu to
+Wikidata fallback was verified. MyAnimeList remains disabled. No other provider
+integration was introduced.
+
+Official sources:
+
+- https://hummingbird-me.github.io/api-docs/
+- https://github.com/hummingbird-me/api-docs
+- https://github.com/hummingbird-me/api-docs/blob/openapi3/api/schemas/enums/subtype_manga.yml
+- https://github.com/hummingbird-me/api-docs/blob/openapi3/api/schemas/resources/media.yml
+- https://github.com/hummingbird-me/api-docs/blob/openapi3/api/schemas/resources/episode.yml
+- https://github.com/hummingbird-me/kitsu-server/blob/the-future/app/models/manga.rb
+- https://github.com/hummingbird-me/kitsu-server/blob/the-future/app/resources/media_resource.rb
+- https://github.com/hummingbird-me/kitsu-server/blob/the-future/app/resources/episode_resource.rb
+- https://github.com/hummingbird-me/kitsu-server/blob/the-future/app/resources/media_relationship_resource.rb
+- https://kitsu.app/terms (security verification prevented reading)
+- https://kitsu.io/terms (JavaScript shell only)

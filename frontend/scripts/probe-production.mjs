@@ -28,7 +28,7 @@ async function scan(dir){
     if(file.isDirectory())await scan(path);
     else if(file.name.endsWith(".js")){
       const content=await readFile(path,"utf8");
-      assert.doesNotMatch(content,/Violet Observatory|Lantern Orbit|Paper Moon Archive|Silver Comet Sketchbook/,"Fictional title leaked into a client bundle");
+      assert.doesNotMatch(content,/Violet Observatory|Lantern Orbit|Paper Moon Archive|Silver Comet Sketchbook|Synthetic Kitsu Celestial|Synthetic Garden/,"Fictional title leaked into a client bundle");
     }
   }
 }

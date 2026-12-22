@@ -265,3 +265,28 @@ Contract 1.0.1 adds HTTP 408 REQUEST_TIMEOUT and 413 PAYLOAD_TOO_LARGE to the bo
 ## Phase 5 actual contract (v1.1.0)
 
 The earlier inventory above is historical. The actual snapshot includes the private profile, manual catalogue, library, session, progress, dashboard and activity routes listed in the [Phase 5 report](phase5-report.md). The generated gateway allowlist follows the actual methods and UUID paths. Unimplemented draft endpoints are still absent from the live contract. Mutating requests require verified Auth and revision/operation identities as applicable. DELETE library requires an explicit confirmation query. Read-only results and errors are private, no-store.
+
+## Contract v1.2.0 — gated provider candidates
+
+The actual authenticated API adds two candidate routes. They return PROVIDER_DISABLED (503)
+in the normal runtime until documented permission and actual provider behavior are verified.
+
+| Method | Path | Contract |
+|---|---|---|
+| GET | /v1/catalog/candidates | query, media_type, offset (0–40), limit (1–10); CandidatePage |
+| GET | /v1/catalog/candidates/{provider}/{source_type}/{source_id} | Exact source identity; CatalogueCandidate |
+
+A candidate has no internal title UUID. Kitsu uses anime or manga as the resource namespace,
+with the normalized reading subtype in reading_type. SourceReference accepts a validated Kitsu
+numeric ID. Provider ratings are an optional community_rating value and scale. The personal
+rating remains on LibraryEntry. Candidate artwork URLs are null pending rights. The existing
+POST /v1/library candidate command returns PROVIDER_DISABLED until storage is approved,
+and canonical title addition and manual creation still work.
+
+Capabilities includes automatic_discovery and candidate_import alongside kitsu (false).
+The frontend uses these flags to decide whether to fetch candidate results or permit an add.
+Private responses use no-store, and the gateway validates route and query identities and
+requires verified Auth. The development-only mock proof can exercise candidate routes
+through an injected synthetic adapter.
+
+The new snapshots are pinned to api-contract-v1.2.0 and backend version 0.2.1.

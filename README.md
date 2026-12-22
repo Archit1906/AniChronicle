@@ -114,3 +114,11 @@ MAL remains PENDING and disabled. Hosted deployment is still gated. Phase 5 busi
 After starting PostgreSQL, apply the new migration from the backend workspace using the migration database URL: **uv run alembic upgrade head**. Keep an existing database backup before upgrading. Run the backend and frontend using the existing local Auth setup. Sign in, select Discover → Add manually, create a title and log a unit. The library and progress will persist after reload and sign-in in another browser to the same local backend.
 
 Read [Phase 5 report](docs/phase5-report.md) and [tracking engine](docs/tracking-engine.md). Automatic discovery and hosted deployment remain gated.
+
+## Phase 5.2.1 — Kitsu
+
+Kitsu is the preferred automatic catalogue candidate. The backend configuration defaults
+to KITSU_API_ENABLED=false and METADATA_PROVIDER=none. Kitsu authentication is unnecessary
+for the documented public read endpoints, and no API key is required for the offline
+adapter tests. Terms could not be verified, so live discovery and import are disabled.
+The existing manual tracker is available. See [Kitsu report](docs/phase5.2.1-kitsu-report.md).

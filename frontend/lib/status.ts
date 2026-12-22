@@ -1,5 +1,7 @@
 import { isRecord, type VersionInfo, type ReadyStatus } from "./contracts/types";
 import manifest from "../contracts/backend-version.json";
+import { authConfig } from "./auth/config";
+import { readBoundedBody } from "./bounded-body";
 export type BackendStatus = { available: true; version: VersionInfo["version"]; readiness: ReadyStatus["status"] } | { available: false };
 export async function fetchBackendStatus(): Promise<BackendStatus> {
   const origin = process.env.BACKEND_API_BASE_URL;
@@ -18,5 +20,28 @@ export async function fetchBackendStatus(): Promise<BackendStatus> {
     return { available: true, version: payload.version, readiness: r.ok ? "ready" : "not_ready" };
   } catch {
     return { available: false };
+  }
+}
+
+export type CatalogueCapabilities = {
+  automaticDiscovery: boolean;
+  candidateImport: boolean;
+};
+
+export async function fetchCatalogueCapabilities(): Promise<CatalogueCapabilities> {
+  const disabled = { automaticDiscovery: false, candidateImport: false };
+  try {
+    const config = authConfig();
+    if (!config) return disabled;
+    const response = await fetch(new URL("/v1/capabilities", config.backendOrigin), {
+      cache: "no-store", redirect: "error", signal: AbortSignal.timeout(3000),
+    });
+    if (!response.ok) return disabled;
+    const raw = await readBoundedBody(response.body, 16384, 3000);
+    const payload: unknown = raw === null ? null : JSON.parse(raw);
+    if (!isRecord(payload) || payload.automatic_discovery !== true) return disabled;
+    return { automaticDiscovery: true, candidateImport: payload.candidate_import === true };
+  } catch {
+    return disabled;
   }
 }

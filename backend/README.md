@@ -140,3 +140,10 @@ Phase 4 did not modify backend domain services or migrations. See [Phase 4 local
 ## Phase 5 core API
 
 Upgrade using the migration role with uv run alembic upgrade head. The new 0005_core_release migration is additive. Core catalogue, library, profile, session, progress, dashboard and activity endpoints use verified owner-scoped transactions. The API contract version is 1.1.0. See [release scope and setup](../docs/phase5-report.md).
+
+## Kitsu synthetic provider proof
+
+KITSU_API_ENABLED=false is enforced until provider permission is verified.
+The adapter uses the configured fixed HTTPS base and a mock HTTP transport only.
+Run pytest tests/test_kitsu.py for normalization and failure tests.
+See [Phase 5.2.1 report](../docs/phase5.2.1-kitsu-report.md) for the isolated UI proof.

@@ -20,7 +20,7 @@ from app.modules.catalogue.providers.router import router as metadata_router
 from app.modules.core.router import router as core_router
 from app.modules.core.service import RevisionConflict
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 EXPECTED_SCHEMA = "0005_core_release"
 app = FastAPI(title="AniChronicles", version=CONTRACT_VERSION)
 # Validate configured safety rules immediately during application import.

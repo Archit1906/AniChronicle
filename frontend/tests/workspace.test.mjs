@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   addPreviewUnit,
+  communityRatingLabel,
   createPreviewEntry,
   currentSession,
   orderedUnits,
@@ -93,4 +94,11 @@ test("title search supports aliases, medium filters and honest unknown dates", (
   assert.equal(validRating(0), true);
   assert.equal(validRating(8.5), true);
   assert.equal(validRating(8.3), false);
+});
+
+
+test("community ratings retain the source scale and missing scores", () => {
+  assert.equal(communityRatingLabel({value:82.25,scale:100}), "Community rating: 82.25 / 100");
+  assert.equal(communityRatingLabel(null), null);
+  assert.equal(communityRatingLabel({value:101,scale:100}), null);
 });

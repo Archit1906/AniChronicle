@@ -153,7 +153,12 @@ async def test_wikidata_normalization_and_cache():
     request = SearchRequest(query="Shared name")
     results = await provider.search(request)
     assert results.partial_coverage and results.next_offset == 10
-    assert [t.identity.source_type for t in results.items] == list(MediaKind)
+    assert [t.identity.source_type for t in results.items] == [
+        MediaKind.ANIME,
+        MediaKind.MANGA,
+        MediaKind.MANHWA,
+        MediaKind.MANHUA,
+    ]
     anime = results.items[0]
     assert anime.reported_episode_count == 12 and anime.episode_total is None
     assert anime.aliases == ("Other name",) and anime.cover_url is None

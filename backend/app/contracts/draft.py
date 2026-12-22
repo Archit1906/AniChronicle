@@ -64,17 +64,72 @@ class MediaData(Contract):
 
 
 class SourceReference(Contract):
-    provider: Literal["wikidata", "fixture"]
+    provider: Literal["wikidata", "fixture", "kitsu"]
     source_type: Literal["anime", "manga", "manhwa", "manhua"]
     source_id: Annotated[str, Field(min_length=1, max_length=200)]
     attribution: Name
     source_url: str | None = None
+
+    @model_validator(mode="after")
+    def validate_identity(self):
+        if self.provider == "kitsu" and (
+            self.source_type not in ("anime", "manga")
+            or not self.source_id.isascii()
+            or not self.source_id.isdecimal()
+            or self.source_id.startswith("0")
+            or len(self.source_id) > 16
+        ):
+            raise ValueError("Kitsu identity requires a numeric anime or manga resource ID")
+        return self
+
+
+class CommunityRating(Contract):
+    value: float = Field(ge=0, allow_inf_nan=False)
+    scale: float = Field(gt=0, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def within_scale(self):
+        if self.value > self.scale:
+            raise ValueError("Community rating exceeds its scale")
+        return self
+
+
+class CatalogueCandidate(MediaData):
+    """Transient provider candidate; it has no internal catalogue UUID."""
+
+    source: SourceReference
+    original_title: Name | None = None
+    aliases: list[Name] = Field(default_factory=list, max_length=100)
+    genres: list[Name] | None = None
+    categories: list[Name] | None = None
+    community_rating: CommunityRating | None = None
+    reported_episode_count: Count | None = None
+    reported_chapter_count: Count | None = None
+    reported_volume_count: Count | None = None
+    episode_duration_minutes: Count | None = None
+    cover_url: str | None = None
+    banner_url: str | None = None
+
+
+class CandidateQuery(Contract):
+    query: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=120)]
+    media_type: Literal["anime", "manga", "manhwa", "manhua", "unclassified"] | None = None
+    offset: int = Field(default=0, ge=0, le=40)
+    limit: int = Field(default=10, ge=1, le=10)
+
+
+class CandidatePage(Contract):
+    items: list[CatalogueCandidate] = Field(max_length=10)
+    next_offset: Annotated[int, Field(ge=0, le=40)] | None = None
+    partial_coverage: bool = True
 
 
 class TitleSummary(MediaData):
     title_id: UUID
     metadata_state: Literal["manual", "provider", "fixture"]
     cover_url: str | None = None
+    source_attribution: Name | None = None
+    community_rating: CommunityRating | None = None
     genres: list[ShortName] = Field(default_factory=list, max_length=50)
     aliases: list[Name] = Field(default_factory=list, max_length=100)
     revision: Revision

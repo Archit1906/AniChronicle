@@ -18,6 +18,7 @@ class MediaKind(StrEnum):
     MANGA = "manga"
     MANHWA = "manhwa"
     MANHUA = "manhua"
+    UNCLASSIFIED = "unclassified"
 
 
 class Contract(BaseModel):
@@ -25,7 +26,7 @@ class Contract(BaseModel):
 
 
 class SourceIdentity(Contract):
-    provider: Literal["fixture", "wikidata", "myanimelist"]
+    provider: Literal["fixture", "wikidata", "myanimelist", "kitsu"]
     source_type: MediaKind
     source_id: SourceId
 
@@ -41,6 +42,8 @@ class Provenance(Contract):
 
 class NormalizedTitle(Contract):
     identity: SourceIdentity
+    # Kitsu uses manga as a resource namespace even when the reading subtype differs.
+    media_kind: MediaKind | None = None
     display_title: ShortText
     original_title: ShortText | None = None
     aliases: tuple[ShortText, ...] = Field(default=(), max_length=20)
@@ -62,6 +65,11 @@ class NormalizedTitle(Contract):
     start_date: str | None = None  # ISO year, year-month, or full date, as supplied.
     end_date: str | None = None
     genres: tuple[ShortText, ...] | None = None
+    categories: tuple[ShortText, ...] | None = None
+    episode_duration_minutes: Count | None = None
+    # Transient references. Rendering and persistence require separately verified rights.
+    poster_reference: str | None = None
+    banner_reference: str | None = None
     studios: tuple[ShortText, ...] | None = None
     authors: tuple[ShortText, ...] | None = None
     source_popularity: Count | None = None
@@ -71,6 +79,10 @@ class NormalizedTitle(Contract):
 
     @model_validator(mode="after")
     def validate_counts(self) -> "NormalizedTitle":
+        if self.media_kind is not None and (
+            (self.media_kind == MediaKind.ANIME) != (self.identity.source_type == MediaKind.ANIME)
+        ):
+            raise ValueError("Media classification does not match the source resource")
         if self.identity.source_type == MediaKind.ANIME:
             if any(
                 value is not None
@@ -112,6 +124,9 @@ class NormalizedUnit(Contract):
     display_label: ShortText
     order_key: int = Field(ge=0)
     is_extra: bool = False
+    title: ShortText | None = None
+    air_date: date | None = None
+    duration_minutes: Count | None = None
 
 
 class UnitPage(Contract):
@@ -142,7 +157,7 @@ class ReleasePage(Contract):
 
 
 class ProviderCapabilities(Contract):
-    provider: Literal["none", "fixture", "wikidata", "myanimelist"]
+    provider: Literal["none", "fixture", "wikidata", "myanimelist", "kitsu"]
     media_types: tuple[MediaKind, ...] = ()
     search: bool = False
     detail: bool = False

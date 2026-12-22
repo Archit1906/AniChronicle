@@ -726,6 +726,7 @@ export interface components {
          *       "title": {
          *         "aliases": [],
          *         "chapter_total": null,
+         *         "community_rating": null,
          *         "cover_url": null,
          *         "display_title": "Violet Observatory",
          *         "end_date": null,
@@ -737,6 +738,7 @@ export interface components {
          *         "reading_type": "manhwa",
          *         "release_status": "ongoing",
          *         "revision": 1,
+         *         "source_attribution": null,
          *         "start_date": null,
          *         "synopsis": null,
          *         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -866,6 +868,234 @@ export interface components {
             request_id: string;
         };
         /**
+         * CandidatePage
+         * @example {
+         *       "items": [
+         *         {
+         *           "aliases": [],
+         *           "banner_url": null,
+         *           "categories": null,
+         *           "chapter_total": null,
+         *           "community_rating": {
+         *             "scale": 100,
+         *             "value": 82.25
+         *           },
+         *           "cover_url": null,
+         *           "display_title": "Synthetic Garden",
+         *           "end_date": null,
+         *           "episode_duration_minutes": null,
+         *           "episode_total": 12,
+         *           "format": null,
+         *           "genres": null,
+         *           "medium": "anime",
+         *           "original_title": null,
+         *           "reading_type": null,
+         *           "release_status": "unknown",
+         *           "reported_chapter_count": null,
+         *           "reported_episode_count": null,
+         *           "reported_volume_count": null,
+         *           "source": {
+         *             "attribution": "Synthetic Kitsu candidate",
+         *             "provider": "kitsu",
+         *             "source_id": "42",
+         *             "source_type": "anime",
+         *             "source_url": null
+         *           },
+         *           "start_date": null,
+         *           "synopsis": null,
+         *           "volume_total": null
+         *         }
+         *       ],
+         *       "next_offset": null,
+         *       "partial_coverage": true
+         *     }
+         */
+        CandidatePage: {
+            /** Items */
+            items: components["schemas"]["CatalogueCandidate"][];
+            /**
+             * Next Offset
+             * @default null
+             */
+            next_offset?: number | null;
+            /**
+             * Partial Coverage
+             * @default true
+             */
+            partial_coverage?: boolean;
+        };
+        /**
+         * CandidateQuery
+         * @example {
+         *       "limit": 10,
+         *       "media_type": "anime",
+         *       "offset": 0,
+         *       "query": "Synthetic Garden"
+         *     }
+         */
+        CandidateQuery: {
+            /**
+             * Limit
+             * @default 10
+             */
+            limit?: number;
+            /**
+             * Media Type
+             * @default null
+             */
+            media_type?: ("anime" | "manga" | "manhwa" | "manhua" | "unclassified") | null;
+            /**
+             * Offset
+             * @default 0
+             */
+            offset?: number;
+            /** Query */
+            query: string;
+        };
+        /**
+         * CatalogueCandidate
+         * @description Transient provider candidate; it has no internal catalogue UUID.
+         * @example {
+         *       "aliases": [],
+         *       "banner_url": null,
+         *       "categories": null,
+         *       "chapter_total": null,
+         *       "community_rating": {
+         *         "scale": 100,
+         *         "value": 82.25
+         *       },
+         *       "cover_url": null,
+         *       "display_title": "Synthetic Garden",
+         *       "end_date": null,
+         *       "episode_duration_minutes": null,
+         *       "episode_total": 12,
+         *       "format": null,
+         *       "genres": null,
+         *       "medium": "anime",
+         *       "original_title": null,
+         *       "reading_type": null,
+         *       "release_status": "unknown",
+         *       "reported_chapter_count": null,
+         *       "reported_episode_count": null,
+         *       "reported_volume_count": null,
+         *       "source": {
+         *         "attribution": "Synthetic Kitsu candidate",
+         *         "provider": "kitsu",
+         *         "source_id": "42",
+         *         "source_type": "anime",
+         *         "source_url": null
+         *       },
+         *       "start_date": null,
+         *       "synopsis": null,
+         *       "volume_total": null
+         *     }
+         */
+        CatalogueCandidate: {
+            /** Aliases */
+            aliases?: string[];
+            /**
+             * Banner Url
+             * @default null
+             */
+            banner_url?: string | null;
+            /**
+             * Categories
+             * @default null
+             */
+            categories?: string[] | null;
+            /**
+             * Chapter Total
+             * @default null
+             */
+            chapter_total?: number | null;
+            /** @default null */
+            community_rating?: components["schemas"]["CommunityRating"] | null;
+            /**
+             * Cover Url
+             * @default null
+             */
+            cover_url?: string | null;
+            /** Display Title */
+            display_title: string;
+            /**
+             * End Date
+             * @default null
+             */
+            end_date?: string | null;
+            /**
+             * Episode Duration Minutes
+             * @default null
+             */
+            episode_duration_minutes?: number | null;
+            /**
+             * Episode Total
+             * @default null
+             */
+            episode_total?: number | null;
+            /**
+             * Format
+             * @default null
+             */
+            format?: string | null;
+            /**
+             * Genres
+             * @default null
+             */
+            genres?: string[] | null;
+            /**
+             * Medium
+             * @enum {string}
+             */
+            medium: "anime" | "reading";
+            /**
+             * Original Title
+             * @default null
+             */
+            original_title?: string | null;
+            /**
+             * Reading Type
+             * @default null
+             */
+            reading_type?: ("manga" | "manhwa" | "manhua" | "unclassified") | null;
+            /**
+             * Release Status
+             * @default unknown
+             * @enum {string}
+             */
+            release_status?: "ongoing" | "completed" | "upcoming" | "unknown";
+            /**
+             * Reported Chapter Count
+             * @default null
+             */
+            reported_chapter_count?: number | null;
+            /**
+             * Reported Episode Count
+             * @default null
+             */
+            reported_episode_count?: number | null;
+            /**
+             * Reported Volume Count
+             * @default null
+             */
+            reported_volume_count?: number | null;
+            source: components["schemas"]["SourceReference"];
+            /**
+             * Start Date
+             * @default null
+             */
+            start_date?: string | null;
+            /**
+             * Synopsis
+             * @default null
+             */
+            synopsis?: string | null;
+            /**
+             * Volume Total
+             * @default null
+             */
+            volume_total?: number | null;
+        };
+        /**
          * CatalogueQuery
          * @example {
          *       "cursor": null,
@@ -936,6 +1166,13 @@ export interface components {
             /** Revision */
             revision: number;
         };
+        /** CommunityRating */
+        CommunityRating: {
+            /** Scale */
+            scale: number;
+            /** Value */
+            value: number;
+        };
         /** ConflictDetails */
         ConflictDetails: {
             /** Current Revision */
@@ -980,6 +1217,7 @@ export interface components {
          *           "title": {
          *             "aliases": [],
          *             "chapter_total": null,
+         *             "community_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
@@ -991,6 +1229,7 @@ export interface components {
          *             "reading_type": "manhwa",
          *             "release_status": "ongoing",
          *             "revision": 1,
+         *             "source_attribution": null,
          *             "start_date": null,
          *             "synopsis": null,
          *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1017,6 +1256,7 @@ export interface components {
          *           "title": {
          *             "aliases": [],
          *             "chapter_total": null,
+         *             "community_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
@@ -1028,6 +1268,7 @@ export interface components {
          *             "reading_type": "manhwa",
          *             "release_status": "ongoing",
          *             "revision": 1,
+         *             "source_attribution": null,
          *             "start_date": null,
          *             "synopsis": null,
          *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1197,6 +1438,7 @@ export interface components {
          *         {
          *           "aliases": [],
          *           "chapter_total": null,
+         *           "community_rating": null,
          *           "cover_url": null,
          *           "display_title": "Lantern Orbit",
          *           "end_date": null,
@@ -1208,6 +1450,7 @@ export interface components {
          *           "reading_type": null,
          *           "release_status": "completed",
          *           "revision": 1,
+         *           "source_attribution": null,
          *           "start_date": null,
          *           "synopsis": null,
          *           "title_id": "00000000-0000-0000-0000-000000000001",
@@ -1216,6 +1459,7 @@ export interface components {
          *         {
          *           "aliases": [],
          *           "chapter_total": null,
+         *           "community_rating": null,
          *           "cover_url": null,
          *           "display_title": "Violet Observatory",
          *           "end_date": null,
@@ -1227,6 +1471,7 @@ export interface components {
          *           "reading_type": "manhwa",
          *           "release_status": "ongoing",
          *           "revision": 1,
+         *           "source_attribution": null,
          *           "start_date": null,
          *           "synopsis": null,
          *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1435,6 +1680,7 @@ export interface components {
          *       "title": {
          *         "aliases": [],
          *         "chapter_total": null,
+         *         "community_rating": null,
          *         "cover_url": null,
          *         "display_title": "Violet Observatory",
          *         "end_date": null,
@@ -1446,6 +1692,7 @@ export interface components {
          *         "reading_type": "manhwa",
          *         "release_status": "ongoing",
          *         "revision": 1,
+         *         "source_attribution": null,
          *         "start_date": null,
          *         "synopsis": null,
          *         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1636,6 +1883,7 @@ export interface components {
          *         "title": {
          *           "aliases": [],
          *           "chapter_total": null,
+         *           "community_rating": null,
          *           "cover_url": null,
          *           "display_title": "Violet Observatory",
          *           "end_date": null,
@@ -1647,6 +1895,7 @@ export interface components {
          *           "reading_type": "manhwa",
          *           "release_status": "ongoing",
          *           "revision": 1,
+         *           "source_attribution": null,
          *           "start_date": null,
          *           "synopsis": null,
          *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1883,6 +2132,7 @@ export interface components {
          *         "title": {
          *           "aliases": [],
          *           "chapter_total": null,
+         *           "community_rating": null,
          *           "cover_url": null,
          *           "display_title": "Violet Observatory",
          *           "end_date": null,
@@ -1894,6 +2144,7 @@ export interface components {
          *           "reading_type": "manhwa",
          *           "release_status": "ongoing",
          *           "revision": 1,
+         *           "source_attribution": null,
          *           "start_date": null,
          *           "synopsis": null,
          *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -1912,6 +2163,7 @@ export interface components {
          *           "Observatory of Violet"
          *         ],
          *         "chapter_total": null,
+         *         "community_rating": null,
          *         "cover_url": null,
          *         "display_title": "Violet Observatory",
          *         "end_date": null,
@@ -1925,6 +2177,7 @@ export interface components {
          *         "reading_type": "manhwa",
          *         "release_status": "ongoing",
          *         "revision": 1,
+         *         "source_attribution": null,
          *         "start_date": null,
          *         "synopsis": null,
          *         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -2039,6 +2292,7 @@ export interface components {
          *           "title": {
          *             "aliases": [],
          *             "chapter_total": null,
+         *             "community_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
@@ -2050,6 +2304,7 @@ export interface components {
          *             "reading_type": "manhwa",
          *             "release_status": "ongoing",
          *             "revision": 1,
+         *             "source_attribution": null,
          *             "start_date": null,
          *             "synopsis": null,
          *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -2149,6 +2404,7 @@ export interface components {
          *           "title": {
          *             "aliases": [],
          *             "chapter_total": null,
+         *             "community_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
@@ -2160,6 +2416,7 @@ export interface components {
          *             "reading_type": "manhwa",
          *             "release_status": "ongoing",
          *             "revision": 1,
+         *             "source_attribution": null,
          *             "start_date": null,
          *             "synopsis": null,
          *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -2213,6 +2470,7 @@ export interface components {
          *           "candidate": {
          *             "aliases": [],
          *             "chapter_total": null,
+         *             "community_rating": null,
          *             "cover_url": null,
          *             "display_title": "Paper Moon Archive",
          *             "end_date": null,
@@ -2224,6 +2482,7 @@ export interface components {
          *             "reading_type": "manga",
          *             "release_status": "ongoing",
          *             "revision": 1,
+         *             "source_attribution": null,
          *             "start_date": null,
          *             "synopsis": null,
          *             "title_id": "00000000-0000-0000-0000-000000000002",
@@ -2257,6 +2516,7 @@ export interface components {
          *           "title": {
          *             "aliases": [],
          *             "chapter_total": null,
+         *             "community_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
@@ -2268,6 +2528,7 @@ export interface components {
          *             "reading_type": "manhwa",
          *             "release_status": "ongoing",
          *             "revision": 1,
+         *             "source_attribution": null,
          *             "start_date": null,
          *             "synopsis": null,
          *             "title_id": "00000000-0000-0000-0000-000000000003",
@@ -2433,6 +2694,7 @@ export interface components {
          *         {
          *           "aliases": [],
          *           "chapter_total": null,
+         *           "community_rating": null,
          *           "cover_url": null,
          *           "display_title": "Lantern Orbit",
          *           "end_date": null,
@@ -2444,6 +2706,7 @@ export interface components {
          *           "reading_type": null,
          *           "release_status": "completed",
          *           "revision": 1,
+         *           "source_attribution": null,
          *           "start_date": null,
          *           "synopsis": null,
          *           "title_id": "00000000-0000-0000-0000-000000000001",
@@ -2452,6 +2715,7 @@ export interface components {
          *         {
          *           "aliases": [],
          *           "chapter_total": null,
+         *           "community_rating": null,
          *           "cover_url": null,
          *           "display_title": "Paper Moon Archive",
          *           "end_date": null,
@@ -2463,6 +2727,7 @@ export interface components {
          *           "reading_type": "manga",
          *           "release_status": "ongoing",
          *           "revision": 1,
+         *           "source_attribution": null,
          *           "start_date": null,
          *           "synopsis": null,
          *           "title_id": "00000000-0000-0000-0000-000000000002",
@@ -2471,6 +2736,7 @@ export interface components {
          *         {
          *           "aliases": [],
          *           "chapter_total": null,
+         *           "community_rating": null,
          *           "cover_url": null,
          *           "display_title": "Violet Observatory",
          *           "end_date": null,
@@ -2482,6 +2748,7 @@ export interface components {
          *           "reading_type": "manhwa",
          *           "release_status": "ongoing",
          *           "revision": 1,
+         *           "source_attribution": null,
          *           "start_date": null,
          *           "synopsis": null,
          *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -2490,6 +2757,7 @@ export interface components {
          *         {
          *           "aliases": [],
          *           "chapter_total": null,
+         *           "community_rating": null,
          *           "cover_url": null,
          *           "display_title": "Cloud Crane Ledger",
          *           "end_date": null,
@@ -2501,6 +2769,7 @@ export interface components {
          *           "reading_type": "manhua",
          *           "release_status": "ongoing",
          *           "revision": 1,
+         *           "source_attribution": null,
          *           "start_date": null,
          *           "synopsis": null,
          *           "title_id": "00000000-0000-0000-0000-000000000004",
@@ -2928,6 +3197,7 @@ export interface components {
          *       "candidate": {
          *         "aliases": [],
          *         "chapter_total": null,
+         *         "community_rating": null,
          *         "cover_url": null,
          *         "display_title": "Paper Moon Archive",
          *         "end_date": null,
@@ -2939,6 +3209,7 @@ export interface components {
          *         "reading_type": "manga",
          *         "release_status": "ongoing",
          *         "revision": 1,
+         *         "source_attribution": null,
          *         "start_date": null,
          *         "synopsis": null,
          *         "title_id": "00000000-0000-0000-0000-000000000002",
@@ -3068,6 +3339,7 @@ export interface components {
          *       "title": {
          *         "aliases": [],
          *         "chapter_total": null,
+         *         "community_rating": null,
          *         "cover_url": null,
          *         "display_title": "Violet Observatory",
          *         "end_date": null,
@@ -3079,6 +3351,7 @@ export interface components {
          *         "reading_type": "manhwa",
          *         "release_status": "ongoing",
          *         "revision": 1,
+         *         "source_attribution": null,
          *         "start_date": null,
          *         "synopsis": null,
          *         "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3389,7 +3662,7 @@ export interface components {
              * Provider
              * @enum {string}
              */
-            provider: "wikidata" | "fixture";
+            provider: "wikidata" | "fixture" | "kitsu";
             /** Source Id */
             source_id: string;
             /**
@@ -3617,6 +3890,7 @@ export interface components {
          *         "Observatory of Violet"
          *       ],
          *       "chapter_total": null,
+         *       "community_rating": null,
          *       "cover_url": null,
          *       "display_title": "Violet Observatory",
          *       "end_date": null,
@@ -3630,6 +3904,7 @@ export interface components {
          *       "reading_type": "manhwa",
          *       "release_status": "ongoing",
          *       "revision": 1,
+         *       "source_attribution": null,
          *       "start_date": null,
          *       "synopsis": null,
          *       "title_id": "00000000-0000-0000-0000-000000000003",
@@ -3644,6 +3919,8 @@ export interface components {
              * @default null
              */
             chapter_total?: number | null;
+            /** @default null */
+            community_rating?: components["schemas"]["CommunityRating"] | null;
             /**
              * Cover Url
              * @default null
@@ -3699,6 +3976,11 @@ export interface components {
             /** Revision */
             revision: number;
             /**
+             * Source Attribution
+             * @default null
+             */
+            source_attribution?: string | null;
+            /**
              * Start Date
              * @default null
              */
@@ -3724,6 +4006,7 @@ export interface components {
          * @example {
          *       "aliases": [],
          *       "chapter_total": null,
+         *       "community_rating": null,
          *       "cover_url": null,
          *       "display_title": "Lantern Orbit",
          *       "end_date": null,
@@ -3735,6 +4018,7 @@ export interface components {
          *       "reading_type": null,
          *       "release_status": "completed",
          *       "revision": 1,
+         *       "source_attribution": null,
          *       "start_date": null,
          *       "synopsis": null,
          *       "title_id": "00000000-0000-0000-0000-000000000001",
@@ -3749,6 +4033,8 @@ export interface components {
              * @default null
              */
             chapter_total?: number | null;
+            /** @default null */
+            community_rating?: components["schemas"]["CommunityRating"] | null;
             /**
              * Cover Url
              * @default null
@@ -3796,6 +4082,11 @@ export interface components {
             release_status?: "ongoing" | "completed" | "upcoming" | "unknown";
             /** Revision */
             revision: number;
+            /**
+             * Source Attribution
+             * @default null
+             */
+            source_attribution?: string | null;
             /**
              * Start Date
              * @default null
@@ -4738,6 +5029,7 @@ export interface operations {
                      *         "Observatory of Violet"
                      *       ],
                      *       "chapter_total": null,
+                     *       "community_rating": null,
                      *       "cover_url": null,
                      *       "display_title": "Violet Observatory",
                      *       "end_date": null,
@@ -4751,6 +5043,7 @@ export interface operations {
                      *       "reading_type": "manhwa",
                      *       "release_status": "ongoing",
                      *       "revision": 1,
+                     *       "source_attribution": null,
                      *       "start_date": null,
                      *       "synopsis": null,
                      *       "title_id": "00000000-0000-0000-0000-000000000003",
@@ -6760,6 +7053,7 @@ export interface operations {
                      *         {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Lantern Orbit",
                      *           "end_date": null,
@@ -6771,6 +7065,7 @@ export interface operations {
                      *           "reading_type": null,
                      *           "release_status": "completed",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000001",
@@ -6779,6 +7074,7 @@ export interface operations {
                      *         {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
@@ -6790,6 +7086,7 @@ export interface operations {
                      *           "reading_type": "manhwa",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -8027,6 +8324,7 @@ export interface operations {
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
@@ -8038,6 +8336,7 @@ export interface operations {
                      *           "reading_type": "manhwa",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -8268,6 +8567,7 @@ export interface operations {
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
+                     *           "community_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
@@ -8279,6 +8579,7 @@ export interface operations {
                      *           "reading_type": "manhwa",
                      *           "release_status": "ongoing",
                      *           "revision": 1,
+                     *           "source_attribution": null,
                      *           "start_date": null,
                      *           "synopsis": null,
                      *           "title_id": "00000000-0000-0000-0000-000000000003",
@@ -9473,6 +9774,7 @@ export interface operations {
                      *           "candidate": {
                      *             "aliases": [],
                      *             "chapter_total": null,
+                     *             "community_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Paper Moon Archive",
                      *             "end_date": null,
@@ -9484,6 +9786,7 @@ export interface operations {
                      *             "reading_type": "manga",
                      *             "release_status": "ongoing",
                      *             "revision": 1,
+                     *             "source_attribution": null,
                      *             "start_date": null,
                      *             "synopsis": null,
                      *             "title_id": "00000000-0000-0000-0000-000000000002",
@@ -9896,6 +10199,7 @@ export interface operations {
                      *           "title": {
                      *             "aliases": [],
                      *             "chapter_total": null,
+                     *             "community_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
@@ -9907,6 +10211,7 @@ export interface operations {
                      *             "reading_type": "manhwa",
                      *             "release_status": "ongoing",
                      *             "revision": 1,
+                     *             "source_attribution": null,
                      *             "start_date": null,
                      *             "synopsis": null,
                      *             "title_id": "00000000-0000-0000-0000-000000000003",

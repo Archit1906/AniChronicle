@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Plus, SlidersHorizontal } from "lucide-react";
 import { useWorkspace, PreviewBoundary } from "./workspace-state";
+import { CandidateResults } from "./candidate-results";
 import {
   ButtonLink,
   Cover,
@@ -173,7 +174,7 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
   );
 }
 export default function Discover() {
-  const { data, add } = useWorkspace();
+  const { data, add, catalogueCapabilities } = useWorkspace();
   const router = useRouter();
   const params = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");
@@ -334,7 +335,7 @@ export default function Discover() {
     <>
       <PageHeading
         title="Discover"
-        subtitle="Search anime, manga, manhwa and manhua."
+        subtitle={catalogueCapabilities.automaticDiscovery ? "Search anime, manga, manhwa and manhua." : "Search your private catalogue or add a title manually. Kitsu approval is pending."}
         action={
           data && (
             <button className="btn" onClick={() => setManual(true)}>
@@ -347,7 +348,7 @@ export default function Discover() {
         {!data ? (
           <ErrorState
             title="Catalogue search unavailable"
-            message="Automatic discovery is disabled. Manual catalogue services are still pending."
+            message="The local catalogue could not be loaded."
           />
         ) : (
           <>
@@ -401,7 +402,7 @@ export default function Discover() {
               </section>
             )}
             <section>
-              <SectionHeading title={`Search results · ${matches.length}`} />
+              <SectionHeading title={`Your catalogue · ${matches.length}`} />
               {matches.length ? (
                 <div className="grid">
                   {matches.slice(0, limit).map((title) => (
@@ -457,6 +458,9 @@ export default function Discover() {
                 </button>
               )}
             </section>
+            {catalogueCapabilities.automaticDiscovery && submitted.trim().length >= 2 && submitted.trim().length <= 120 && (
+              <CandidateResults key={submitted + "|" + type} query={submitted} mediaType={type as MediaKind | ""} />
+            )}
           </>
         )}
       </PreviewBoundary>
