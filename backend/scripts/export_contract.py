@@ -33,7 +33,7 @@ from app.contracts.foundation import (
 )
 from app.main import VERSION, app
 
-BACKEND_REVISION = "refs/tags/api-contract-v1.0.1"
+BACKEND_REVISION = "refs/tags/api-contract-v1.1.0"
 BASE = Path(__file__).resolve().parents[1]
 OUTPUT = BASE / "contracts"
 
@@ -96,7 +96,8 @@ def foundation_schema() -> dict[str, Any]:
     schema["components"]["schemas"] = {name: all_components[name] for name in sorted(reachable)}
     schema["info"]["title"] = "AniChronicles foundation API"
     schema["info"]["description"] = (
-        "Six implemented foundation endpoints. Draft and local metadata proof are separate."
+        "Implemented foundation and core manual-tracking endpoints. "
+        "Draft and local metadata proof are separate."
     )
     schema["x-api-major-version"] = API_MAJOR_VERSION
     schema["x-implementation-status"] = "implemented"
@@ -109,27 +110,40 @@ def foundation_schema() -> dict[str, Any]:
         "/v1/me": samples[Profile],
         "/v1/me/bootstrap": samples[Profile],
     }
+    promoted = {(endpoint.path, endpoint.method.lower()): endpoint for endpoint in ENDPOINTS}
     for path, methods in schema["paths"].items():
-        for operation in methods.values():
+        for method, operation in methods.items():
+            endpoint = promoted.get((path, method))
             for status, response in operation["responses"].items():
                 response.setdefault("headers", {})["X-Request-ID"] = {
                     "schema": {"type": "string", "format": "uuid"}
                 }
-                if path.startswith("/v1/me"):
+                if path.startswith("/v1/") and path not in ("/v1/version", "/v1/capabilities"):
                     response["headers"]["Cache-Control"] = {"schema": {"type": "string"}}
-                if status == "200":
-                    response["content"]["application/json"]["example"] = dump(success[path])
+                if status in ("200", "201"):
+                    response["content"]["application/json"]["example"] = dump(
+                        samples[endpoint.response] if endpoint else success[path]
+                    )
                 elif path == "/health/ready" and status == "503":
                     response["content"]["application/json"]["example"] = dump(
                         ReadyStatus(status="not_ready")
                     )
                 else:
                     response["content"]["application/json"]["example"] = error_example(
-                        int(status), "BOOTSTRAP_REQUIRED" if status == "409" else None
+                        int(status),
+                        "BOOTSTRAP_REQUIRED"
+                        if status == "409"
+                        and path in ("/v1/me", "/v1/me/bootstrap")
+                        and method != "patch"
+                        else None,
                     )
             if path == "/v1/me/bootstrap":
                 operation["requestBody"]["content"]["application/json"]["example"] = dump(
                     BootstrapRequest()
+                )
+            elif endpoint and endpoint.request and "requestBody" in operation:
+                operation["requestBody"]["content"]["application/json"]["example"] = dump(
+                    samples[endpoint.request]
                 )
     return schema
 
@@ -158,7 +172,10 @@ def draft_artifacts() -> tuple[dict[str, Any], dict[str, Any]]:
         components[name]["examples"] = [dump(sample)]
 
     paths: dict[str, Any] = {}
+    implemented = app.openapi()["paths"]
     for endpoint in ENDPOINTS:
+        if endpoint.method.lower() in implemented.get(endpoint.path, {}):
+            continue
         item = paths.setdefault(endpoint.path, {})
         method = endpoint.method.lower()
         if method in item:

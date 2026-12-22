@@ -12,7 +12,7 @@ export type MediaKind =
   | "manhua"
   | "unclassified";
 export type UnitKind = Unit["unit_kind"];
-export type LocalSession = { id: string; number: number; units: Unit[] };
+export type LocalSession = { id: string; number: number; units: Unit[]; revision?:number; status?:components["schemas"]["Session"]["status"] };
 export type PreviewEntry = Entry & {
   sessions: LocalSession[];
   activeSession: number;
@@ -23,6 +23,7 @@ export type PreviewData = {
   activity: Activity[];
   aliases: Record<string, string[]>;
   formats: Record<string, string>;
+  dashboard?: import("./contracts/foundation.generated").components["schemas"]["Dashboard"];
 };
 export type Scenario = "ready" | "empty" | "loading" | "error";
 
@@ -56,12 +57,14 @@ export function totalFor(title: Title, unitKind: UnitKind): number | null {
 export const mainKind = (title: Title): UnitKind =>
   title.medium === "anime" ? "episode" : "chapter";
 export function currentSession(entry: PreviewEntry): LocalSession {
-  return entry.sessions[entry.activeSession];
+  return entry.sessions[entry.activeSession] ?? {id:"",number:0,units:[]};
 }
 export function progressFor(
   entry: PreviewEntry,
   unitKind = mainKind(entry.title),
 ): Progress {
+  if(entry.updated_at && entry.progress && unitKind===mainKind(entry.title)) return entry.progress;
+  if(entry.volume_progress && unitKind==="volume" && currentSession(entry).id) return entry.volume_progress;
   const units = currentSession(entry).units.filter(
     (unit) => unit.unit_kind === unitKind,
   );

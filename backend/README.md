@@ -136,3 +136,7 @@ foundation status and has no MAL credentials or direct provider calls.
 See [environment setup](../docs/environment-setup.md), [verification](../docs/verification-report.md), [final report](../docs/phase3-report.md) and [handoff](../docs/phase4-handoff.md). Runtime pins are Python 3.12.16 / uv 0.13.16 and Node 24.14.0 / pnpm 11.25.0. Contract version 1.0.1. Local Auth proof passed; hosted deployment and Phase 4 require owner approval.
 
 Phase 4 did not modify backend domain services or migrations. See [Phase 4 local preview](../docs/phase4-local-preview.md) for running the existing isolated Auth stack with the revised frontend.
+
+## Phase 5 core API
+
+Upgrade using the migration role with uv run alembic upgrade head. The new 0005_core_release migration is additive. Core catalogue, library, profile, session, progress, dashboard and activity endpoints use verified owner-scoped transactions. The API contract version is 1.1.0. See [release scope and setup](../docs/phase5-report.md).

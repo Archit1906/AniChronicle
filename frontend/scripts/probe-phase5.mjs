@@ -1,0 +1,81 @@
+/** Real local Auth and frontend persistence smoke test. */
+import assert from "node:assert/strict";
+import { randomUUID, randomBytes } from "node:crypto";
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import { chromium, expect } from "@playwright/test";
+if (process.env.ANI_RUN_AUTH_PROOF !== "true" || process.env.APP_ENV !== "local") throw Error("Local proof opt-in required");
+const origin="http://127.0.0.1:3304";
+const out=resolve("../docs/phase5-screenshots");
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||"msedge",headless:true});
+const email="phase5-"+randomUUID()+"@example.com", password=randomBytes(24).toString("hex");
+const anonymous=await browser.newContext({viewport:{width:1440,height:1000}});
+const page=await anonymous.newPage();
+page.setDefaultTimeout(30000);
+async function signIn(p,register,email,password){
+  await p.goto(origin+"/login"+(register?"?mode=register":""));
+  await p.getByLabel("Email address").fill(email);
+  await p.getByLabel("Password",{exact:true}).fill(password);
+  await p.getByRole("button",{name:register?"Create account":"Sign in",exact:true}).click();
+  await expect(p).toHaveURL(/\/(account|dashboard|onboarding)$/, {timeout:30000});
+  await p.goto(origin+"/dashboard");
+  await expect(p.getByRole("heading",{name:"Dashboard",exact:true})).toBeVisible();
+}
+async function createTitle(p,title,type,total){
+  await p.goto(origin+"/discover?manual=1");
+  await expect(p.getByRole("dialog")).toBeVisible({timeout:30000});
+  await p.getByLabel("Title",{exact:true}).fill(title);
+  await p.getByLabel("Media type").selectOption(type);
+  if(total) await p.getByLabel(/total \(optional\)/).fill(total);
+  await p.getByLabel("Library status").selectOption("active");
+  await p.getByRole("dialog").getByRole("button",{name:"Add to library",exact:true}).click();
+  await expect(p).toHaveURL(/\/title\/[a-f0-9-]+$/,{timeout:30000});
+  await expect(p.getByRole("heading",{name:title,exact:true}).first()).toBeVisible({timeout:30000});
+  return p.url().split("/").at(-1);
+}
+try{
+  await page.goto(origin+"/dashboard");
+  await expect(page).toHaveURL(/\/login/);
+  await signIn(page,true,email,password);
+  await expect(page.getByText("Your library is empty",{exact:true})).toBeVisible({timeout:30000});
+  await page.screenshot({path:resolve(out,"empty-dashboard.png"),fullPage:true});
+  const title=await createTitle(page,"Synthetic Studio Journey","anime","3");
+  await page.getByRole("button",{name:"Log episode 1",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Log episode 2",exact:true})).toBeVisible({timeout:30000});
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Log episode 2",exact:true})).toBeVisible({timeout:30000});
+  await page.screenshot({path:resolve(out,"persisted-anime.png"),fullPage:true});
+  await page.goto(origin+"/dashboard");
+  await expect(page.getByText("Synthetic Studio Journey").first()).toBeVisible({timeout:30000});
+  await page.screenshot({path:resolve(out,"dashboard.png"),fullPage:true});
+  const reading=await createTitle(page,"Synthetic Paper Journey","manhwa","");
+  await page.getByRole("button",{name:"Edit progress",exact:true}).first().click();
+  await page.getByLabel("Chapter label").fill("12.5");
+  await page.getByRole("button",{name:"Review change",exact:true}).click();
+  await page.getByRole("button",{name:"Confirm change",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0,{timeout:30000});
+  await page.getByRole("button",{name:"Progress",exact:true}).click();
+  await expect(page.getByText("Chapter 12.5",{exact:true})).toBeVisible({timeout:30000});
+  await page.screenshot({path:resolve(out,"fractional-reading.png"),fullPage:true});
+  await page.goto(origin+"/settings");
+  await page.getByLabel("Display name").fill("Synthetic Reader");
+  await page.getByRole("button",{name:"Save preferences",exact:true}).click();
+  await expect(page.getByText("Account preferences saved.",{exact:true})).toBeVisible({timeout:30000});
+  await page.reload();
+  await expect(page.getByLabel("Display name")).toHaveValue("Synthetic Reader",{timeout:30000});
+  assert.ok(reading);
+  const second=await browser.newContext({viewport:{width:390,height:844}});
+  const otherPage=await second.newPage();
+  await signIn(otherPage,false,email,password);
+  await otherPage.goto(origin+"/title/"+title);
+  await expect(otherPage.getByRole("button",{name:"Log episode 2",exact:true})).toBeVisible({timeout:30000});
+  await otherPage.screenshot({path:resolve(out,"mobile-persisted.png"),fullPage:true});
+  const outsider=await browser.newContext();
+  const outsiderPage=await outsider.newPage();
+  await signIn(outsiderPage,true,"phase5-other-"+randomUUID()+"@example.com",randomBytes(24).toString("hex"));
+  await expect(outsiderPage.getByText("Your library is empty",{exact:true})).toBeVisible({timeout:30000});
+  const denied=await outsiderPage.request.get(origin+"/api/v1/catalog/titles/"+title);
+  assert.equal(denied.status(),404);
+  console.log("PASS: real sign-in, empty account, manual anime creation, episode and fractional chapter logs, profile update, reload, independent browser persistence, cross-account title isolation.");
+}finally{await browser.close();}

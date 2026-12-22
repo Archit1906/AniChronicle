@@ -14,11 +14,13 @@
           "session_id": "00000000-0000-0000-0000-00000000001e",
           "time_precision": "instant",
           "title": {
+            "aliases": [],
             "chapter_total": null,
             "cover_url": null,
             "display_title": "Violet Observatory",
             "end_date": null,
             "episode_total": null,
+            "format": null,
             "genres": [],
             "medium": "reading",
             "metadata_state": "fixture",
@@ -56,11 +58,13 @@
       "has_more": false,
       "items": [
         {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Lantern Orbit",
           "end_date": null,
           "episode_total": 12,
+          "format": null,
           "genres": [],
           "medium": "anime",
           "metadata_state": "fixture",
@@ -82,11 +86,13 @@
       "has_more": false,
       "items": [
         {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Lantern Orbit",
           "end_date": null,
           "episode_total": 12,
+          "format": null,
           "genres": [],
           "medium": "anime",
           "metadata_state": "fixture",
@@ -99,11 +105,13 @@
           "volume_total": null
         },
         {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Paper Moon Archive",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -116,11 +124,13 @@
           "volume_total": null
         },
         {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Violet Observatory",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -133,11 +143,13 @@
           "volume_total": null
         },
         {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Cloud Crane Ledger",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -199,11 +211,13 @@
           "started_on": null,
           "status": "active",
           "title": {
+            "aliases": [],
             "chapter_total": null,
             "cover_url": null,
             "display_title": "Violet Observatory",
             "end_date": null,
             "episode_total": null,
+            "format": null,
             "genres": [],
             "medium": "reading",
             "metadata_state": "fixture",
@@ -214,12 +228,15 @@
             "synopsis": null,
             "title_id": "00000000-0000-0000-0000-000000000003",
             "volume_total": null
-          }
+          },
+          "updated_at": null,
+          "volume_progress": null
         }
       ],
       "dropped": 0,
       "on_hold": 0,
       "planned": 0,
+      "reading": 0,
       "recent_activity": [
         {
           "action": "complete",
@@ -231,11 +248,13 @@
           "session_id": "00000000-0000-0000-0000-00000000001e",
           "time_precision": "instant",
           "title": {
+            "aliases": [],
             "chapter_total": null,
             "cover_url": null,
             "display_title": "Violet Observatory",
             "end_date": null,
             "episode_total": null,
+            "format": null,
             "genres": [],
             "medium": "reading",
             "metadata_state": "fixture",
@@ -249,7 +268,8 @@
           },
           "unit_label": "12.5"
         }
-      ]
+      ],
+      "watching": 0
     }
   },
   "emptyLibrary": {
@@ -287,11 +307,13 @@
           "started_on": null,
           "status": "active",
           "title": {
+            "aliases": [],
             "chapter_total": null,
             "cover_url": null,
             "display_title": "Violet Observatory",
             "end_date": null,
             "episode_total": null,
+            "format": null,
             "genres": [],
             "medium": "reading",
             "metadata_state": "fixture",
@@ -302,7 +324,9 @@
             "synopsis": null,
             "title_id": "00000000-0000-0000-0000-000000000003",
             "volume_total": null
-          }
+          },
+          "updated_at": null,
+          "volume_progress": null
         }
       ],
       "next_cursor": null
@@ -319,6 +343,7 @@
       "display_title": "Violet Observatory",
       "end_date": null,
       "episode_total": null,
+      "format": null,
       "genres": [],
       "medium": "reading",
       "metadata_state": "fixture",
@@ -339,11 +364,13 @@
       "has_more": false,
       "items": [
         {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Paper Moon Archive",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -356,11 +383,13 @@
           "volume_total": null
         },
         {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Violet Observatory",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -373,11 +402,13 @@
           "volume_total": null
         },
         {
+          "aliases": [],
           "chapter_total": null,
           "cover_url": null,
           "display_title": "Cloud Crane Ledger",
           "end_date": null,
           "episode_total": null,
+          "format": null,
           "genres": [],
           "medium": "reading",
           "metadata_state": "fixture",
@@ -421,6 +452,7 @@
       ],
       "next_cursor": null,
       "session": {
+        "completed_at": null,
         "entry_id": "00000000-0000-0000-0000-000000000014",
         "progress": {
           "completed_canonical": 7,
@@ -437,6 +469,7 @@
         "revision": 1,
         "session_id": "00000000-0000-0000-0000-00000000001e",
         "session_number": 1,
+        "started_at": null,
         "status": "active"
       }
     }

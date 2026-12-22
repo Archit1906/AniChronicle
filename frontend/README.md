@@ -35,3 +35,7 @@ See [environment setup](../docs/environment-setup.md), [verification](../docs/ve
 Follow [Phase 4 local preview](../docs/phase4-local-preview.md) to start the isolated real Supabase Auth proof and Next.js in development mode. The protected Dashboard, Discover, Anime and Reading libraries, detail, settings and supporting preview screens use typed, fictional in-memory data only when `APP_ENV=local` and `DEV_FIXTURE_MODE=true`. Actual auth and profile calls remain the implemented foundation endpoints. Production builds reject fixtures. See [component inventory](../docs/phase4-components.md) and [implementation report](../docs/phase4-report.md).
 
 The browser smoke command is `node scripts/probe-phase4.mjs` after the explicitly opted-in local setup. It uses installed Edge by default and captures actual screenshots.
+
+## Phase 5 connected workspace
+
+With local Auth and backend configured, sign in and open the dashboard. The workspace now uses the real API for manual title creation, tracking, library and profile preferences. Use DEV_FIXTURE_MODE=false. Run pnpm contract:check and pnpm build to verify the pinned contract and bundle. The local real Auth browser proof is scripts/probe-phase5.mjs and requires ANI_RUN_AUTH_PROOF=true and APP_ENV=local with the disposable proof services. See [Phase 5 report](../docs/phase5-report.md).

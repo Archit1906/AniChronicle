@@ -1,46 +1,32 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import {
-  addPreviewUnit,
-  changeUnits,
-  createPreviewEntry,
-  currentSession,
-  orderedUnits,
-  startPreviewSession,
-  updateUnit,
-  validRating,
-  type Activity,
-  type EntryStatus,
-  type PreviewData,
-  type PreviewEntry,
-  type Scenario,
-  type Title,
-  type UnitKind,
-} from "../lib/workspace-model";
-import { AlertCircle, Check, X } from "lucide-react";
+import { ApiClientError, coreApi, fetchOrBootstrapProfile } from "../lib/api-client";
+import type { AccountProfile } from "../lib/contracts/types";
+import type { components } from "../lib/contracts/foundation.generated";
+import { currentSession, validRating, type EntryStatus, type PreviewData, type PreviewEntry, type Title, type UnitKind, type LocalSession } from "../lib/workspace-model";
+import { AlertCircle, X } from "lucide-react";
 import { ErrorState, Skeleton } from "./ui";
+import { applyTheme } from "./theme";
 
+type Schema = components["schemas"];
+type ProfileFields = Omit<Schema["PreferencesPatch"], "operation_id" | "expected_revision">;
 type State = {
   data: PreviewData | null;
-  scenario: Scenario;
-  setScenario: (value: Scenario) => void;
-  add: (title: Title, status?: EntryStatus) => void;
-  edit: (
-    id: string,
-    fields: Partial<Pick<PreviewEntry, "status" | "rating" | "private_notes">>,
-  ) => void;
-  remove: (id: string) => void;
+  profile: AccountProfile | null;
+  scenario: "loading" | "ready" | "error";
+  pending: boolean;
+  retry: () => void;
+  add: (title: Title, status?: EntryStatus) => Promise<boolean>;
+  editTitle: (title: Title) => Promise<boolean>;
+  edit: (id: string, fields: Partial<Pick<PreviewEntry, "status" | "rating" | "private_notes" | "favorite" | "started_on" | "finished_on">>) => Promise<boolean>;
+  remove: (id: string) => Promise<boolean>;
   next: (id: string) => void;
-  log: (
-    id: string,
-    kind: UnitKind,
-    label: string,
-    date: string | null,
-    mode: "single" | "range" | "correct",
-  ) => void;
-  startPass: (id: string) => void;
-  notify: (text: string) => void;
+  log: (id: string, kind: UnitKind, label: string, date: string | null, mode: "single" | "range" | "correct") => Promise<boolean>;
+  startPass: (id: string) => Promise<boolean>;
+  saveProfile: (fields: ProfileFields) => Promise<boolean>;
+  undo: (sessionId: string, eventId: string) => Promise<boolean>;
+  notify: (message: string) => void;
 };
 const Context = createContext<State | null>(null);
 export function useWorkspace() {
@@ -49,307 +35,200 @@ export function useWorkspace() {
   return value;
 }
 const uuid = () => crypto.randomUUID();
-export default function WorkspaceState({
-  seed,
-  children,
-}: {
-  seed: PreviewData | null;
-  children: ReactNode;
-}) {
-  const [data, setData] = useState(seed);
-  const [scenario, setScenarioValue] = useState<Scenario>("ready");
+type Page<T> = { items: T[]; next_cursor: string | null };
+async function readPages<T>(read: (cursor: string | null) => Promise<Page<T>>) {
+  const items: T[] = [];
+  let cursor: string | null = null;
+  do {
+    const page = await read(cursor);
+    items.push(...page.items);
+    if (items.length > 10000 || (page.next_cursor !== null && cursor === page.next_cursor)) throw new Error("Page limit exceeded");
+    cursor = page.next_cursor;
+  } while (cursor);
+  return items;
+}
+async function loadData(signal: AbortSignal): Promise<PreviewData> {
+  const [titles, library, activity, dashboard] = await Promise.all([
+    readPages(cursor => coreApi.catalogue({ cursor, limit: 100 }, signal)),
+    readPages(cursor => coreApi.library({ cursor, limit: 100 }, signal)),
+    readPages(cursor => coreApi.activity({ cursor, limit: 100 }, signal)),
+    coreApi.dashboard(signal),
+  ]);
+  const entries: PreviewEntry[] = [];
+  for (const entry of library) {
+    const rows = await readPages(cursor => coreApi.sessions(entry.entry_id, { cursor, limit: 100 }, signal));
+    const sessions: LocalSession[] = [];
+    for (const session of rows.sort((a,b) => a.session_number-b.session_number)) {
+      const units = await readPages(cursor => coreApi.progress(session.session_id, { cursor, limit: 100 }, signal));
+      sessions.push({id: session.session_id, number: session.session_number, revision: session.revision, status: session.status, units});
+    }
+    if (!sessions.length) {
+      const units = await readPages(cursor => coreApi.units(entry.title.title_id, { cursor, limit: 100 }, signal));
+      sessions.push({id:"", number:0, units});
+    }
+    entries.push({...entry, sessions, activeSession:sessions.length-1});
+  }
+  return {titles, entries, activity, dashboard,
+    aliases: Object.fromEntries(titles.map(t=>[t.title_id,t.aliases])),
+    formats: Object.fromEntries(titles.map(t=>[t.title_id,t.format ?? "unknown"])),
+  };
+}
+
+export default function WorkspaceState({ children }: { children: ReactNode }) {
+  const [data, setData] = useState<PreviewData | null>(null);
+  const [profile, setProfile] = useState<AccountProfile | null>(null);
+  const [scenario, setScenario] = useState<State["scenario"]>("loading");
   const [message, setMessage] = useState("");
-  useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(() => setMessage(""), 5000);
-    return () => clearTimeout(timer);
-  }, [message]);
+  const [pending,setPending] = useState(false);
+  const [retryAction,setRetryAction] = useState<(() => void) | null>(null);
+  const busy = useRef(false);
+  const controller = useRef<AbortController | null>(null);
   const router = useRouter();
-  function setScenario(value: Scenario) {
-    setScenarioValue(value);
-  }
-  const visible = scenario === "empty" && data ? { ...data, entries: [], activity: [] } : data;
-  function notify(text: string) {
-    setMessage(text);
-  }
-  function add(title: Title, status: EntryStatus = "planned") {
-    if (!visible) return;
-    if (visible.entries.some((entry) => entry.title.title_id === title.title_id)) {
-      notify("This title is already in your preview library.");
-      router.push(`/title/${title.title_id}`);
-      return;
-    }
-    const entry = createPreviewEntry(
-      title,
-      status,
-      uuid(),
-      uuid(),
-      orderedUnits(title, () => uuid()),
-    );
-    setData((previous) => {
-      const base = scenario === "empty" && previous ? { ...previous, entries: [], activity: [] } : previous;
-      if (base?.entries.some(entry => entry.title.title_id === title.title_id)) return base;
-      return base
-        ? {
-            ...base,
-            titles: base.titles.some(
-              (item) => item.title_id === title.title_id,
-            )
-              ? base.titles
-              : [...base.titles, title],
-            entries: [...base.entries, entry],
-          }
-        : null;
-    });
-    setScenarioValue("ready");
-    notify("Added to this session’s development preview.");
-    router.push(`/title/${title.title_id}`);
-  }
-  function edit(
-    id: string,
-    fields: Partial<Pick<PreviewEntry, "status" | "rating" | "private_notes">>,
-  ) {
-    if (fields.rating !== undefined && !validRating(fields.rating)) {
-      notify("Choose a rating from 0 to 10 in half-point steps.");
-      return;
-    }
-    setData((previous) =>
-      previous
-        ? {
-            ...previous,
-            entries: previous.entries.map((entry) =>
-              entry.entry_id === id
-                ? { ...entry, ...fields, revision: entry.revision + 1 }
-                : entry,
-            ),
-          }
-        : null,
-    );
-    notify("Preview updated on this page. No server write.");
-  }
-  function remove(id: string) {
-    setData((previous) =>
-      previous
-        ? {
-            ...previous,
-            entries: previous.entries.filter((entry) => entry.entry_id !== id),
-            activity: previous.activity.filter(
-              (event) => event.entry_id !== id,
-            ),
-          }
-        : null,
-    );
-    notify("Removed from the development preview.");
-    router.push("/dashboard");
-  }
-  function applyLog(
-    id: string,
-    kind: UnitKind,
-    label: string,
-    date: string | null,
-    mode: "single" | "range" | "correct",
-  ) {
-    const entry = data?.entries.find((item) => item.entry_id === id);
-    if (!entry) return;
-    if (entry.status === "completed" || entry.status === "dropped") {
-      notify(
-        "Start another session or change the title status before logging.",
-      );
-      return;
-    }
-    const units = currentSession(entry).units;
-    const selected = units.find(
-      (item) => item.unit_kind === kind && item.display_label === label,
-    );
-    let updated = entry;
-    if (mode === "range") {
-      if (!selected) {
-        notify(
-          "Choose an explicitly ordered existing unit for a sequential range.",
-        );
-        return;
+
+  async function refresh() {
+    controller.current?.abort();
+    const request = new AbortController();
+    controller.current = request;
+    try {
+      const account = await fetchOrBootstrapProfile({signal:request.signal});
+      const loaded = await loadData(request.signal);
+      if (!request.signal.aborted) {
+        setProfile(account);
+        applyTheme(account.theme);
+        setData(loaded);
+        setScenario("ready");
       }
-      if (
-        !units.some(
-          (item) =>
-            item.unit_kind === kind &&
-            !item.is_extra &&
-            item.order_key <= selected.order_key &&
-            item.state !== "completed",
-        )
-      ) {
-        notify("All units in that range are already completed.");
-        return;
+    } catch (error) {
+      if (!request.signal.aborted) {
+        setScenario("error");
+        throw error;
       }
-      updated = changeUnits(
-        entry,
-        units.map((item) =>
-          item.unit_kind === kind &&
-          !item.is_extra &&
-          item.order_key <= selected.order_key
-            ? { ...item, state: "completed" }
-            : item,
-        ),
-      );
-    } else if (mode === "correct") {
-      if (!selected || selected.state !== "completed") {
-        notify("Choose an existing completed unit to correct.");
-        return;
+    }
+  }
+  function retry() {
+    setScenario("loading");
+    void refresh().catch(()=>{});
+  }
+  useEffect(() => {
+    const timer=setTimeout(()=>{void refresh().catch(()=>{});},0);
+    return () => {clearTimeout(timer);controller.current?.abort();};
+    // Initial authenticated workspace load.
+  }, []);
+  async function mutate(operation: () => Promise<void>, success: string): Promise<boolean> {
+    if (busy.current) return false;
+    busy.current = true;
+    setPending(true);
+    setRetryAction(null);
+    try {
+      await operation();
+      setMessage(success);
+      try { await refresh(); } catch { setMessage(success + " Refresh the workspace to see the updated data."); }
+      return true;
+    } catch (error) {
+      const api = error instanceof ApiClientError ? error : null;
+      setMessage(api ? api.message + " (" + api.error.code + ")" : "The request could not be completed.");
+      if (api?.kind === "conflict") {
+        try { await refresh(); } catch { /* show unavailable state */ }
+      } else if (!api || ["network","unavailable","invalid-response"].includes(api.kind)) {
+        setRetryAction(()=>()=>{void mutate(operation,success);});
       }
-      updated = updateUnit(entry, selected.unit_id, "unlogged");
-    } else {
-      updated = addPreviewUnit(entry, label, kind, uuid());
+      return false;
+    } finally {
+      busy.current = false;
+      setPending(false);
     }
-    if (updated === entry) {
-      notify("No change. Check the unit label, type and known total.");
-      return;
-    }
-    if (entry.status === "planned" || entry.status === "on_hold")
-      updated = { ...updated, status: "active" };
-    const instant = date?.includes("T") ?? false;
-    const event: Activity = {
-      event_id: uuid(),
-      entry_id: id,
-      session_id: currentSession(entry).id,
-      title: entry.title,
-      unit_label: label,
-      action: mode === "correct" ? "correct" : "complete",
-      recorded_at: new Date().toISOString(),
-      occurred_at: instant ? date : null,
-      occurred_on: !instant ? date : null,
-      time_precision: instant ? "instant" : date ? "date" : "unknown",
-    };
-    setData((previous) => {
-      if (!previous) return null;
-      const current = previous.entries.find((item) => item.entry_id === id);
-      // Rapid repeat interactions must not duplicate a fixture completion event.
-      if (!current || current.revision !== entry.revision) return previous;
-      return {
-        ...previous,
-        entries: previous.entries.map((item) =>
-          item.entry_id === id ? updated : item,
-        ),
-        activity: [event, ...previous.activity],
-      };
-    });
-    notify(
-      mode === "correct"
-        ? "Correction applied to the development preview."
-        : "Progress preview updated. No server write.",
-    );
   }
-  function next(id: string) {
-    const entry = data?.entries.find((item) => item.entry_id === id);
-    const unit = entry?.progress?.resume_unit;
-    if (unit)
-      applyLog(
-        id,
-        unit.unit_kind,
-        unit.display_label,
-        new Date().toISOString(),
-        "single",
-      );
-    else
-      notify(
-        "No ordered next unit. Open the progress editor and choose a unit.",
-      );
+  const getEntry = (id:string) => data?.entries.find(entry=>entry.entry_id===id);
+  async function add(title:Title,status:EntryStatus="planned") {
+    const operation_id=uuid();
+    return mutate(async()=>{
+      let id=title.title_id;
+      if (data?.titles.some(item=>item.title_id===id)) {
+        await coreApi.add({operation_id,title_id:id,status});
+      } else {
+        const result=await coreApi.manual({operation_id,display_title:title.display_title,medium:title.medium,
+          reading_type:title.reading_type,episode_total:title.episode_total,chapter_total:title.chapter_total,
+          volume_total:title.volume_total,aliases:title.aliases ?? [],genres:title.genres ?? [],format:title.format,
+          synopsis:title.synopsis,start_date:title.start_date,end_date:title.end_date,release_status:title.release_status,
+          add_to_library:true,initial_status:status});
+        id=result.title.title_id;
+      }
+      router.push("/title/"+id);
+    },"Title saved to your library.");
   }
-  function startPass(id: string) {
-    setData((previous) =>
-      previous
-        ? {
-            ...previous,
-            entries: previous.entries.map((entry) =>
-              entry.entry_id === id
-                ? startPreviewSession(entry, uuid())
-                : entry,
-            ),
-          }
-        : null,
-    );
-    notify("New preview session started. Earlier sessions are retained.");
+  async function editTitle(title:Title) {
+    const command={operation_id:uuid(),expected_revision:title.revision,display_title:title.display_title,
+      aliases:title.aliases,format:title.format,synopsis:title.synopsis,genres:title.genres,release_status:title.release_status,
+      start_date:title.start_date,end_date:title.end_date,episode_total:title.episode_total,chapter_total:title.chapter_total,volume_total:title.volume_total};
+    return mutate(async()=>{await coreApi.editManual(title.title_id,command);},"Title metadata saved.");
   }
-  return (
-    <Context.Provider
-      value={{
-        data: visible,
-        scenario,
-        setScenario,
-        add,
-        edit,
-        remove,
-        next,
-        log: applyLog,
-        startPass,
-        notify,
-      }}
-    >
-      {children}
-      {message && (
-        <div className="toast" role="status">
-          <Check size={18} />
-          <span>{message}</span>
-          <button
-            type="button"
-            className="bare"
-            title="Dismiss"
-            aria-label="Dismiss notification"
-            onClick={() => setMessage("")}
-          >
-            <X size={18} />
-          </button>
-        </div>
-      )}
-    </Context.Provider>
-  );
+  async function edit(id:string,fields:Parameters<State["edit"]>[1]) {
+    const entry=getEntry(id);
+    if(!entry || (fields.rating!==undefined && !validRating(fields.rating))) return false;
+    const command={operation_id:uuid(),expected_revision:entry.revision,...fields};
+    return mutate(async()=>{await coreApi.edit(id,command);},"Library entry saved.");
+  }
+  async function remove(id:string) {
+    const entry=getEntry(id);
+    if(!entry) return false;
+    const command={operation_id:uuid(),expected_revision:entry.revision};
+    return mutate(async()=>{await coreApi.remove(id,command);router.push("/dashboard");},"Title removed. History retained.");
+  }
+  async function log(id:string,kind:UnitKind,label:string,date:string|null,mode:"single"|"range"|"correct") {
+    const entry=getEntry(id);
+    if(!entry) return false;
+    const session=currentSession(entry);
+    const selected=session.units.find(unit=>unit.unit_kind===kind && unit.display_label===label);
+    if(mode!=="single" && !selected) return false;
+    const start={operation_id:uuid(),expected_revision:entry.revision,mode:"first_pass" as const};
+    const operation_id=uuid();
+    return mutate(async()=>{
+      const actual=session.id ? {session_id:session.id,revision:session.revision!} : await coreApi.start(id,start);
+      const instant=date?.includes("T");
+      await coreApi.log(actual.session_id,{
+        operation_id,expected_revision:actual.revision,
+        action:mode==="range"?"complete_through":mode==="correct"?"clear_unit":selected?"complete_unit":"complete_label",
+        unit_id:selected?.unit_id,unit_kind:selected?undefined:kind,unit_label:selected?undefined:label,
+        occurred_at:instant?date:null,occurred_on:date&&!instant?date:null,time_precision:instant?"instant":date?"date":"unknown",
+      });
+    },"Progress saved.");
+  }
+  function next(id:string) {
+    const unit=getEntry(id)?.progress?.resume_unit;
+    if(unit) void log(id,unit.unit_kind,unit.display_label,new Date().toISOString(),"single");
+  }
+  async function startPass(id:string) {
+    const entry=getEntry(id);
+    if(!entry)return false;
+    const command={operation_id:uuid(),expected_revision:entry.revision,mode:currentSession(entry).id?"repeat" as const:"first_pass" as const};
+    return mutate(async()=>{await coreApi.start(id,command);},"New session saved.");
+  }
+  async function saveProfile(fields:ProfileFields) {
+    if(!profile)return false;
+    const command={operation_id:uuid(),expected_revision:profile.revision,...fields};
+    return mutate(async()=>{await coreApi.profile(command);},"Account preferences saved.");
+  }
+  async function undo(sessionId:string,eventId:string) {
+    const session=data?.entries.flatMap(entry=>entry.sessions).find(item=>item.id===sessionId);
+    if(!session?.revision)return false;
+    const command={operation_id:uuid(),expected_revision:session.revision,action:"undo_event" as const,event_id:eventId};
+    return mutate(async()=>{await coreApi.log(sessionId,command);},"Correction saved.");
+  }
+  return <Context.Provider value={{data,profile,scenario,pending,retry,add,editTitle,edit,remove,next,log,startPass,saveProfile,undo,notify:setMessage}}>
+    {children}
+    {message && <div className="toast" role="status"><span>{message}</span>
+      {retryAction && <button className="btn" disabled={pending} onClick={retryAction}>Retry request</button>}
+      <button type="button" className="bare" aria-label="Dismiss notification" onClick={()=>setMessage("")}><X size={18}/></button>
+    </div>}
+  </Context.Provider>;
 }
 export function PreviewBanner() {
-  const { data, scenario, setScenario } = useWorkspace();
-  return data ? (
-    <div className="preview-banner">
-      <span>
-        <AlertCircle size={16} /> Development preview · fictional data · changes
-        reset when you reload
-      </span>
-      <label>
-        Preview state{" "}
-        <select
-          className="select"
-          value={scenario}
-          onChange={(event) => setScenario(event.target.value as Scenario)}
-        >
-          <option value="ready">Normal</option>
-          <option value="empty">Empty library</option>
-          <option value="loading">Loading</option>
-          <option value="error">Failed service</option>
-        </select>
-      </label>
-    </div>
-  ) : (
-    <div className="preview-banner">
-      <span>
-        <AlertCircle size={16} /> Connected account · catalogue and tracking
-        services unavailable
-      </span>
-    </div>
-  );
+  const {pending}=useWorkspace();
+  return <div className="preview-banner"><span><AlertCircle size={16}/> Manual tracking preview · Private account data · Automatic discovery unavailable</span>{pending && <span role="status">Saving…</span>}</div>;
 }
-export function PreviewBoundary({ children }: { children: ReactNode }) {
-  const { scenario, setScenario } = useWorkspace();
-  if (scenario === "loading")
-    return (
-      <>
-        <p className="muted">Loading-state demonstration</p>
-        <Skeleton />
-      </>
-    );
-  if (scenario === "error")
-    return (
-      <ErrorState
-        title="Service unavailable"
-        message="Development error-state demonstration. Try again or return to the normal preview."
-        retry={() => setScenario("ready")}
-      />
-    );
+export function PreviewBoundary({children}:{children:ReactNode}) {
+  const {scenario,retry}=useWorkspace();
+  if(scenario==="loading")return <Skeleton/>;
+  if(scenario==="error")return <ErrorState title="Service unavailable" message="Your workspace could not be loaded." retry={retry}/>;
   return children;
 }

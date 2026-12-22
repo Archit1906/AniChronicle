@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { serverAuth, verifiedIdentity } from "../../lib/auth/server";
-import { getWorkspaceFixtures } from "../../lib/workspace-fixtures";
 import { Shell } from "../../components/shell";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +17,7 @@ export default async function WorkspaceLayout({
   }
   if (!subject) redirect("/login");
   return (
-    <Shell key={subject} seed={getWorkspaceFixtures()}>
+    <Shell key={subject}>
       {children}
     </Shell>
   );

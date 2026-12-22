@@ -75,3 +75,7 @@ At audited revision 3b3bacdd826e7f6094ce2116db1e9bc444b5ea59, the heuristic scan
 - Backend foundation [run 50798219083](https://github.com/Archit1906/AniChronicle/actions/runs/50798219083), commit 089b30662ce4338873908d102d81ccb7e76d840f: success. All workflow steps passed, including `uv audit`, redacted secret scan, Ruff, mypy, contract pin, migrations, `alembic check` and 104 tests (0 failed, 0 skipped, 1 warning).
 - Frontend foundation [run 50798227938](https://github.com/Archit1906/AniChronicle/actions/runs/50798227938), commit 3b3bacdd826e7f6094ce2116db1e9bc444b5ea59: success. All workflow steps passed, including frozen lock install, audit (no known vulnerabilities), contract check, lint, typing, 16 tests (0 failed, 0 skipped) and production build.
 - The API contract tag `api-contract-v1.0.1` resolves to 671482c739128d49b55b35dd6308d891a1172f89. Later documentation-only commits record final CI evidence. Every changed file was committed and pushed individually on `phase-3.6-readiness`.
+
+## Phase 5 verification
+
+105 backend tests passed against the isolated PostgreSQL database, 19 frontend tests passed, zero failed or skipped. Ruff, mypy, ESLint, TypeScript, generated contract checks, production build and both unauthenticated/authenticated production browser smoke passed. Real browser proof created private manual anime and reading titles, logged episode and fractional chapter progress, saved profile preferences and verified persistence and isolation. See [Phase 5 report and screenshots](phase5-report.md).

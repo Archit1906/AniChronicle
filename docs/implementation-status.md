@@ -194,3 +194,9 @@ This historical next action was superseded by the Phase 3.6 verification below.
 Read [approval](phase4-review.md), [run instructions](phase4-local-preview.md), [components](phase4-components.md) and [Phase 4 report](phase4-report.md). Phase 5 requires owner authorization.
 
 Final CI verification on 22 December 2026: backend run 50970358483 passed all 104 tests, and frontend run 50970369138 passed all 19 tests, lock/audit/contract/lint/types/build and the new Playwright production browser smoke. Owner accepted Phase 4. Phase 4 is complete; Phase 5 is awaiting separate authorization.
+
+## Phase 5 manual-tracking preview
+
+The authenticated core API and connected frontend are implemented and locally verified. Contract v1.1.0 and migration 0005_core_release supersede the Phase 4 fixture-only runtime. Real local Auth, persistent episode/chapter tracking across independent browser contexts, account preferences and cross-account denial were verified. Backend: 105 passed. Frontend: 19 passed. Lint, type checks, contract checks, production build, and browser smoke passed.
+
+See [Phase 5 report](phase5-report.md), [tracking engine](tracking-engine.md), and [environment setup](environment-setup.md). External discovery and hosted deployment remain gated. Await owner review before Phase 6.

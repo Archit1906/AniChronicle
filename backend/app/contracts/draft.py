@@ -44,6 +44,9 @@ class MediaData(Contract):
     synopsis: Note | None = None
     start_date: date | None = None
     end_date: date | None = None
+    format: (
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)] | None
+    ) = None
 
     @model_validator(mode="after")
     def validate_media(self):
@@ -73,6 +76,7 @@ class TitleSummary(MediaData):
     metadata_state: Literal["manual", "provider", "fixture"]
     cover_url: str | None = None
     genres: list[ShortName] = Field(default_factory=list, max_length=50)
+    aliases: list[Name] = Field(default_factory=list, max_length=100)
     revision: Revision
 
 
@@ -83,7 +87,7 @@ class TitleDetail(TitleSummary):
 
 
 class CatalogueQuery(PageQuery):
-    query: Annotated[str, Field(min_length=2, max_length=120)] | None = None
+    query: Annotated[str, Field(min_length=1, max_length=120)] | None = None
     medium: Medium | None = None
     reading_type: ReadingType | None = None
     sort: Literal["title", "relevance", "release_date"] = "relevance"
@@ -92,6 +96,9 @@ class CatalogueQuery(PageQuery):
 class ManualCreate(MediaData, RetryableCommand):
     add_to_library: bool = False
     initial_status: Status = "planned"
+    original_title: Name | None = None
+    aliases: list[Name] = Field(default_factory=list, max_length=100)
+    genres: list[ShortName] = Field(default_factory=list, max_length=50)
 
 
 class ManualPatch(RevisionCommand):
@@ -101,6 +108,12 @@ class ManualPatch(RevisionCommand):
     volume_total: Count | None = None
     release_status: ReleaseStatus | None = None
     synopsis: Note | None = None
+    original_title: Name | None = None
+    aliases: list[Name] | None = Field(default=None, max_length=100)
+    genres: list[ShortName] | None = Field(default=None, max_length=50)
+    format: Annotated[str, Field(min_length=1, max_length=50)] | None = None
+    start_date: date | None = None
+    end_date: date | None = None
 
 
 class Unit(Contract):
@@ -151,6 +164,8 @@ class LibraryEntry(Contract):
     started_on: date | None = None
     finished_on: date | None = None
     progress: ProgressSummary | None = None
+    volume_progress: ProgressSummary | None = None
+    updated_at: UtcTimestamp | None = None
     revision: Revision
 
 
@@ -200,6 +215,12 @@ class PreferencesPatch(RevisionCommand):
     time_zone: Annotated[str, Field(min_length=1, max_length=80)] | None = None
     theme: Theme | None = None
     spoiler_protection: bool | None = None
+    title_language: Literal["default", "english", "japanese"] | None = None
+    reduced_motion: Literal["system", "reduce"] | None = None
+    preferred_media: list[Literal["anime", "manga", "manhwa", "manhua"]] | None = Field(
+        default=None, max_length=4
+    )
+    favorite_genres: list[ShortName] | None = Field(default=None, max_length=30)
 
 
 class Session(Contract):
@@ -209,6 +230,8 @@ class Session(Contract):
     status: Literal["active", "paused", "completed", "abandoned"]
     progress: ProgressSummary
     revision: Revision
+    started_at: UtcTimestamp | None = None
+    completed_at: UtcTimestamp | None = None
 
 
 class SessionStart(RevisionCommand):
@@ -220,17 +243,36 @@ class ResumeCommand(RevisionCommand):
 
 
 class ProgressCommand(RevisionCommand):
-    action: Literal["complete_unit", "skip_unit", "clear_unit", "undo_event", "complete_units"]
+    action: Literal[
+        "complete_unit",
+        "skip_unit",
+        "clear_unit",
+        "undo_event",
+        "complete_units",
+        "complete_through",
+        "complete_label",
+    ]
     unit_id: UUID | None = None
     unit_ids: list[UUID] | None = Field(default=None, min_length=1, max_length=100)
     event_id: UUID | None = None
+    unit_kind: UnitKind | None = None
+    unit_label: Label | None = None
+    is_extra: bool = False
     time_precision: Literal["instant", "date", "unknown"] = "unknown"
     occurred_at: UtcTimestamp | None = None
     occurred_on: date | None = None
 
     @model_validator(mode="after")
     def validate_command(self):
-        if self.action == "undo_event":
+        if self.action == "complete_label":
+            correct_target = (
+                self.unit_kind is not None
+                and self.unit_label is not None
+                and self.unit_id is None
+                and self.unit_ids is None
+                and self.event_id is None
+            )
+        elif self.action == "undo_event":
             correct_target = (
                 self.event_id is not None and self.unit_id is None and self.unit_ids is None
             )
@@ -244,7 +286,10 @@ class ProgressCommand(RevisionCommand):
             correct_target = (
                 self.unit_id is not None and self.event_id is None and self.unit_ids is None
             )
-        if not correct_target:
+        if not correct_target or (
+            self.action != "complete_label"
+            and (self.unit_kind is not None or self.unit_label is not None or self.is_extra)
+        ):
             raise ValueError("Progress action has an invalid target")
         if (self.occurred_at is not None) != (self.time_precision == "instant") or (
             self.occurred_on is not None
@@ -295,6 +340,8 @@ class Dashboard(Contract):
     completed: Count
     on_hold: Count
     dropped: Count
+    watching: Count = 0
+    reading: Count = 0
     continue_items: list[LibraryEntry] = Field(max_length=20)
     recent_activity: list[ActivityEvent] = Field(max_length=20)
 

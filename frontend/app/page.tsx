@@ -71,9 +71,7 @@ export default async function Home() {
               </p>
             </section>
             <p className="meta">
-              Connected tracking and automatic catalogue features are not
-              enabled. Development fixtures require explicit local
-              configuration.
+              Manual tracking is available after sign-in. Automatic catalogue discovery is unavailable.
             </p>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import { accountProfile, isRecord, isUuid, type AccountProfile, type ApiError } from "./contracts/types.ts";
 import { readBoundedBody } from "./bounded-body.ts";
+import type { components } from "./contracts/foundation.generated";
 
 export type ApiFailureKind = "authentication" | "permission" | "validation" | "conflict" | "rate-limit" | "unavailable" | "request" | "network" | "invalid-response";
 const messages: Record<ApiFailureKind, string> = {
@@ -116,3 +117,47 @@ export async function fetchOrBootstrapProfile(options: ApiOptions = {}): Promise
     throw error;
   }
 }
+
+type Schema = components["schemas"];
+type Query = Record<string,string|number|boolean|undefined|null>;
+
+async function domainRequest<T>(path:string, method:"GET"|"POST"|"PATCH"|"DELETE", body?:unknown, query:Query={}, signal?:AbortSignal):Promise<T>{
+  const url = new URLSearchParams();
+  for(const [key,value] of Object.entries(query))if(value!==null&&value!==undefined&&value!=="")url.set(key,String(value));
+  const requestId=crypto.randomUUID();
+  const headers:Record<string,string>={Accept:"application/json","X-Request-ID":requestId};
+  if(method!=="GET")headers["X-Ani-CSRF"]="1";
+  if(body!==undefined)headers["Content-Type"]="application/json";
+  let response:Response;
+  try{
+    response=await fetch("/api/v1"+path+(url.size?"?"+url:""),{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",credentials:"same-origin",redirect:"error",signal:AbortSignal.any([AbortSignal.timeout(20000),...(signal?[signal]:[])])});
+  }catch(error){
+    if(signal?.aborted)throw error;
+    throw new ApiClientError("network",0,{code:"NETWORK_ERROR",message:messages.network,request_id:requestId,field_errors:null,details:null});
+  }
+  const responseId=response.headers.get("x-request-id");const id=isUuid(responseId)?responseId:requestId;
+  let value:unknown;
+  try{const raw=await readBoundedBody(response.body,2_000_000,15000);value=raw===null?null:JSON.parse(raw);}catch{value=null;}
+  if(!response.ok)throw new ApiClientError(kind(response.status),response.status,errorFrom(value,response.status,id));
+  if(!isRecord(value))throw new ApiClientError("invalid-response",response.status,{code:"INVALID_RESPONSE",message:messages["invalid-response"],request_id:id,field_errors:null,details:null});
+  return value as T;
+}
+export const coreApi={
+  catalogue:(query:Query={},signal?:AbortSignal)=>domainRequest<Schema["Page_TitleSummary_"]>("/catalog/search","GET",undefined,query,signal),
+  title:(id:string,signal?:AbortSignal)=>domainRequest<Schema["TitleDetail"]>(`/catalog/titles/${id}`,"GET",undefined,{},signal),
+  units:(id:string,query:Query={},signal?:AbortSignal)=>domainRequest<Schema["Page_Unit_"]>(`/catalog/titles/${id}/units`,"GET",undefined,query,signal),
+  manual:(body:Schema["ManualCreate"])=>domainRequest<Schema["ManualResult"]>("/catalog/manual","POST",body),
+  editManual:(id:string,body:Schema["ManualPatch"])=>domainRequest<Schema["ManualResult"]>(`/catalog/manual/${id}`,"PATCH",body),
+  library:(query:Query={},signal?:AbortSignal)=>domainRequest<Schema["Page_LibraryEntry_"]>("/library","GET",undefined,query,signal),
+  add:(body:Schema["LibraryAdd"])=>domainRequest<Schema["LibraryResult"]>("/library","POST",body),
+  edit:(id:string,body:Schema["LibraryPatch"])=>domainRequest<Schema["LibraryResult"]>(`/library/${id}`,"PATCH",body),
+  remove:(id:string,body:Schema["RevisionCommand"])=>domainRequest<Schema["OperationReceipt"]>(`/library/${id}`,"DELETE",undefined,{...body,confirm:true}),
+  sessions:(id:string,query:Query={},signal?:AbortSignal)=>domainRequest<Schema["Page_Session_"]>(`/library/${id}/sessions`,"GET",undefined,query,signal),
+  start:(id:string,body:Schema["SessionStart"])=>domainRequest<Schema["Session"]>(`/library/${id}/sessions`,"POST",body),
+  progress:(id:string,query:Query={},signal?:AbortSignal)=>domainRequest<Schema["SessionProgress"]>(`/sessions/${id}/progress`,"GET",undefined,query,signal),
+  log:(id:string,body:Schema["ProgressCommand"])=>domainRequest<Schema["ProgressResult"]>(`/sessions/${id}/progress`,"POST",body),
+  complete:(id:string,body:Schema["RevisionCommand"])=>domainRequest<Schema["Session"]>(`/sessions/${id}/complete`,"POST",body),
+  dashboard:(signal?:AbortSignal)=>domainRequest<Schema["Dashboard"]>("/dashboard","GET",undefined,{},signal),
+  activity:(query:Query={},signal?:AbortSignal)=>domainRequest<Schema["Page_ActivityEvent_"]>("/activity","GET",undefined,query,signal),
+  profile:(body:Schema["PreferencesPatch"])=>domainRequest<AccountProfile>("/me","PATCH",body),
+};

@@ -18,7 +18,7 @@ import {
 } from "../lib/workspace-model";
 
 export function QuickLog({ entry }: { entry: PreviewEntry }) {
-  const { next } = useWorkspace();
+  const { next, pending } = useWorkspace();
   const nextUnit = entry.progress?.resume_unit;
   if (entry.status !== "active")
     return (
@@ -28,7 +28,7 @@ export function QuickLog({ entry }: { entry: PreviewEntry }) {
     <button
       className="btn primary"
       type="button"
-      onClick={() => next(entry.entry_id)}
+      disabled={pending} onClick={() => next(entry.entry_id)}
     >
       Log {nextUnit.unit_kind} {nextUnit.display_label}
     </button>
@@ -62,6 +62,7 @@ function Continue({ entry }: { entry: PreviewEntry }) {
   );
 }
 export function ActivityRows({ events }: { events: Activity[] }) {
+  const {undo,pending,data}=useWorkspace();
   return (
     <div className="list-box">
       {events.map((event) => (
@@ -88,6 +89,7 @@ export function ActivityRows({ events }: { events: Activity[] }) {
               · {event.unit_label}
             </div>
           </div>
+          {data?.entries.some(entry=>entry.sessions.some(session=>session.id===event.session_id)) && data.activity.find(item=>item.session_id===event.session_id)?.event_id===event.event_id && event.action!=="undo" && <button type="button" className="btn" disabled={pending} onClick={()=>void undo(event.session_id,event.event_id)}>Undo latest event</button>}
         </div>
       ))}
     </div>
@@ -105,25 +107,25 @@ export default function Dashboard() {
   const metrics = [
     {
       label: "Watching",
-      value: watching.length,
+      value: data?.dashboard?.watching ?? watching.length,
       href: "/library/anime?status=active",
       Icon: Monitor,
     },
     {
       label: "Reading",
-      value: reading.length,
+      value: data?.dashboard?.reading ?? reading.length,
       href: "/library/reading?status=active",
       Icon: BookOpen,
     },
     {
       label: "Completed",
-      value: entries.filter((e) => e.status === "completed").length,
+      value: data?.dashboard?.completed ?? entries.filter((e) => e.status === "completed").length,
       href: "/library/all?status=completed",
       Icon: Check,
     },
     {
       label: "Planned",
-      value: entries.filter((e) => e.status === "planned").length,
+      value: data?.dashboard?.planned ?? entries.filter((e) => e.status === "planned").length,
       href: "/library/all?status=planned",
       Icon: Bookmark,
     },
@@ -221,7 +223,7 @@ export default function Dashboard() {
                 <div className="state-panel">
                   <h3>Release dates unavailable</h3>
                   <p>
-                    No reliable release schedule is included in this development
+                    No reliable release schedule is available in the manual-tracking
                     preview.
                   </p>
                   <Link className="text-link" href="/calendar" prefetch={false}>

@@ -17,15 +17,18 @@ from app.modules.auth.profiles import router as profile_router
 from app.modules.auth.verification import BoundaryError
 from app.modules.catalogue.providers.base import ProviderError
 from app.modules.catalogue.providers.router import router as metadata_router
+from app.modules.core.router import router as core_router
+from app.modules.core.service import RevisionConflict
 
-VERSION = "0.1.0"
-EXPECTED_SCHEMA = "0004_policies"
+VERSION = "0.2.0"
+EXPECTED_SCHEMA = "0005_core_release"
 app = FastAPI(title="AniChronicles", version=CONTRACT_VERSION)
 # Validate configured safety rules immediately during application import.
 settings()
 if settings().app_env in ("local", "test"):
     app.include_router(metadata_router)
 app.include_router(profile_router)
+app.include_router(core_router)
 app.add_middleware(ProfileBodyLimit)
 LOGGER = logging.getLogger(__name__)
 
@@ -40,14 +43,25 @@ async def contract_headers(request: Request, call_next):
         LOGGER.error("Unhandled API error request_id=%s", identifier)
         response = error_response(request, 500)
     response.headers["X-Request-ID"] = str(identifier)
-    if request.url.path == "/v1/me" or request.url.path.startswith("/v1/me/"):
-        response.headers["Cache-Control"] = "private, no-store"
+    if request.url.path.startswith("/v1/") and request.url.path not in (
+        "/v1/version",
+        "/v1/capabilities",
+    ):
+        response.headers["Cache-Control"] = (
+            "no-store" if request.url.path.startswith("/v1/dev/") else "private, no-store"
+        )
     return response
 
 
 @app.exception_handler(BoundaryError)
 async def boundary_error(request: Request, exc: BoundaryError) -> JSONResponse:
-    return error_response(request, exc.status, exc.code, exc.message)
+    return error_response(
+        request,
+        exc.status,
+        exc.code,
+        exc.message,
+        details=exc.details if isinstance(exc, RevisionConflict) else None,
+    )
 
 
 @app.exception_handler(RequestValidationError)
@@ -108,4 +122,11 @@ async def version() -> VersionInfo:
 
 @app.get("/v1/capabilities", responses=error_responses(500))
 async def capabilities() -> Capabilities:
-    return Capabilities(authentication=settings().auth_enabled)
+    enabled = settings().auth_enabled
+    return Capabilities(
+        authentication=enabled,
+        catalogue=enabled,
+        manual_tracking=enabled,
+        library=enabled,
+        progress=enabled,
+    )

@@ -81,3 +81,20 @@ All 77 original requirement IDs and descriptions from the owner’s Master Proje
 | DAT-06 | Data management | Import user-provided CSV/JSON and compatible authorized service export files, with validation, deduplication preview and rollback/report. | Future implementation | 5/6C | Operation ID, revision, private schema and draft inventory | Auth, transactional sync and account cache | PostgreSQL operation/role tests; contract tests (foundation only) | Implement persistence and data workflows | Hosted gate; future scope |
 | DAT-07 | Data management | Export portable personal data without requiring provider tokens; restrict exported third-party metadata to permitted fields. | Future implementation | 5/6C | Operation ID, revision, private schema and draft inventory | Auth, transactional sync and account cache | PostgreSQL operation/role tests; contract tests (foundation only) | Implement persistence and data workflows | Hosted gate; future scope |
 | DAT-08 | Data management | Clear local private cache/queued records on explicit sign-out after warning about unsynced operations, and isolate cached data between accounts. | Future implementation | 5/6C | Local logout and account isolation verified | Auth, transactional sync and account cache | PostgreSQL operation/role tests; contract tests (foundation only) | Implement future private cache clearing and pending warning | Hosted gate; future scope |
+
+## Phase 5 traceability update
+
+This supplement supersedes the earlier foundation status for the listed local core subsets. Hosted and advanced requirements retain their earlier blockers.
+
+| Requirement IDs | Phase 5 evidence and scope |
+|---|---|
+| ACC-01–04 | Real local Auth, account profile edits, RLS and independent browser persistence verified. Hosted Auth and cloud access remain gated. |
+| ACC-07 | Supported appearance, timezone, language and spoiler preferences persist. Advanced notification and recommendation settings remain future. |
+| MET-02–06 | Owner-visible local search, manual catalogue metadata and unknown values; separate UUIDs for distinct entries. External artwork remains unavailable. |
+| MET-07–08 | Existing external identity constraints, manual metadata revision without replacing personal tracking. External refresh remains gated. |
+| LIB-01–05 | Persistent manual library, status, filters, sort, paging, rating, notes, dates and confirmed archive; unique entry scoped to account. |
+| LIB-07 | Separate pass records and history; advanced session management remains Phase 6A. |
+| TRK-01–06, TRK-08–10 | Durable unit logs, resume, corrections, confirmations, unknown and fractional labels, independent volumes and precise dates. |
+| TRK-07, TRK-11–12 | Core session and unit projection foundation; advanced checklist, batch workflows and historical analytics remain later-phase scope. |
+
+Evidence: [real Auth and regression results](phase5-report.md), [tracking engine](tracking-engine.md), and the v1.1.0 actual OpenAPI schema.

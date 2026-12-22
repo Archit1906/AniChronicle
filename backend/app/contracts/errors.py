@@ -7,7 +7,7 @@ from uuid import UUID, uuid4
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
-from .common import ApiError, ErrorEnvelope, FieldError
+from .common import ApiError, ConflictDetails, ErrorEnvelope, FieldError
 
 PUBLIC_ERRORS = {
     400: ("BAD_REQUEST", "The request is malformed."),
@@ -80,6 +80,7 @@ def error_response(
     message: str | None = None,
     field_errors: list[FieldError] | None = None,
     retry_after: int | None = None,
+    details: ConflictDetails | None = None,
 ) -> JSONResponse:
     standard_code, standard_message = PUBLIC_ERRORS.get(status, PUBLIC_ERRORS[500])
     identifier = request_id(request)
@@ -89,6 +90,7 @@ def error_response(
             message=message or standard_message,
             request_id=identifier,
             field_errors=field_errors,
+            details=details,
         )
     )
     headers = {"Cache-Control": "private, no-store", "X-Request-ID": str(identifier)}
