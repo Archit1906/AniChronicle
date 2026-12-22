@@ -192,3 +192,5 @@ This historical next action was superseded by the Phase 3.6 verification below.
 - [ ] Connected catalogue, manual creation, persistence, progress transactions, account preference mutations and hosted recovery remain upcoming work.
 
 Read [approval](phase4-review.md), [run instructions](phase4-local-preview.md), [components](phase4-components.md) and [Phase 4 report](phase4-report.md). Phase 5 requires owner authorization.
+
+Final CI verification on 22 December 2026: backend run 50970358483 passed all 104 tests, and frontend run 50970369138 passed all 19 tests, lock/audit/contract/lint/types/build and the new Playwright production browser smoke. Owner accepted Phase 4. Phase 4 is complete; Phase 5 is awaiting separate authorization.
