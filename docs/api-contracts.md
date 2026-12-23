@@ -290,3 +290,7 @@ requires verified Auth. The development-only mock proof can exercise candidate r
 through an injected synthetic adapter.
 
 The new snapshots are pinned to api-contract-v1.2.0 and backend version 0.2.1.
+
+## Contract v1.3.0 - core acceptance audit
+
+ActivityEvent adds nullable unit_id and unit_kind and an undo_eligible flag derived from the current per-session unit projection. Dashboard adds completed_sessions to distinguish completed passes from library titles with completed status. These are additive response fields. Existing paths, mutation bodies, access gates and database schema are retained. Backend version 0.2.2 and generated frontend artifacts are pinned together.

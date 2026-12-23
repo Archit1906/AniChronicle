@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Search, Menu, MoreHorizontal, UserRound, X } from "lucide-react";
 import { Brand } from "./ui";
 import { ThemeSwitcher } from "./theme";
-import WorkspaceState, { PreviewBanner } from "./workspace-state";
+import WorkspaceState, { PreviewBanner, useWorkspace } from "./workspace-state";
 import type { CatalogueCapabilities } from "../lib/status";
 
 const primary = [
@@ -24,6 +24,10 @@ const more = [
 ] as const;
 const active = (path: string, href: string) =>
   path === href || path.startsWith(href + "/");
+function AccountThemeSwitcher({compact=false}:{compact?:boolean}) {
+  const {saveProfile,pending,profile}=useWorkspace();
+  return <ThemeSwitcher compact={compact} disabled={pending||!profile} onChange={theme=>{void saveProfile({theme});}}/>;
+}
 export function Shell({
   children,
   catalogueCapabilities,
@@ -80,7 +84,7 @@ export function Shell({
                 <Search size={21} />
               </Link>
               <div className="desktop-only">
-                <ThemeSwitcher compact />
+                <AccountThemeSwitcher compact />
               </div>
               <details className="menu desktop-only" ref={moreMenu}>
                 <summary
@@ -169,7 +173,7 @@ export function Shell({
                   </Link>
                 ),
               )}
-              <ThemeSwitcher />
+              <AccountThemeSwitcher />
               <form method="post" action="/auth/logout">
                 <button className="btn" type="submit">
                   Sign out

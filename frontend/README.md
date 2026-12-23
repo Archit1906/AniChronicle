@@ -46,3 +46,7 @@ Contract v1.2.0 adds candidate search/details to the existing Discover page.
 The frontend reads capability flags server-side and only requests external candidates
 when the backend enables automatic discovery. Candidate import has a separate flag.
 The normal release keeps both false. Existing manual titles and tracking remain functional.
+
+## Phase 5 acceptance audit
+
+The workspace pins contract 1.3.0, with per-unit undo eligibility and completed session counts. For the local authenticated acceptance proof, use the disposable Auth/API stack and run the opt-in script described above. The [completion report](../docs/phase5-completion-report.md) documents its scope.

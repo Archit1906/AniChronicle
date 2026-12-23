@@ -391,6 +391,15 @@ export interface components {
              */
             time_precision: "instant" | "date" | "unknown";
             title: components["schemas"]["TitleSummary"];
+            /**
+             * Undo Eligible
+             * @default false
+             */
+            undo_eligible: boolean;
+            /** Unit Id */
+            unit_id: string | null;
+            /** Unit Kind */
+            unit_kind: ("episode" | "chapter" | "volume") | null;
             /** Unit Label */
             unit_label: string;
         };
@@ -599,6 +608,11 @@ export interface components {
             active: number;
             /** Completed */
             completed: number;
+            /**
+             * Completed Sessions
+             * @default 0
+             */
+            completed_sessions: number;
             /** Continue Items */
             continue_items: components["schemas"]["LibraryEntry"][];
             /** Dropped */
@@ -1296,10 +1310,10 @@ export interface components {
             api: "v1";
             /**
              * Contract Version
-             * @default 1.2.0
+             * @default 1.3.0
              * @constant
              */
-            contract_version: "1.2.0";
+            contract_version: "1.3.0";
             /** Version */
             version: string;
         };
@@ -1435,6 +1449,9 @@ export interface operations {
                      *             "title_id": "00000000-0000-0000-0000-000000000003",
                      *             "volume_total": null
                      *           },
+                     *           "undo_eligible": false,
+                     *           "unit_id": null,
+                     *           "unit_kind": null,
                      *           "unit_label": "12.5"
                      *         }
                      *       ],
@@ -3872,6 +3889,7 @@ export interface operations {
                      * @example {
                      *       "active": 1,
                      *       "completed": 0,
+                     *       "completed_sessions": 0,
                      *       "continue_items": [
                      *         {
                      *           "entry_id": "00000000-0000-0000-0000-000000000014",
@@ -3954,6 +3972,9 @@ export interface operations {
                      *             "title_id": "00000000-0000-0000-0000-000000000003",
                      *             "volume_total": null
                      *           },
+                     *           "undo_eligible": false,
+                     *           "unit_id": null,
+                     *           "unit_kind": null,
                      *           "unit_label": "12.5"
                      *         }
                      *       ],
@@ -7632,8 +7653,8 @@ export interface operations {
                     /**
                      * @example {
                      *       "api": "v1",
-                     *       "contract_version": "1.2.0",
-                     *       "version": "0.2.1"
+                     *       "contract_version": "1.3.0",
+                     *       "version": "0.2.2"
                      *     }
                      */
                     "application/json": components["schemas"]["VersionInfo"];

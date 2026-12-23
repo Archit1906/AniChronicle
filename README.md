@@ -122,3 +122,7 @@ to KITSU_API_ENABLED=false and METADATA_PROVIDER=none. Kitsu authentication is u
 for the documented public read endpoints, and no API key is required for the offline
 adapter tests. Terms could not be verified, so live discovery and import are disabled.
 The existing manual tracker is available. See [Kitsu report](docs/phase5.2.1-kitsu-report.md).
+
+## Phase 5 acceptance audit
+
+The manual release uses API contract 1.3.0. Read the [Phase 5 completion report](docs/phase5-completion-report.md) for verified workflows and release gates. Existing databases at migration 0005 require no new migration.

@@ -97,3 +97,7 @@ At audited revision 3b3bacdd826e7f6094ce2116db1e9bc444b5ea59, the heuristic scan
   remains pending.
 
 See [Phase 5.2.1 report](phase5.2.1-kitsu-report.md).
+
+## Phase 5 core acceptance audit
+
+Isolated PostgreSQL migrated and seeded successfully. Alembic model check, all 141 backend tests (including five new real PostgreSQL acceptance tests), Ruff, mypy, ESLint, TypeScript, 22 frontend tests, generated contracts and production build passed. The existing local Auth proof and detailed acceptance results are recorded in the [Phase 5 completion report](phase5-completion-report.md). Provider adapter tests remain synthetic.

@@ -216,3 +216,7 @@ See [Phase 5 report](phase5-report.md), [tracking engine](tracking-engine.md), a
 
 The offline implementation is delivered. Live Kitsu remains PENDING and disabled. See
 [Phase 5.2.1 report](phase5.2.1-kitsu-report.md) and the [provider decision register](providers/decision-register.md).
+
+## Phase 5 completion audit
+
+The core manual-tracking acceptance audit adds five PostgreSQL regressions and corrects session lifecycle, unit identity, known-total mismatch, history/undo, dashboard session counts, repeatable requests, profile settings and revision reconciliation. Backend 0.2.2, contract 1.3.0 and schema 0005. Backend 141 tests and frontend 22 tests passed, with lint, type checks, contract checks and production build. The full local real-auth production browser proof passed, including lost-response retry, tracking and correction, stale revision review, sign-in persistence, independent browser progress and account isolation. See the [Phase 5 completion report](phase5-completion-report.md) for detailed acceptance and outstanding items. Kitsu and MAL remain disabled; Phase 6 has not started.

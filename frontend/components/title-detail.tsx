@@ -34,36 +34,33 @@ function ProgressEditor({
   entry: PreviewEntry;
   onClose: () => void;
 }) {
-  const { log } = useWorkspace();
+  const { log, pending } = useWorkspace();
   const defaultKind = mainKind(entry.title);
+  const closed = ["completed", "abandoned"].includes(currentSession(entry).status ?? "");
   const [unitKind, setKind] = useState<UnitKind>(defaultKind);
-  const [mode, setMode] = useState<"single" | "range" | "correct">("single");
+  const [mode, setMode] = useState<"single" | "range" | "correct">(closed ? "correct" : "single");
   const [label, setLabel] = useState("");
+  const [extra, setExtra] = useState(false);
   const [precision, setPrecision] = useState("unknown");
   const [date, setDate] = useState("");
   const [confirm, setConfirm] = useState(false);
   const [error, setError] = useState("");
-  const units = currentSession(entry).units.filter(
-    (item) => item.unit_kind === unitKind,
-  );
-  const options = units.filter((item) =>
-    mode === "correct"
-      ? item.state === "completed"
-      : mode === "range"
-        ? !item.is_extra
-        : true,
-  );
-  const known = totalFor(entry.title, unitKind) !== null;
-  const selection = options.find((item) => item.display_label === label);
-  const affected =
-    mode === "range" && selection
-      ? units.filter(
-          (item) =>
-            !item.is_extra &&
-            item.order_key <= selection.order_key &&
-            item.state !== "completed",
-        ).length
-      : 1;
+  const units = currentSession(entry).units.filter(item => item.unit_kind === unitKind);
+  const total = totalFor(entry.title, unitKind);
+  const known = total !== null;
+  const canonical = units.filter(item => !item.is_extra && (
+    !known || entry.title.metadata_state !== "manual" ||
+    (/^[0-9]+(?:\.0+)?$/.test(item.display_label) && Number(item.display_label) >= 1 && Number(item.display_label) <= total)
+  ));
+  const options = mode === "correct"
+    ? units.filter(item => item.state === "completed")
+    : mode === "single" && extra ? units.filter(item => item.is_extra) : canonical;
+  const selecting = mode !== "single" || (known && !extra);
+  const selection = options.find(item => selecting ? item.unit_id === label : item.display_label === label);
+  const affected = mode === "range" && selection
+    ? canonical.filter(item => (item.order_key < selection.order_key ||
+        (item.order_key === selection.order_key && item.unit_id <= selection.unit_id)) && item.state !== "completed").length
+    : 1;
   function reset() {
     setLabel("");
     setConfirm(false);
@@ -113,16 +110,19 @@ function ProgressEditor({
             ? "Completes known ordered units through the selected label."
             : "Clears only the explicitly selected completed unit; history is retained."}
       </p>
+      {mode === "single" && <label className="settings-row">Log an extra or special unit<input type="checkbox" checked={extra} onChange={e=>{setExtra(e.target.checked);reset();}}/></label>}
       <form
         onSubmit={async (event) => {
           event.preventDefault();
           if (
             !label.trim() ||
             label.length > 60 ||
-            (!selection && (mode !== "single" || known)) ||
+            (!selection && selecting) ||
+            (closed && mode !== "correct") ||
+            (mode === "range" && (affected < 1 || affected > 100)) ||
             (precision === "date" && !date)
           ) {
-            setError("Choose a valid unit and date, or select Date unknown.");
+            setError(closed && mode !== "correct" ? "Start an open session before logging more units." : mode === "range" && affected > 100 ? "Choose a range of at most 100 uncompleted units." : "Choose a valid unit and date, with at least one unit to change.");
             return;
           }
           if (!confirm) {
@@ -132,9 +132,9 @@ function ProgressEditor({
           if (!await log(
             entry.entry_id,
             unitKind,
-            label.trim(),
-            precision === "date" ? date : null,
-            mode,
+            selection?.display_label ?? label.trim(),
+            precision === "date" ? date : precision === "instant" ? new Date().toISOString() : null,
+            mode, extra, selection?.unit_id,
           )) return;
           onClose();
         }}
@@ -143,7 +143,7 @@ function ProgressEditor({
           <label htmlFor="unit-label">
             {unitKind[0].toUpperCase() + unitKind.slice(1)} label
           </label>
-          {known || mode !== "single" ? (
+          {selecting ? (
             <select
               id="unit-label"
               value={label}
@@ -154,7 +154,7 @@ function ProgressEditor({
             >
               <option value="">Select a unit</option>
               {options.map((item) => (
-                <option key={item.unit_id} value={item.display_label}>
+                <option key={item.unit_id} value={item.unit_id}>
                   {item.display_label} · {item.state ?? "unlogged"}
                 </option>
               ))}
@@ -191,6 +191,7 @@ function ProgressEditor({
             }}
           >
             <option value="unknown">Date unknown</option>
+            <option value="instant">Now</option>
             <option value="date">Known calendar date</option>
           </select>
           {precision === "date" && (
@@ -213,7 +214,7 @@ function ProgressEditor({
               : mode === "range"
                 ? `Complete ${affected} ordered units through`
                 : "Log"}{" "}
-            {unitKind} {label}. Date: {precision === "date" ? date : "unknown"}.
+            {unitKind} {selection?.display_label ?? label}{extra && mode === "single" ? " (extra)" : ""}. Date: {precision === "date" ? date : precision === "instant" ? "now" : "unknown"}.
             Confirm to save this change to your account.
           </div>
         )}
@@ -226,7 +227,7 @@ function ProgressEditor({
           <button type="button" className="btn" onClick={onClose}>
             Cancel
           </button>
-          <button className="btn primary" type="submit">
+          <button className="btn primary" type="submit" disabled={pending}>
             {confirm ? "Confirm change" : "Review change"}
           </button>
         </div>
@@ -241,12 +242,13 @@ function EntryEditor({
   entry: PreviewEntry;
   onClose: () => void;
 }) {
-  const { edit } = useWorkspace();
+  const { edit, pending } = useWorkspace();
   const [status, setStatus] = useState<EntryStatus>(entry.status);
   const [rating, setRating] = useState(
     entry.rating === null ? "" : String(entry.rating),
   );
   const [confirm, setConfirm] = useState(false);
+  const [favorite,setFavorite]=useState(entry.favorite);
   const [started,setStarted]=useState(entry.started_on??"");
   const [finished,setFinished]=useState(entry.finished_on??"");
   return (
@@ -264,7 +266,7 @@ function EntryEditor({
           }
           if (!await edit(entry.entry_id, {
             status,
-            rating: rating === "" ? null : Number(rating), started_on:started||null,finished_on:finished||null,
+            rating: rating === "" ? null : Number(rating), favorite, started_on:started||null,finished_on:finished||null,
           })) return;
           onClose();
         }}
@@ -303,6 +305,7 @@ function EntryEditor({
             ))}
           </select>
         </div>
+        <label className="settings-row">Favorite<input type="checkbox" checked={favorite} onChange={event=>setFavorite(event.target.checked)}/></label>
         <label className="field">Started on<input type="date" value={started} onChange={e=>setStarted(e.target.value)}/></label>
         <label className="field">Finished on<input type="date" value={finished} onChange={e=>setFinished(e.target.value)}/></label>
         {confirm && (
@@ -315,7 +318,7 @@ function EntryEditor({
           <button className="btn" type="button" onClick={onClose}>
             Cancel
           </button>
-          <button className="btn primary" type="submit">
+          <button className="btn primary" type="submit" disabled={pending}>
             {confirm ? "Confirm completion" : "Save changes"}
           </button>
         </div>
@@ -324,7 +327,7 @@ function EntryEditor({
   );
 }
 export default function TitleDetail({ id }: { id: string }) {
-  const { data, add, edit, remove, startPass } = useWorkspace();
+  const { data, add, edit, remove, startPass, pending } = useWorkspace();
   const [tab, setTab] = useState("overview");
   const [metadataEditor,setMetadataEditor]=useState(false);
   const [editor, setEditor] = useState(false);
@@ -333,6 +336,7 @@ export default function TitleDetail({ id }: { id: string }) {
   const [removeConfirm, setRemoveConfirm] = useState(false);
   const [unitKind, setUnitKind] = useState<UnitKind | null>(null);
   const [notes, setNotes] = useState<string | null>(null);
+  const [notesRevision, setNotesRevision] = useState<number | null>(null);
   const title = data?.titles.find((item) => item.title_id === id);
   const entry = data?.entries.find((item) => item.title.title_id === id);
   if (!data) return <PreviewBoundary><></></PreviewBoundary>;
@@ -584,16 +588,18 @@ export default function TitleDetail({ id }: { id: string }) {
                     <textarea
                       maxLength={3000}
                       value={notes ?? entry.private_notes ?? ""}
-                      onChange={(event) => setNotes(event.target.value)}
+                      onChange={(event) => { if (notesRevision === null) setNotesRevision(entry.revision); setNotes(event.target.value); }}
                     />
                   </label>
+                  {notesRevision !== null && notesRevision !== entry.revision && <div className="notice" role="status">This entry changed. Copy any draft text you need, then load current notes before editing again. <button className="btn" onClick={()=>{setNotes(null);setNotesRevision(null);}}>Load current notes</button></div>}
                   <button
                     className="btn primary"
+                    disabled={pending || (notesRevision !== null && notesRevision !== entry.revision)}
                     onClick={async () => {
                       if (!await edit(entry.entry_id, {
                         private_notes: notes ?? entry.private_notes ?? null,
-                      })) return;
-                      setNotes(null);
+                      }, notesRevision ?? entry.revision)) return;
+                      setNotes(null); setNotesRevision(null);
                     }}
                   >
                     Save notes
@@ -660,10 +666,10 @@ export default function TitleDetail({ id }: { id: string }) {
         </aside>
       </div>
       {entry && editor && (
-        <ProgressEditor entry={entry} onClose={() => setEditor(false)} />
+        <ProgressEditor key={entry.revision + ":" + currentSession(entry).revision} entry={entry} onClose={() => setEditor(false)} />
       )}
       {entry && entryEditor && (
-        <EntryEditor entry={entry} onClose={() => setEntryEditor(false)} />
+        <EntryEditor key={entry.revision} entry={entry} onClose={() => setEntryEditor(false)} />
       )}
       {entry && newPass && (
         <Dialog
@@ -680,6 +686,7 @@ export default function TitleDetail({ id }: { id: string }) {
             </button>
             <button
               className="btn primary"
+              disabled={pending}
               onClick={async () => {
                 if (!await startPass(entry.entry_id)) return;
                 setNewPass(false);
@@ -711,7 +718,7 @@ export default function TitleDetail({ id }: { id: string }) {
           </div>
         </Dialog>
       )}
-      {metadataEditor&&<ManualDialog initial={title} onClose={()=>setMetadataEditor(false)}/>}
+      {metadataEditor&&<ManualDialog key={title.revision} initial={title} onClose={()=>setMetadataEditor(false)}/>}
     </PreviewBoundary>
   );
 }

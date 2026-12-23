@@ -55,6 +55,8 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
   const [startDate,setStartDate]=useState(initial?.start_date??"");
   const [endDate,setEndDate]=useState(initial?.end_date??"");
   const [status, setStatus] = useState<EntryStatus>("planned");
+  const [addToLibrary, setAddToLibrary] = useState(true);
+  const [draftId] = useState(() => crypto.randomUUID());
   const [error, setError] = useState("");
   return (
     <Dialog title={initial?"Edit manual title":"Add a title manually"} onClose={()=>onClose()}>
@@ -65,17 +67,17 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
           const total = count === "" ? null : Number(count);
           if (
             !clean ||
-            clean.length > 200 ||
+            clean.length > 300 ||
             (total !== null &&
-              (!Number.isInteger(total) || total < 1 || total > 2000))
+              (!Number.isInteger(total) || total < 0 || total > 2000))
           ) {
             setError(
-              "Enter a title and a whole number between 1 and 2000, or leave total unknown.",
+              "Enter a title and a whole number between 0 and 2000, or leave total unknown.",
             );
             return;
           }
           const item: Title = {
-            title_id: initial?.title_id??crypto.randomUUID(),
+            title_id: initial?.title_id??draftId,
             display_title: clean,
             medium: type === "anime" ? "anime" : "reading",
             reading_type: type === "anime" ? null : type,
@@ -88,19 +90,19 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
             cover_url: null,
             genres: genres.split(",").map(item=>item.trim()).filter(Boolean), aliases: aliases.split(",").map(item=>item.trim()).filter(Boolean), format:format||null, synopsis:synopsis||null,
           };
-          if (!(initial?await editTitle(item):await add(item,status))) return;
+          if (!(initial?await editTitle(item):await add(item,status,addToLibrary))) return;
           onClose(true);
         }}
       >
         <p className="muted">
-          {initial?"Update your private catalogue metadata.":"Create a private manual catalogue title and add it to your library."}
+          {initial?"Update your private catalogue metadata.":"Create a private manual catalogue title. You can also add it to your library."}
         </p>
         <div className="field">
           <label htmlFor="manual-title">Title</label>
           <input
             id="manual-title"
             required
-            maxLength={200}
+            maxLength={300}
             value={title}
             onChange={(event) => setTitle(event.target.value)}
           />
@@ -126,7 +128,7 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
           <input
             id="manual-count"
             type="number"
-            min={1}
+            min={0}
             max={2000}
             step={1}
             value={count}
@@ -134,15 +136,16 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
             onChange={(event) => setCount(event.target.value)}
           />
         </div>
-        {type!=="anime"&&<label className="field">Volume total (optional)<input type="number" min={1} max={2000} value={volumes} onChange={e=>setVolumes(e.target.value)}/></label>}
+        {type!=="anime"&&<label className="field">Volume total (optional)<input type="number" min={0} max={2000} value={volumes} onChange={e=>setVolumes(e.target.value)}/></label>}
         <label className="field">Alternative titles (comma separated)<input value={aliases} onChange={e=>setAliases(e.target.value)}/></label>
         <label className="field">Genres (comma separated)<input value={genres} onChange={e=>setGenres(e.target.value)}/></label>
-        <label className="field">Format<input value={format} maxLength={80} onChange={e=>setFormat(e.target.value)}/></label>
+        <label className="field">Format<input value={format} maxLength={50} onChange={e=>setFormat(e.target.value)}/></label>
         <label className="field">Release status<select value={release} onChange={e=>setRelease(e.target.value as Title["release_status"])}>{statuses.slice(1).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
         <label className="field">Start date<input type="date" value={startDate} onChange={e=>setStartDate(e.target.value)}/></label>
         <label className="field">End date<input type="date" value={endDate} onChange={e=>setEndDate(e.target.value)}/></label>
         <label className="field">Synopsis<textarea value={synopsis} maxLength={5000} onChange={e=>setSynopsis(e.target.value)}/></label>
-        <div className="field">
+        {!initial && <label className="settings-row">Add to my library<input type="checkbox" checked={addToLibrary} onChange={e=>setAddToLibrary(e.target.checked)}/></label>}
+        {!initial && addToLibrary && <div className="field">
           <label htmlFor="manual-status">Library status</label>
           <select
             id="manual-status"
@@ -155,7 +158,7 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
             <option value="on_hold">On hold</option>
             <option value="dropped">Dropped</option>
           </select>
-        </div>
+        </div>}
         {error && (
           <p className="danger" role="alert">
             {error}
@@ -166,7 +169,7 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
             Cancel
           </button>
           <button className="btn primary" type="submit" disabled={pending}>
-            {initial?"Save metadata":"Add to library"}
+            {initial?"Save metadata":addToLibrary?"Add to library":"Create catalogue title"}
           </button>
         </div>
       </form>

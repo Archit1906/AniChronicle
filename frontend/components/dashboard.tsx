@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 import { BookOpen, Monitor, Check, Bookmark, ArrowRight } from "lucide-react";
 import { useWorkspace, PreviewBoundary } from "./workspace-state";
 import {
   AddTitleLink,
   ButtonLink,
   Cover,
+  Dialog,
   EmptyState,
   PageHeading,
   ProgressDisplay,
@@ -62,46 +64,52 @@ function Continue({ entry }: { entry: PreviewEntry }) {
   );
 }
 export function ActivityRows({ events }: { events: Activity[] }) {
-  const {undo,pending,data}=useWorkspace();
+  const { undo, pending, profile } = useWorkspace();
+  const [confirmation, setConfirmation] = useState<Activity | null>(null);
+  const formatter = new Intl.DateTimeFormat("en-CA", { timeZone: profile?.time_zone ?? "UTC", year:"numeric", month:"2-digit", day:"2-digit" });
+  const localDate = (instant: string) => {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date(instant)).map(part => [part.type,part.value]));
+    return parts.year+"-"+parts.month+"-"+parts.day;
+  };
   return (
-    <div className="list-box">
-      {events.map((event) => (
-        <div className="activity-row" key={event.event_id}>
-          <span className="activity-date">
-            {event.time_precision === "unknown"
-              ? "Date unknown"
-              : (event.occurred_on ??
-                event.occurred_at?.slice(0, 10) ??
-                "Date unknown")}
-          </span>
-          <div>
-            <h3>
-              <Link href={`/title/${event.title.title_id}`} prefetch={false}>
-                {event.title.display_title}
-              </Link>
-            </h3>
-            <div className="activity-sub">
-              {event.action === "complete"
-                ? "Completed"
-                : event.action === "correct"
-                  ? "Corrected"
-                  : event.action}{" "}
-              · {event.unit_label}
+    <>
+      <div className="list-box">
+        {events.map(event => (
+          <div className="activity-row" key={event.event_id}>
+            <span className="activity-date">
+              {event.time_precision === "unknown" ? "Date unknown" : event.occurred_on ??
+                (event.occurred_at ? localDate(event.occurred_at) : "Date unknown")}
+            </span>
+            <div>
+              <h3><Link href={`/title/${event.title.title_id}`} prefetch={false}>{event.title.display_title}</Link></h3>
+              <div className="activity-sub">
+                {event.action === "complete" ? "Completed" : event.action === "clear" || event.action === "correct" ? "Corrected" : event.action === "undo" ? "Undone" : event.action}
+                {" · "}{event.unit_kind && event.unit_kind+" "}{event.unit_label}
+              </div>
+              {event.time_precision === "unknown" && <div className="meta">Recorded {localDate(event.recorded_at)}</div>}
             </div>
+            {event.undo_eligible && <button type="button" className="btn" disabled={pending} onClick={()=>setConfirmation(event)}>Undo event</button>}
           </div>
-          {data?.entries.some(entry=>entry.sessions.some(session=>session.id===event.session_id)) && data.activity.find(item=>item.session_id===event.session_id)?.event_id===event.event_id && event.action!=="undo" && <button type="button" className="btn" disabled={pending} onClick={()=>void undo(event.session_id,event.event_id)}>Undo latest event</button>}
+        ))}
+      </div>
+      {confirmation && <Dialog title="Undo progress event?" onClose={()=>setConfirmation(null)}>
+        <p>Undo the logged change for {confirmation.title.display_title} · {confirmation.unit_kind} {confirmation.unit_label}. The original history will be retained.</p>
+        <div className="actions">
+          <button className="btn" onClick={()=>setConfirmation(null)}>Cancel</button>
+          <button className="btn primary" disabled={pending} onClick={async()=>{if(await undo(confirmation.session_id,confirmation.event_id))setConfirmation(null);}}>Confirm undo</button>
         </div>
-      ))}
-    </div>
+      </Dialog>}
+    </>
   );
 }
 export default function Dashboard() {
   const { data } = useWorkspace();
   const entries = data?.entries ?? [];
-  const watching = entries.filter(
+  const continueEntries = data?.dashboard?.continue_items.map(item=>entries.find(entry=>entry.entry_id===item.entry_id)).filter((entry):entry is PreviewEntry=>!!entry) ?? entries;
+  const watching = continueEntries.filter(
     (entry) => entry.status === "active" && entry.title.medium === "anime",
   );
-  const reading = entries.filter(
+  const reading = continueEntries.filter(
     (entry) => entry.status === "active" && entry.title.medium === "reading",
   );
   const metrics = [
@@ -118,7 +126,7 @@ export default function Dashboard() {
       Icon: BookOpen,
     },
     {
-      label: "Completed",
+      label: "Completed titles",
       value: data?.dashboard?.completed ?? entries.filter((e) => e.status === "completed").length,
       href: "/library/all?status=completed",
       Icon: Check,
@@ -139,8 +147,7 @@ export default function Dashboard() {
             title="Library services are unavailable"
             action={<ButtonLink href="/account">Your account</ButtonLink>}
           >
-            Your real account is available. Catalogue and tracking services will
-            be connected in Phase 5.
+            Your workspace could not be loaded. Try again.
           </EmptyState>
         ) : !entries.length ? (
           <EmptyState
@@ -162,6 +169,7 @@ export default function Dashboard() {
                   <div>
                     {label}
                     <strong>{value}</strong>
+                    {label === "Completed titles" && <span className="meta">{data.dashboard?.completed_sessions ?? 0} completed sessions</span>}
                   </div>
                   <Icon className="stat-icon" size={22} />
                 </Link>
@@ -211,7 +219,7 @@ export default function Dashboard() {
                   label="View activity"
                 />
                 {data.activity.length ? (
-                  <ActivityRows events={data.activity.slice(0, 4)} />
+                  <ActivityRows events={(data.dashboard?.recent_activity ?? data.activity).slice(0, 4)} />
                 ) : (
                   <EmptyState title="No recent activity">
                     Log a unit to see it here.

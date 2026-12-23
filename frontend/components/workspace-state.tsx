@@ -19,13 +19,13 @@ type State = {
   scenario: "loading" | "ready" | "error";
   pending: boolean;
   retry: () => void;
-  add: (title: Title, status?: EntryStatus) => Promise<boolean>;
+  add: (title: Title, status?: EntryStatus, addToLibrary?: boolean) => Promise<boolean>;
   addCandidate: (candidate: Schema["SourceReference-Output"]) => Promise<boolean>;
   editTitle: (title: Title) => Promise<boolean>;
-  edit: (id: string, fields: Partial<Pick<PreviewEntry, "status" | "rating" | "private_notes" | "favorite" | "started_on" | "finished_on">>) => Promise<boolean>;
+  edit: (id: string, fields: Partial<Pick<PreviewEntry, "status" | "rating" | "private_notes" | "favorite" | "started_on" | "finished_on">>, expectedRevision?: number) => Promise<boolean>;
   remove: (id: string) => Promise<boolean>;
   next: (id: string) => void;
-  log: (id: string, kind: UnitKind, label: string, date: string | null, mode: "single" | "range" | "correct") => Promise<boolean>;
+  log: (id: string, kind: UnitKind, label: string, date: string | null, mode: "single" | "range" | "correct", extra?: boolean, selectedUnitId?: string) => Promise<boolean>;
   startPass: (id: string) => Promise<boolean>;
   saveProfile: (fields: ProfileFields) => Promise<boolean>;
   undo: (sessionId: string, eventId: string) => Promise<boolean>;
@@ -38,6 +38,16 @@ export function useWorkspace() {
   return value;
 }
 const uuid = () => crypto.randomUUID();
+type Mutation = {
+  key: string;
+  operation: () => Promise<void>;
+  success: string;
+  after?: () => void;
+  optimistic?: (current: PreviewData | null) => PreviewData | null;
+};
+function commandKey(action: string, fields: unknown) {
+  return JSON.stringify([action, fields]);
+}
 type Page<T> = { items: T[]; next_cursor: string | null };
 async function readPages<T>(read: (cursor: string | null) => Promise<Page<T>>) {
   const items: T[] = [];
@@ -63,10 +73,12 @@ async function loadData(signal: AbortSignal): Promise<PreviewData> {
     const sessions: LocalSession[] = [];
     for (const session of rows.sort((a,b) => a.session_number-b.session_number)) {
       const units = await readPages(cursor => coreApi.progress(session.session_id, { cursor, limit: 100 }, signal));
+      units.sort((a,b) => a.unit_kind.localeCompare(b.unit_kind) || a.order_key-b.order_key || a.unit_id.localeCompare(b.unit_id));
       sessions.push({id: session.session_id, number: session.session_number, revision: session.revision, status: session.status, units});
     }
     if (!sessions.length) {
       const units = await readPages(cursor => coreApi.units(entry.title.title_id, { cursor, limit: 100 }, signal));
+      units.sort((a,b) => a.unit_kind.localeCompare(b.unit_kind) || a.order_key-b.order_key || a.unit_id.localeCompare(b.unit_id));
       sessions.push({id:"", number:0, units});
     }
     entries.push({...entry, sessions, activeSession:sessions.length-1});
@@ -85,6 +97,7 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
   const [pending,setPending] = useState(false);
   const [retryAction,setRetryAction] = useState<(() => void) | null>(null);
   const busy = useRef(false);
+  const uncertain = useRef(new Map<string, Mutation>());
   const controller = useRef<AbortController | null>(null);
   const router = useRouter();
 
@@ -98,6 +111,7 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
       if (!request.signal.aborted) {
         setProfile(account);
         applyTheme(account.theme);
+        document.documentElement.dataset.motion = account.preferences?.reduced_motion === "reduce" ? "reduce" : "system";
         setData(loaded);
         setScenario("ready");
       }
@@ -117,23 +131,41 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
     return () => {clearTimeout(timer);controller.current?.abort();};
     // Initial authenticated workspace load.
   }, []);
-  async function mutate(operation: () => Promise<void>, success: string): Promise<boolean> {
+  async function mutate(proposed: Mutation): Promise<boolean> {
     if (busy.current) return false;
+    // A retry through the toast or the original form replays the same closures
+    // and operation IDs while the authenticated workspace remains mounted.
+    const command = uncertain.current.get(proposed.key) ?? proposed;
     busy.current = true;
     setPending(true);
     setRetryAction(null);
+    setMessage("");
+    const previous = data;
+    if (command.optimistic) setData(command.optimistic(previous));
     try {
-      await operation();
-      setMessage(success);
-      try { await refresh(); } catch { setMessage(success + " Refresh the workspace to see the updated data."); }
+      await command.operation();
+      uncertain.current.delete(command.key);
+      try {
+        await refresh();
+        setMessage(command.success);
+      } catch {
+        setMessage(command.success + " Refresh the workspace to see the updated data.");
+      }
+      command.after?.();
       return true;
     } catch (error) {
+      if (command.optimistic) setData(previous);
       const api = error instanceof ApiClientError ? error : null;
       setMessage(api ? api.message + " (" + api.error.code + ")" : "The request could not be completed.");
       if (api?.kind === "conflict") {
+        uncertain.current.delete(command.key);
+        setMessage("This record changed. Review the refreshed values before saving again.");
         try { await refresh(); } catch { /* show unavailable state */ }
       } else if (!api || ["network","unavailable","invalid-response"].includes(api.kind)) {
-        setRetryAction(()=>()=>{void mutate(operation,success);});
+        uncertain.current.set(command.key, command);
+        setRetryAction(() => () => { void mutate(command); });
+      } else {
+        uncertain.current.delete(command.key);
       }
       return false;
     } finally {
@@ -142,88 +174,113 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
     }
   }
   const getEntry = (id:string) => data?.entries.find(entry=>entry.entry_id===id);
-  async function add(title:Title,status:EntryStatus="planned") {
-    const operation_id=uuid();
-    return mutate(async()=>{
-      let id=title.title_id;
-      if (data?.titles.some(item=>item.title_id===id)) {
-        await coreApi.add({operation_id,title_id:id,status});
-      } else {
-        const result=await coreApi.manual({operation_id,display_title:title.display_title,medium:title.medium,
-          reading_type:title.reading_type,episode_total:title.episode_total,chapter_total:title.chapter_total,
-          volume_total:title.volume_total,aliases:title.aliases ?? [],genres:title.genres ?? [],format:title.format,
-          synopsis:title.synopsis,start_date:title.start_date,end_date:title.end_date,release_status:title.release_status,
-          add_to_library:true,initial_status:status});
-        id=result.title.title_id;
-      }
-      router.push("/title/"+id);
-    },"Title saved to your library.");
+  async function add(title:Title,status:EntryStatus="planned",addToLibrary=true) {
+    const existing = data?.titles.some(item => item.title_id === title.title_id);
+    const manual = {
+      display_title:title.display_title,medium:title.medium,reading_type:title.reading_type,
+      episode_total:title.episode_total,chapter_total:title.chapter_total,volume_total:title.volume_total,
+      aliases:title.aliases ?? [],genres:title.genres ?? [],format:title.format,synopsis:title.synopsis,
+      start_date:title.start_date,end_date:title.end_date,release_status:title.release_status,
+      add_to_library:addToLibrary,initial_status:status,
+    };
+    const operation_id = uuid();
+    let titleId = title.title_id;
+    return mutate({
+      key: commandKey("add", [title.title_id, existing ? status : manual]),
+      operation: async () => {
+        if (existing) await coreApi.add({operation_id,title_id:titleId,status});
+        else titleId = (await coreApi.manual({operation_id,...manual})).title.title_id;
+      },
+      success: addToLibrary ? "Title saved to your library." : "Title saved to your private catalogue.",
+      after: () => router.push("/title/"+titleId),
+    });
   }
   async function addCandidate(candidate: Schema["SourceReference-Output"]) {
     if (!catalogueCapabilities.candidateImport) return false;
-    const command = { operation_id: uuid(), candidate, status: "planned" as const };
-    return mutate(async () => {
-      const result = await coreApi.add(command);
-      router.push("/title/" + result.entry.title.title_id);
-    }, "Title saved to your library.");
+    const command = {operation_id:uuid(),candidate,status:"planned" as const};
+    let titleId = "";
+    return mutate({
+      key: commandKey("candidate",candidate),
+      operation: async () => {titleId=(await coreApi.add(command)).entry.title.title_id;},
+      success: "Title saved to your library.",
+      after: () => router.push("/title/"+titleId),
+    });
   }
   async function editTitle(title:Title) {
-    const command={operation_id:uuid(),expected_revision:title.revision,display_title:title.display_title,
+    const fields = {expected_revision:title.revision,display_title:title.display_title,
       aliases:title.aliases,format:title.format,synopsis:title.synopsis,genres:title.genres,release_status:title.release_status,
       start_date:title.start_date,end_date:title.end_date,episode_total:title.episode_total,chapter_total:title.chapter_total,volume_total:title.volume_total};
-    return mutate(async()=>{await coreApi.editManual(title.title_id,command);},"Title metadata saved.");
+    const command = {operation_id:uuid(),...fields};
+    return mutate({key:commandKey("metadata",[title.title_id,fields]),
+      operation: async()=>{await coreApi.editManual(title.title_id,command);},success:"Title metadata saved."});
   }
-  async function edit(id:string,fields:Parameters<State["edit"]>[1]) {
+  async function edit(id:string,fields:Parameters<State["edit"]>[1],expectedRevision?:number) {
     const entry=getEntry(id);
     if(!entry || (fields.rating!==undefined && !validRating(fields.rating))) return false;
-    const command={operation_id:uuid(),expected_revision:entry.revision,...fields};
-    return mutate(async()=>{await coreApi.edit(id,command);},"Library entry saved.");
+    const body = {expected_revision:expectedRevision ?? entry.revision,...fields};
+    const command={operation_id:uuid(),...body};
+    const personal = { ...fields };
+    delete personal.status;
+    return mutate({key:commandKey("entry",[id,body]),
+      optimistic: current => current && ({...current, entries: current.entries.map(item =>
+        item.entry_id === id && item.revision === body.expected_revision ? {...item, ...personal} : item)}),
+      operation:async()=>{await coreApi.edit(id,command);},success:"Library entry saved."});
   }
   async function remove(id:string) {
     const entry=getEntry(id);
     if(!entry) return false;
     const command={operation_id:uuid(),expected_revision:entry.revision};
-    return mutate(async()=>{await coreApi.remove(id,command);router.push("/dashboard");},"Title removed. History retained.");
+    return mutate({key:commandKey("remove",[id,entry.revision]),
+      operation:async()=>{await coreApi.remove(id,command);},
+      success:"Title removed. History retained.",after:()=>router.push("/dashboard")});
   }
-  async function log(id:string,kind:UnitKind,label:string,date:string|null,mode:"single"|"range"|"correct") {
+  async function log(id:string,kind:UnitKind,label:string,date:string|null,mode:"single"|"range"|"correct",extra=false,selectedUnitId?:string) {
     const entry=getEntry(id);
     if(!entry) return false;
     const session=currentSession(entry);
-    const selected=session.units.find(unit=>unit.unit_kind===kind && unit.display_label===label);
+    const selected=session.units.find(unit=>unit.unit_kind===kind &&
+      (selectedUnitId ? unit.unit_id===selectedUnitId : unit.display_label===label && unit.is_extra===extra));
     if(mode!=="single" && !selected) return false;
     const start={operation_id:uuid(),expected_revision:entry.revision,mode:"first_pass" as const};
     const operation_id=uuid();
-    return mutate(async()=>{
-      const actual=session.id ? {session_id:session.id,revision:session.revision!} : await coreApi.start(id,start);
-      const instant=date?.includes("T");
-      await coreApi.log(actual.session_id,{
-        operation_id,expected_revision:actual.revision,
-        action:mode==="range"?"complete_through":mode==="correct"?"clear_unit":selected?"complete_unit":"complete_label",
-        unit_id:selected?.unit_id,unit_kind:selected?undefined:kind,unit_label:selected?undefined:label,
-        occurred_at:instant?date:null,occurred_on:date&&!instant?date:null,time_precision:instant?"instant":date?"date":"unknown",
-      });
-    },"Progress saved.");
+    const instant=date?.includes("T");
+    return mutate({
+      key:commandKey("progress",[id,session.id,session.revision ?? entry.revision,kind,selected?.unit_id ?? label,instant?"now":date,mode,extra]),
+      operation:async()=>{
+        const actual=session.id ? {session_id:session.id,revision:session.revision!} : await coreApi.start(id,start);
+        await coreApi.log(actual.session_id,{
+          operation_id,expected_revision:actual.revision,
+          action:mode==="range"?"complete_through":mode==="correct"?"clear_unit":selected?"complete_unit":"complete_label",
+          unit_id:selected?.unit_id,unit_kind:selected?undefined:kind,unit_label:selected?undefined:label,
+          is_extra:selected?undefined:extra,
+          occurred_at:instant?date:null,occurred_on:date&&!instant?date:null,time_precision:instant?"instant":date?"date":"unknown",
+        });
+      },success:"Progress saved.",
+    });
   }
   function next(id:string) {
     const unit=getEntry(id)?.progress?.resume_unit;
-    if(unit) void log(id,unit.unit_kind,unit.display_label,new Date().toISOString(),"single");
+    if(unit) void log(id,unit.unit_kind,unit.display_label,new Date().toISOString(),"single",false,unit.unit_id);
   }
   async function startPass(id:string) {
     const entry=getEntry(id);
     if(!entry)return false;
-    const command={operation_id:uuid(),expected_revision:entry.revision,mode:currentSession(entry).id?"repeat" as const:"first_pass" as const};
-    return mutate(async()=>{await coreApi.start(id,command);},"New session saved.");
+    const fields={expected_revision:entry.revision,mode:currentSession(entry).id?"repeat" as const:"first_pass" as const};
+    const command={operation_id:uuid(),...fields};
+    return mutate({key:commandKey("session",[id,fields]),operation:async()=>{await coreApi.start(id,command);},success:"New session saved."});
   }
   async function saveProfile(fields:ProfileFields) {
     if(!profile)return false;
-    const command={operation_id:uuid(),expected_revision:profile.revision,...fields};
-    return mutate(async()=>{await coreApi.profile(command);},"Account preferences saved.");
+    const body={expected_revision:profile.revision,...fields};
+    const command={operation_id:uuid(),...body};
+    return mutate({key:commandKey("profile",body),operation:async()=>{await coreApi.profile(command);},success:"Account preferences saved."});
   }
   async function undo(sessionId:string,eventId:string) {
     const session=data?.entries.flatMap(entry=>entry.sessions).find(item=>item.id===sessionId);
     if(!session?.revision)return false;
-    const command={operation_id:uuid(),expected_revision:session.revision,action:"undo_event" as const,event_id:eventId};
-    return mutate(async()=>{await coreApi.log(sessionId,command);},"Correction saved.");
+    const fields={expected_revision:session.revision,action:"undo_event" as const,event_id:eventId};
+    const command={operation_id:uuid(),...fields};
+    return mutate({key:commandKey("undo",[sessionId,fields]),operation:async()=>{await coreApi.log(sessionId,command);},success:"Correction saved."});
   }
   return <Context.Provider value={{catalogueCapabilities,data,profile,scenario,pending,retry,add,addCandidate,editTitle,edit,remove,next,log,startPass,saveProfile,undo,notify:setMessage}}>
     {children}

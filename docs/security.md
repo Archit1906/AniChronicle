@@ -234,3 +234,7 @@ Real local two-user Auth proof passed registration, login, logout, refresh, idem
 ## Phase 5 threat boundary verification
 
 Verified Auth subject is the sole owner source. Gateway routes are fixed methods and UUID paths with bounded bodies, private no-store responses and same-origin mutation checks. User-supplied ownership is absent from core commands. The runtime role uses forced RLS; owner mutation locking, revision checks, and operation fingerprints prevent overwrites or duplicate event application. PostgreSQL regressions tested account and session isolation. The independent real-browser proof denied an outsider title ID. See [Phase 5 report](phase5-report.md).
+
+### Phase 5 acceptance audit
+
+The existing authenticated owner scope, RLS and transaction-local identity are retained. Regression coverage includes owner-serialized concurrent writes, atomic rollback, duplicate operation retry and revision conflicts. The audit uses synthetic accounts and isolated local databases. External provider gates remain closed. See the [completion report](phase5-completion-report.md).

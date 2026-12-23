@@ -383,6 +383,9 @@ class ActivityEvent(Contract):
     title: TitleSummary
     action: Literal["complete", "skip", "clear", "correct", "undo"]
     unit_label: Label
+    unit_id: UUID | None = None
+    unit_kind: UnitKind | None = None
+    undo_eligible: bool = False
     occurred_at: UtcTimestamp | None
     occurred_on: date | None
     time_precision: Literal["instant", "date", "unknown"]
@@ -393,6 +396,7 @@ class Dashboard(Contract):
     planned: Count
     active: Count
     completed: Count
+    completed_sessions: Count = 0
     on_hold: Count
     dropped: Count
     watching: Count = 0

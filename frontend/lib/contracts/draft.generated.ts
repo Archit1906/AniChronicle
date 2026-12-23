@@ -744,6 +744,9 @@ export interface components {
          *         "title_id": "00000000-0000-0000-0000-000000000003",
          *         "volume_total": null
          *       },
+         *       "undo_eligible": false,
+         *       "unit_id": null,
+         *       "unit_kind": null,
          *       "unit_label": "12.5"
          *     }
          */
@@ -783,6 +786,21 @@ export interface components {
              */
             time_precision: "instant" | "date" | "unknown";
             title: components["schemas"]["TitleSummary"];
+            /**
+             * Undo Eligible
+             * @default false
+             */
+            undo_eligible?: boolean;
+            /**
+             * Unit Id
+             * @default null
+             */
+            unit_id?: string | null;
+            /**
+             * Unit Kind
+             * @default null
+             */
+            unit_kind?: ("episode" | "chapter" | "volume") | null;
             /** Unit Label */
             unit_label: string;
         };
@@ -1192,6 +1210,7 @@ export interface components {
          * @example {
          *       "active": 1,
          *       "completed": 0,
+         *       "completed_sessions": 0,
          *       "continue_items": [
          *         {
          *           "entry_id": "00000000-0000-0000-0000-000000000014",
@@ -1274,6 +1293,9 @@ export interface components {
          *             "title_id": "00000000-0000-0000-0000-000000000003",
          *             "volume_total": null
          *           },
+         *           "undo_eligible": false,
+         *           "unit_id": null,
+         *           "unit_kind": null,
          *           "unit_label": "12.5"
          *         }
          *       ],
@@ -1285,6 +1307,11 @@ export interface components {
             active: number;
             /** Completed */
             completed: number;
+            /**
+             * Completed Sessions
+             * @default 0
+             */
+            completed_sessions?: number;
             /** Continue Items */
             continue_items: components["schemas"]["LibraryEntry"][];
             /** Dropped */
@@ -2310,6 +2337,9 @@ export interface components {
          *             "title_id": "00000000-0000-0000-0000-000000000003",
          *             "volume_total": null
          *           },
+         *           "undo_eligible": false,
+         *           "unit_id": null,
+         *           "unit_kind": null,
          *           "unit_label": "12.5"
          *         }
          *       ],

@@ -49,6 +49,9 @@ export const fixtureData: FixtureData = {
           "title_id": "00000000-0000-0000-0000-000000000003",
           "volume_total": null
         },
+        "undo_eligible": false,
+        "unit_id": null,
+        "unit_kind": null,
         "unit_label": "12.5"
       }
     ],
@@ -200,6 +203,7 @@ export const fixtureData: FixtureData = {
   "dashboard": {
     "active": 1,
     "completed": 0,
+    "completed_sessions": 0,
     "continue_items": [
       {
         "entry_id": "00000000-0000-0000-0000-000000000014",
@@ -282,6 +286,9 @@ export const fixtureData: FixtureData = {
           "title_id": "00000000-0000-0000-0000-000000000003",
           "volume_total": null
         },
+        "undo_eligible": false,
+        "unit_id": null,
+        "unit_kind": null,
         "unit_label": "12.5"
       }
     ],

@@ -1,6 +1,7 @@
 """Account-scoped Phase 5 service transactions and read models."""
 
 import json
+import re
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -307,23 +308,62 @@ def expected_total(title: Row, kind: str) -> int | None:
     return title[f"{kind}_total"]
 
 
+def normalized_unit_key(label: str) -> str:
+    key = label.strip().casefold()
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", key):
+        whole, _, fraction = key.partition(".")
+        whole = whole.lstrip("0") or "0"
+        fraction = fraction.rstrip("0")
+        return f"{whole}.{fraction}" if fraction else whole
+    return key
+
+
+def manual_unit_number(unit: Row) -> int | None:
+    key = normalized_unit_key(unit["unit_key"])
+    return int(key) if key.isascii() and key.isdecimal() and len(key) <= 9 else None
+
+
+def numeric_order(key: str) -> int | None:
+    if not re.fullmatch(r"[0-9]{1,9}(?:\.[0-9]{1,3})?", key):
+        return None
+    whole, _, fraction = key.partition(".")
+    return int(whole) * 1000 + int(fraction.ljust(3, "0") or "0")
+
+
+def unit_order(unit: Row) -> int:
+    if unit["source"] == "manual" and not unit["is_extra"]:
+        numeric = numeric_order(normalized_unit_key(unit["unit_key"]))
+        if numeric is not None:
+            return numeric
+    return unit["order_key"]
+
+
+def within_known_total(title: Row, unit: Row) -> bool:
+    total = expected_total(title, unit["unit_kind"])
+    if total is None or title["metadata_state"] != "manual" or unit["is_extra"]:
+        return True
+    number = manual_unit_number(unit)
+    return number is not None and 1 <= number <= total
+
+
 async def ensure_ordered_units(db: AsyncSession, subject: UUID, title: Row) -> None:
     if title["owner_user_id"] != subject:
         return
-    # Generate bounded, explicitly numbered local units for declared totals.
+    # A newly declared total creates missing numbered units, preserving all earlier UUIDs.
     for kind in ("episode", "chapter", "volume"):
         total = expected_total(title, kind)
         if total is None or total > MAX_MANUAL_TOTAL:
             continue
-        existing = set(
-            (
-                await db.execute(
-                    select(units.c.unit_key).where(
-                        units.c.title_id == title["id"], units.c.unit_kind == kind
-                    )
-                )
-            ).scalars()
+        existing = await rows(
+            db, select(units).where(units.c.title_id == title["id"], units.c.unit_kind == kind)
         )
+        keys = {normalized_unit_key(unit["unit_key"]) for unit in existing}
+        for unit in existing:
+            order = unit_order(unit)
+            if order != unit["order_key"]:
+                await db.execute(
+                    update(units).where(units.c.id == unit["id"]).values(order_key=order)
+                )
         additions = [
             {
                 "id": uuid4(),
@@ -336,7 +376,7 @@ async def ensure_ordered_units(db: AsyncSession, subject: UUID, title: Row) -> N
                 "source": "manual",
             }
             for n in range(1, total + 1)
-            if str(n) not in existing
+            if str(n) not in keys
         ]
         if additions:
             await db.execute(insert(units), additions)
@@ -381,7 +421,7 @@ def unit_view(row: Row) -> d.Unit:
         unit_kind=row["unit_kind"],
         unit_key=row["unit_key"],
         display_label=row["display_label"],
-        order_key=row["order_key"],
+        order_key=unit_order(row),
         is_extra=row["is_extra"],
         runtime_seconds=row["runtime_seconds"],
         state=row.get("state") or "unlogged",
@@ -407,19 +447,25 @@ async def summary(
     session_id = session["id"] if session else None
     stmt = unit_statement(title["id"], session_id).where(units.c.unit_kind == kind)
     data = await rows(db, stmt.order_by(units.c.order_key, units.c.id))
-    canonical = sum(row["state"] == "completed" and not row["is_extra"] for row in data)
+    data.sort(key=lambda row: (unit_order(row), row["id"]))
+    completed = [row for row in data if row["state"] == "completed" and not row["is_extra"]]
+    canonical = len(completed)
     extras = sum(row["state"] == "completed" and row["is_extra"] for row in data)
     skipped = sum(row["state"] == "skipped" for row in data)
-    # A reduced known total is a mismatch, even when historical units still exist.
-    mismatch = total is not None and canonical > total
-    remaining = [
-        row for row in data if not row["is_extra"] and row["state"] not in ("completed", "skipped")
-    ]
-    next_unit = remaining[0] if remaining else None
-    if total is not None and next_unit and next_unit["source"] == "manual":
-        if next_unit["unit_key"].isdigit() and int(next_unit["unit_key"]) > total:
-            next_unit = None
-    completed = [row for row in data if row["state"] == "completed" and not row["is_extra"]]
+    eligible = [row for row in data if not row["is_extra"] and within_known_total(title, row)]
+    mismatch = total is not None and any(not within_known_total(title, row) for row in completed)
+    if total is not None and title["metadata_state"] == "manual":
+        # A finite total implies a numbered sequence. Duplicate legacy labels or an
+        # extra colliding with a numbered unit prevent an accurate percentage.
+        mismatch = (
+            mismatch
+            or len(eligible) != total
+            or len({manual_unit_number(row) for row in eligible}) != total
+        )
+    mismatch = mismatch or (total is not None and canonical > total)
+    next_unit = next(
+        (row for row in eligible if row["state"] not in ("completed", "skipped")), None
+    )
     return d.ProgressSummary(
         unit_kind=kind,
         completed_canonical=canonical,
@@ -429,7 +475,7 @@ async def summary(
         percentage=canonical * 100 / total if total and not mismatch else None,
         resume_unit=unit_view(next_unit) if next_unit else None,
         last_completed_label=completed[-1]["display_label"] if completed else None,
-        completion_suggested=bool(total and canonical == total),
+        completion_suggested=bool(total and not mismatch and canonical == total),
         metadata_mismatch=mismatch,
     )
 
@@ -537,7 +583,10 @@ async def transition(db: AsyncSession, subject: UUID, entry: Row, status: str) -
             )
     elif status == "completed" and session is None:
         await new_session(db, subject, entry, None, status="completed")
-    elif session and session["status"] in ("active", "paused"):
+    elif session and (
+        session["status"] in ("active", "paused")
+        or (status == "completed" and session["status"] == "abandoned")
+    ):
         if status == "completed":
             await touch_session(
                 db, session, status="completed", completed_at=now(), completion_recorded_at=now()

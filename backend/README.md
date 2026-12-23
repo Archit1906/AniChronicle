@@ -147,3 +147,7 @@ KITSU_API_ENABLED=false is enforced until provider permission is verified.
 The adapter uses the configured fixed HTTPS base and a mock HTTP transport only.
 Run pytest tests/test_kitsu.py for normalization and failure tests.
 See [Phase 5.2.1 report](../docs/phase5.2.1-kitsu-report.md) for the isolated UI proof.
+
+## Phase 5 acceptance audit
+
+Backend 0.2.2 exports contract 1.3.0. The existing migration 0005 remains the schema head. New PostgreSQL regressions exercise catalogue/library persistence, concurrent revision checks, progress corrections and rollback. See the [completion report](../docs/phase5-completion-report.md).

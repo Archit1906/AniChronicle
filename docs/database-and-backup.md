@@ -32,3 +32,5 @@ For hosted backup, use Supabase-supported logical export with a least-privilege 
 ## Phase 5 additive migration
 
 0005_core_release adds nullable archived_at to library entries and manual_genres (empty array default) to media titles. No previous rows or migrations are removed. The new revision was verified on an isolated upgraded database and an Auth-linked database. Back up the existing database and apply the migration using its configured migration role. Downgrade is intentionally disabled because it would discard Phase 5 metadata and archival state; restore from a verified backup if necessary.
+
+The Phase 5 acceptance audit (contract 1.3.0) makes no schema change. Migration 0005 remains the head. The audit used separate disposable PostgreSQL databases and verified rollback, concurrent revisions, stable IDs and archival restoration.

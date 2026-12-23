@@ -98,3 +98,7 @@ This supplement supersedes the earlier foundation status for the listed local co
 | TRK-07, TRK-11–12 | Core session and unit projection foundation; advanced checklist, batch workflows and historical analytics remain later-phase scope. |
 
 Evidence: [real Auth and regression results](phase5-report.md), [tracking engine](tracking-engine.md), and the v1.1.0 actual OpenAPI schema.
+
+## Phase 5 core acceptance evidence
+
+The historical foundation table above describes the Phase 3.6 handoff. The [Phase 5 completion report](phase5-completion-report.md) records current acceptance evidence for account/profile, manual catalogue, library, sessions, tracking, history/correction, dashboard, connected UI and persistence. External metadata, hosted deployment and later advanced requirements continue to have separate gates.

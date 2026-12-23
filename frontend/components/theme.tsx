@@ -18,7 +18,7 @@ export function applyTheme(theme: Theme) {
       : theme;
   window.dispatchEvent(new Event("ani-theme"));
 }
-export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
+export function ThemeSwitcher({ compact = false, onChange, disabled = false }: { compact?: boolean; onChange?: (theme:Theme)=>void; disabled?:boolean }) {
   const [theme, setTheme] = useState<Theme>("system");
   useEffect(() => {
     const sync = () => {
@@ -39,6 +39,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
       media.removeEventListener("change", changeSystem);
     };
   }, []);
+  const choose = (value: Theme) => { if (onChange) onChange(value); else applyTheme(value); };
   const modes = [
     { value: "light", label: "Light", Icon: Sun },
     { value: "dark", label: "Dark", Icon: Moon },
@@ -62,8 +63,9 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
               type="button"
               className="menu-option"
               aria-pressed={theme === value}
+              disabled={disabled}
               onClick={(event) => {
-                applyTheme(value);
+                choose(value);
                 event.currentTarget.closest("details")?.removeAttribute("open");
               }}
               key={value}
@@ -84,7 +86,8 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
           className={`btn ${theme === value ? "selected" : ""}`}
           aria-pressed={theme === value}
           key={value}
-          onClick={() => applyTheme(value)}
+          onClick={() => choose(value)}
+          disabled={disabled}
         >
           <Icon size={18} />
           {label}

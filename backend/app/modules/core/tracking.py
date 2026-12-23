@@ -67,15 +67,23 @@ async def explicit_unit(
 ) -> s.Row:
     if (title["medium"] == "anime") != (kind == "episode"):
         raise s.invalid("The unit kind does not belong to this title.")
-    key = label.strip().casefold()
-    existing = await s.one(
-        db,
-        select(units).where(
-            units.c.title_id == title["id"], units.c.unit_kind == kind, units.c.unit_key == key
-        ),
-    )
+    key = s.normalized_unit_key(label)
+    existing = [
+        row
+        for row in await s.rows(
+            db,
+            select(units).where(units.c.title_id == title["id"], units.c.unit_kind == kind),
+        )
+        if s.normalized_unit_key(row["unit_key"]) == key
+    ]
+    if len(existing) > 1:
+        raise s.conflict(
+            "AMBIGUOUS_UNIT", "Choose the specific recorded unit to resolve this label."
+        )
     if existing:
-        return existing
+        if existing[0]["is_extra"] != extra:
+            raise s.invalid("This unit already exists with a different extra-unit classification.")
+        return existing[0]
     if s.expected_total(title, kind) is not None and not extra:
         raise s.invalid("Choose an existing ordered unit within the declared total.")
     max_order = await db.scalar(
@@ -93,7 +101,9 @@ async def explicit_unit(
                     unit_kind=kind,
                     unit_key=key,
                     display_label=label.strip(),
-                    order_key=(max_order or 0) + 1000,
+                    order_key=s.numeric_order(key)
+                    if not extra and s.numeric_order(key) is not None
+                    else (max_order or 0) + 1000,
                     source="manual",
                     is_extra=extra,
                 )
@@ -145,6 +155,7 @@ async def apply_event(
                 events.c.session_id == session["id"],
                 events.c.unit_id == unit["id"],
                 events.c.to_state == "completed",
+                events.c.action != "undo",
                 events.c.id != reversal["id"],
                 events.c.recorded_at <= reversal["recorded_at"],
             )
@@ -153,8 +164,9 @@ async def apply_event(
             )
             .limit(1),
         )
-        if prior:
-            completion_id = prior["id"]
+        if prior is None:
+            raise s.conflict("STALE_CORRECTION", "The original completion record is unavailable.")
+        completion_id = prior["id"]
     await db.execute(
         insert(events).values(
             id=event_id,
@@ -164,6 +176,7 @@ async def apply_event(
             unit_id=unit["id"],
             operation_id=payload.operation_id,
             event_ordinal=ordinal,
+            recorded_at=s.now(),
             action=action,
             from_state=old_state,
             to_state=target,
@@ -195,34 +208,36 @@ async def apply_event(
     return True
 
 
-async def ordered_range(db: AsyncSession, title: s.Row, target: s.Row) -> list[s.Row]:
+async def ordered_range(
+    db: AsyncSession, title: s.Row, session: s.Row, target: s.Row
+) -> list[s.Row]:
+    if target["is_extra"] or not s.within_known_total(title, target):
+        raise s.invalid("Choose an ordered canonical unit within the declared total.")
     result = await s.rows(
         db,
-        select(units)
-        .where(
-            units.c.title_id == title["id"],
-            units.c.unit_kind == target["unit_kind"],
-            units.c.order_key <= target["order_key"],
-            units.c.is_extra.is_(False),
-        )
-        .order_by(units.c.order_key, units.c.id)
-        .limit(101),
+        s.unit_statement(title["id"], session["id"]).where(
+            units.c.unit_kind == target["unit_kind"], units.c.is_extra.is_(False)
+        ),
     )
-    if target["is_extra"] or len(result) > 100:
-        raise s.invalid("Choose a canonical range of at most 100 units.")
-    return result
+    target_order = (s.unit_order(target), target["id"])
+    selected = sorted(
+        (
+            unit
+            for unit in result
+            if (s.unit_order(unit), unit["id"]) <= target_order
+            and unit["state"] != "completed"
+            and s.within_known_total(title, unit)
+        ),
+        key=lambda unit: (s.unit_order(unit), unit["id"]),
+    )
+    if len(selected) > 100:
+        raise s.invalid("Choose a range containing at most 100 uncompleted canonical units.")
+    return selected
 
 
 def validate_unit_bound(title: s.Row, unit: s.Row) -> None:
-    total = s.expected_total(title, unit["unit_kind"])
-    if (
-        total is not None
-        and not unit["is_extra"]
-        and unit["source"] == "manual"
-        and unit["unit_key"].isdigit()
-        and int(unit["unit_key"]) > total
-    ):
-        raise s.invalid("Unit is outside the declared total.")
+    if not s.within_known_total(title, unit):
+        raise s.invalid("Unit is outside the declared canonical total.")
 
 
 async def log(
@@ -264,7 +279,9 @@ async def log(
         assert body.unit_id is not None
         unit = await visible_unit(db, title, body.unit_id)
         selected = (
-            await ordered_range(db, title, unit) if body.action == "complete_through" else [unit]
+            await ordered_range(db, title, session, unit)
+            if body.action == "complete_through"
+            else [unit]
         )
         if body.action == "skip_unit":
             action, target = "skip", "skipped"
@@ -316,10 +333,25 @@ async def progress_page(db: AsyncSession, session_id: UUID, query: PageQuery) ->
 
 async def history(db: AsyncSession, query: d.DateRange) -> Page[d.ActivityEvent]:
     stmt = (
-        select(*events.c, sessions.c.entry_id, units.c.display_label)
+        select(
+            *events.c,
+            sessions.c.entry_id,
+            units.c.display_label,
+            units.c.unit_kind,
+            projections.c.latest_event_id,
+            entries.c.archived_at,
+        )
         .join(sessions, sessions.c.id == events.c.session_id)
         .join(units, units.c.id == events.c.unit_id)
         .join(titles, titles.c.id == events.c.title_id)
+        .join(entries, entries.c.id == sessions.c.entry_id)
+        .outerjoin(
+            projections,
+            and_(
+                projections.c.session_id == events.c.session_id,
+                projections.c.unit_id == events.c.unit_id,
+            ),
+        )
         .where(titles.c.metadata_state != "fixture")
     )
     day = func.coalesce(events.c.occurred_on, func.date(events.c.occurred_at))
@@ -338,6 +370,11 @@ async def history(db: AsyncSession, query: d.DateRange) -> Page[d.ActivityEvent]
             title=await s.title_view(db, await s.title_row(db, row["title_id"])),
             action=row["action"],
             unit_label=row["display_label"],
+            unit_id=row["unit_id"],
+            unit_kind=row["unit_kind"],
+            undo_eligible=row["latest_event_id"] == row["id"]
+            and row["action"] != "undo"
+            and row["archived_at"] is None,
             occurred_at=row["occurred_at"],
             occurred_on=row["occurred_on"],
             time_precision=row["time_precision"],
@@ -378,8 +415,14 @@ async def dashboard(db: AsyncSession) -> d.Dashboard:
         )
         items.extend([await s.entry_view(db, row) for row in found])
     recent = await history(db, d.DateRange(limit=20))
+    completed_sessions = await db.scalar(
+        select(func.count())
+        .select_from(sessions.join(titles, titles.c.id == sessions.c.title_id))
+        .where(sessions.c.status == "completed", titles.c.metadata_state != "fixture")
+    )
     return d.Dashboard(
         **counts,
+        completed_sessions=completed_sessions or 0,
         watching=watching,
         reading=reading,
         continue_items=items,

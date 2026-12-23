@@ -219,3 +219,7 @@ Official sources:
 - https://github.com/hummingbird-me/kitsu-server/blob/the-future/app/resources/media_relationship_resource.rb
 - https://kitsu.app/terms (security verification prevented reading)
 - https://kitsu.io/terms (JavaScript shell only)
+
+### Phase 5 acceptance audit
+
+Kitsu remains PENDING and disabled. Its adapter, synthetic tests and candidate gates were retained. Live discovery and metadata/artwork import remain gated. The manual catalogue, library and progress acceptance suite is independent of provider approval. See the [completion report](../phase5-completion-report.md).
