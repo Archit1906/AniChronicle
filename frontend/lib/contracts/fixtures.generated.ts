@@ -21,12 +21,19 @@ export const fixtureData: FixtureData = {
     "items": [
       {
         "action": "complete",
+        "correction_eligible": false,
+        "effective": false,
         "entry_id": "00000000-0000-0000-0000-000000000014",
         "event_id": "00000000-0000-0000-0000-000000000028",
+        "local_date": null,
         "occurred_at": "2026-01-01T12:00:00Z",
         "occurred_on": null,
+        "operation_id": null,
+        "personal_note": null,
         "recorded_at": "2026-01-01T12:00:00Z",
         "session_id": "00000000-0000-0000-0000-00000000001e",
+        "session_number": null,
+        "session_revision": null,
         "time_precision": "instant",
         "title": {
           "aliases": [],
@@ -252,18 +259,26 @@ export const fixtureData: FixtureData = {
       }
     ],
     "dropped": 0,
+    "historical_completed_titles": 0,
     "on_hold": 0,
     "planned": 0,
     "reading": 0,
     "recent_activity": [
       {
         "action": "complete",
+        "correction_eligible": false,
+        "effective": false,
         "entry_id": "00000000-0000-0000-0000-000000000014",
         "event_id": "00000000-0000-0000-0000-000000000028",
+        "local_date": null,
         "occurred_at": "2026-01-01T12:00:00Z",
         "occurred_on": null,
+        "operation_id": null,
+        "personal_note": null,
         "recorded_at": "2026-01-01T12:00:00Z",
         "session_id": "00000000-0000-0000-0000-00000000001e",
+        "session_number": null,
+        "session_revision": null,
         "time_precision": "instant",
         "title": {
           "aliases": [],
@@ -448,21 +463,39 @@ export const fixtureData: FixtureData = {
     "has_more": false,
     "items": [
       {
+        "completed_at": null,
+        "completed_on": null,
+        "completion_event_id": null,
+        "completion_precision": null,
         "display_label": "12.5",
+        "edition": null,
         "is_extra": false,
         "order_key": 12500,
+        "personal_note": null,
+        "private": false,
+        "revision": 1,
         "runtime_seconds": null,
         "state": "completed",
+        "unit_class": "standard",
         "unit_id": "00000000-0000-0000-0000-00000000000a",
         "unit_key": "12.5",
         "unit_kind": "chapter"
       },
       {
+        "completed_at": null,
+        "completed_on": null,
+        "completion_event_id": null,
+        "completion_precision": null,
         "display_label": "13",
+        "edition": null,
         "is_extra": false,
         "order_key": 13000,
+        "personal_note": null,
+        "private": false,
+        "revision": 1,
         "runtime_seconds": null,
         "state": "unlogged",
+        "unit_class": "standard",
         "unit_id": "00000000-0000-0000-0000-00000000000b",
         "unit_key": "13",
         "unit_kind": "chapter"
@@ -471,6 +504,7 @@ export const fixtureData: FixtureData = {
     "next_cursor": null,
     "session": {
       "completed_at": null,
+      "completed_on": null,
       "entry_id": "00000000-0000-0000-0000-000000000014",
       "progress": {
         "completed_canonical": 7,
@@ -488,7 +522,9 @@ export const fixtureData: FixtureData = {
       "session_id": "00000000-0000-0000-0000-00000000001e",
       "session_number": 1,
       "started_at": null,
-      "status": "active"
+      "started_on": null,
+      "status": "active",
+      "volume_progress": null
     }
   }
 };

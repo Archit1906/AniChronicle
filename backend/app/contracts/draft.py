@@ -29,6 +29,9 @@ Status = Literal["planned", "active", "completed", "on_hold", "dropped"]
 Medium = Literal["anime", "reading"]
 ReadingType = Literal["manga", "manhwa", "manhua", "unclassified"]
 UnitKind = Literal["episode", "chapter", "volume"]
+UnitClass = Literal["standard", "prologue", "special", "bonus", "ova"]
+Edition = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+OrderKey = Annotated[int, Field(strict=True, ge=0, le=9000000000000)]
 ReleaseStatus = Literal["ongoing", "completed", "upcoming", "unknown"]
 Theme = Literal["system", "light", "dark"]
 
@@ -180,14 +183,31 @@ class Unit(Contract):
     is_extra: bool = False
     runtime_seconds: Annotated[int, Field(gt=0)] | None = None
     state: Literal["unlogged", "completed", "skipped"] = "unlogged"
+    unit_class: UnitClass = "standard"
+    edition: Edition | None = None
+    private: bool = False
+    revision: Revision = 1
+    completion_event_id: UUID | None = None
+    completed_at: UtcTimestamp | None = None
+    completed_on: date | None = None
+    completion_precision: Literal["instant", "date", "unknown"] | None = None
+    personal_note: Note | None = None
 
 
 class UnitCreate(RevisionCommand):
     unit_kind: UnitKind
     unit_key: Annotated[str, Field(min_length=1, max_length=200)]
     display_label: Label
-    order_key: int
+    order_key: OrderKey
     is_extra: bool = False
+    unit_class: UnitClass = "standard"
+    edition: Edition | None = None
+
+
+class UnitPatch(RevisionCommand):
+    display_label: Label
+    order_key: OrderKey
+    unit_class: UnitClass = "standard"
 
 
 class ProgressSummary(Contract):
@@ -287,6 +307,9 @@ class Session(Contract):
     revision: Revision
     started_at: UtcTimestamp | None = None
     completed_at: UtcTimestamp | None = None
+    started_on: date | None = None
+    completed_on: date | None = None
+    volume_progress: ProgressSummary | None = None
 
 
 class SessionStart(RevisionCommand):
@@ -306,10 +329,20 @@ class ProgressCommand(RevisionCommand):
         "complete_units",
         "complete_through",
         "complete_label",
+        "skip_units",
+        "clear_units",
+        "complete_range",
+        "clear_range",
+        "correct_event",
+        "undo_operation",
     ]
     unit_id: UUID | None = None
     unit_ids: list[UUID] | None = Field(default=None, min_length=1, max_length=100)
     event_id: UUID | None = None
+    from_unit_id: UUID | None = None
+    target_operation_id: UUID | None = None
+    personal_note: Note | None = None
+    historical_session: bool = False
     unit_kind: UnitKind | None = None
     unit_label: Label | None = None
     is_extra: bool = False
@@ -327,20 +360,31 @@ class ProgressCommand(RevisionCommand):
                 and self.unit_ids is None
                 and self.event_id is None
             )
-        elif self.action == "undo_event":
+        elif self.action in ("undo_event", "correct_event"):
             correct_target = (
                 self.event_id is not None and self.unit_id is None and self.unit_ids is None
             )
-        elif self.action == "complete_units":
+        elif self.action in ("complete_units", "skip_units", "clear_units"):
             correct_target = (
                 self.unit_ids is not None and self.unit_id is None and self.event_id is None
             )
             if self.unit_ids and len(set(self.unit_ids)) != len(self.unit_ids):
                 raise ValueError("Batch unit IDs must be unique")
+        elif self.action == "undo_operation":
+            correct_target = (
+                self.target_operation_id is not None
+                and self.unit_id is None
+                and self.unit_ids is None
+                and self.event_id is None
+            )
         else:
             correct_target = (
                 self.unit_id is not None and self.event_id is None and self.unit_ids is None
             )
+        if (self.from_unit_id is not None) != (
+            self.action in ("complete_range", "clear_range")
+        ) or (self.target_operation_id is not None) != (self.action == "undo_operation"):
+            raise ValueError("Progress action has an invalid range or operation")
         if not correct_target or (
             self.action != "complete_label"
             and (self.unit_kind is not None or self.unit_label is not None or self.is_extra)
@@ -370,6 +414,7 @@ class RangePreviewResult(Contract):
 class ProgressResult(OperationReceipt):
     session_id: UUID
     progress: ProgressSummary
+    volume_progress: ProgressSummary | None = None
 
 
 class SessionProgress(Page[Unit]):
@@ -386,6 +431,13 @@ class ActivityEvent(Contract):
     unit_id: UUID | None = None
     unit_kind: UnitKind | None = None
     undo_eligible: bool = False
+    correction_eligible: bool = False
+    effective: bool = False
+    operation_id: UUID | None = None
+    session_number: int | None = None
+    session_revision: Revision | None = None
+    personal_note: Note | None = None
+    local_date: date | None = None
     occurred_at: UtcTimestamp | None
     occurred_on: date | None
     time_precision: Literal["instant", "date", "unknown"]
@@ -397,6 +449,7 @@ class Dashboard(Contract):
     active: Count
     completed: Count
     completed_sessions: Count = 0
+    historical_completed_titles: Count = 0
     on_hold: Count
     dropped: Count
     watching: Count = 0
@@ -455,6 +508,14 @@ class DateRange(PageQuery):
         if self.from_date and self.to_date and self.to_date < self.from_date:
             raise ValueError("Invalid date range")
         return self
+
+
+class ActivityQuery(DateRange):
+    medium: Medium | None = None
+    title_id: UUID | None = None
+    session_id: UUID | None = None
+    action: Literal["complete", "skip", "clear", "correct", "undo"] | None = None
+    unknown_date: bool = False
 
 
 class Release(Contract):

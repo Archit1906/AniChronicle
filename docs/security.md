@@ -238,3 +238,7 @@ Verified Auth subject is the sole owner source. Gateway routes are fixed methods
 ### Phase 5 acceptance audit
 
 The existing authenticated owner scope, RLS and transaction-local identity are retained. Regression coverage includes owner-serialized concurrent writes, atomic rollback, duplicate operation retry and revision conflicts. The audit uses synthetic accounts and isolated local databases. External provider gates remain closed. See the [completion report](phase5-completion-report.md).
+
+## Phase 6A advanced tracking boundary
+
+Unit create and correction require verified ownership of an existing non-archived entry; patch additionally requires ownership of the specific private unit. Shared rows stay protected by RLS. Batch and operation undo validate unit/session references, revision and latest event eligibility before committing; any failure rolls back. The gateway allowlist adds only the operational unit-write and range-preview routes and bounded activity filters. The event ledger remains append-only to the runtime role.

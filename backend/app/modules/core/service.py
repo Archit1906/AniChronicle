@@ -34,6 +34,7 @@ from app.db.models import (
 from app.db.models import library_entries as entries
 from app.db.models import media_titles as titles
 from app.db.models import media_units as units
+from app.db.models import progress_events as events
 from app.db.models import sync_operations as operations
 from app.db.models import tracking_sessions as sessions
 from app.db.models import unit_progress as projections
@@ -425,16 +426,35 @@ def unit_view(row: Row) -> d.Unit:
         is_extra=row["is_extra"],
         runtime_seconds=row["runtime_seconds"],
         state=row.get("state") or "unlogged",
+        unit_class=row["unit_class"],
+        edition=row["edition"],
+        private=row["owner_user_id"] is not None,
+        revision=row["revision"],
+        completion_event_id=row.get("completion_event_id"),
+        completed_at=row.get("completed_at"),
+        completed_on=row.get("completed_on"),
+        completion_precision=row.get("completion_precision"),
+        personal_note=row.get("personal_note"),
     )
 
 
 def unit_statement(title_id: UUID, session_id: UUID | None):
+    completion = events.alias("completion")
     return (
-        select(*units.c, projections.c.state)
+        select(
+            *units.c,
+            projections.c.state,
+            projections.c.completion_event_id,
+            completion.c.occurred_at.label("completed_at"),
+            completion.c.occurred_on.label("completed_on"),
+            completion.c.time_precision.label("completion_precision"),
+            completion.c.personal_note,
+        )
         .outerjoin(
             projections,
             and_(projections.c.unit_id == units.c.id, projections.c.session_id == session_id),
         )
+        .outerjoin(completion, completion.c.id == projections.c.completion_event_id)
         .where(units.c.title_id == title_id)
     )
 
@@ -443,10 +463,14 @@ async def summary(
     db: AsyncSession, title: Row, session: Row | None, kind: d.UnitKind | None = None
 ) -> d.ProgressSummary:
     kind = kind or main_kind(title)
-    total = expected_total(title, kind)
     session_id = session["id"] if session else None
     stmt = unit_statement(title["id"], session_id).where(units.c.unit_kind == kind)
     data = await rows(db, stmt.order_by(units.c.order_key, units.c.id))
+    return summarize_units(title, kind, data)
+
+
+def summarize_units(title: Row, kind: d.UnitKind, data: list[Row]) -> d.ProgressSummary:
+    total = expected_total(title, kind)
     data.sort(key=lambda row: (unit_order(row), row["id"]))
     completed = [row for row in data if row["state"] == "completed" and not row["is_extra"]]
     canonical = len(completed)
@@ -502,6 +526,7 @@ async def entry_view(db: AsyncSession, row: Row) -> d.LibraryEntry:
 
 
 async def session_view(db: AsyncSession, row: Row) -> d.Session:
+    title = await title_row(db, row["title_id"])
     return d.Session(
         session_id=row["id"],
         entry_id=row["entry_id"],
@@ -510,7 +535,12 @@ async def session_view(db: AsyncSession, row: Row) -> d.Session:
         revision=row["revision"],
         started_at=row["started_at"],
         completed_at=row["completed_at"],
-        progress=await summary(db, await title_row(db, row["title_id"]), row),
+        started_on=row["started_on"],
+        completed_on=row["completed_on"],
+        progress=await summary(db, title, row),
+        volume_progress=await summary(db, title, row, "volume")
+        if title["medium"] == "reading"
+        else None,
     )
 
 

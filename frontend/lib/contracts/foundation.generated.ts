@@ -184,11 +184,29 @@ export interface paths {
         /** Title Units */
         get: operations["title_units_v1_catalog_titles__title_id__units_get"];
         put?: never;
-        post?: never;
+        /** Create Unit */
+        post: operations["create_unit_v1_catalog_titles__title_id__units_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/catalog/titles/{title_id}/units/{unit_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch Unit */
+        patch: operations["patch_unit_v1_catalog_titles__title_id__units__unit_id__patch"];
         trace?: never;
     };
     "/v1/dashboard": {
@@ -333,6 +351,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/sessions/{session_id}/progress/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Range */
+        post: operations["preview_range_v1_sessions__session_id__progress_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/version": {
         parameters: {
             query?: never;
@@ -362,6 +397,16 @@ export interface components {
              */
             action: "complete" | "skip" | "clear" | "correct" | "undo";
             /**
+             * Correction Eligible
+             * @default false
+             */
+            correction_eligible: boolean;
+            /**
+             * Effective
+             * @default false
+             */
+            effective: boolean;
+            /**
              * Entry Id
              * Format: uuid
              */
@@ -371,10 +416,16 @@ export interface components {
              * Format: uuid
              */
             event_id: string;
+            /** Local Date */
+            local_date: string | null;
             /** Occurred At */
             occurred_at: string | null;
             /** Occurred On */
             occurred_on: string | null;
+            /** Operation Id */
+            operation_id: string | null;
+            /** Personal Note */
+            personal_note: string | null;
             /**
              * Recorded At
              * Format: date-time
@@ -385,6 +436,10 @@ export interface components {
              * Format: uuid
              */
             session_id: string;
+            /** Session Number */
+            session_number: number | null;
+            /** Session Revision */
+            session_revision: number | null;
             /**
              * Time Precision
              * @enum {string}
@@ -617,6 +672,11 @@ export interface components {
             continue_items: components["schemas"]["LibraryEntry"][];
             /** Dropped */
             dropped: number;
+            /**
+             * Historical Completed Titles
+             * @default 0
+             */
+            historical_completed_titles: number;
             /** On Hold */
             on_hold: number;
             /** Planned */
@@ -964,11 +1024,18 @@ export interface components {
              * Action
              * @enum {string}
              */
-            action: "complete_unit" | "skip_unit" | "clear_unit" | "undo_event" | "complete_units" | "complete_through" | "complete_label";
+            action: "complete_unit" | "skip_unit" | "clear_unit" | "undo_event" | "complete_units" | "complete_through" | "complete_label" | "skip_units" | "clear_units" | "complete_range" | "clear_range" | "correct_event" | "undo_operation";
             /** Event Id */
             event_id?: string | null;
             /** Expected Revision */
             expected_revision: number;
+            /** From Unit Id */
+            from_unit_id?: string | null;
+            /**
+             * Historical Session
+             * @default false
+             */
+            historical_session?: boolean;
             /**
              * Is Extra
              * @default false
@@ -983,6 +1050,10 @@ export interface components {
              * Format: uuid
              */
             operation_id: string;
+            /** Personal Note */
+            personal_note?: string | null;
+            /** Target Operation Id */
+            target_operation_id?: string | null;
             /**
              * Time Precision
              * @default unknown
@@ -1018,6 +1089,7 @@ export interface components {
              * Format: uuid
              */
             session_id: string;
+            volume_progress: components["schemas"]["ProgressSummary"] | null;
         };
         /** ProgressSummary */
         ProgressSummary: {
@@ -1050,6 +1122,39 @@ export interface components {
              */
             unit_kind: "episode" | "chapter" | "volume";
         };
+        /** RangePreview */
+        RangePreview: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "complete" | "clear";
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * From Unit Id
+             * Format: uuid
+             */
+            from_unit_id: string;
+            /**
+             * To Unit Id
+             * Format: uuid
+             */
+            to_unit_id: string;
+        };
+        /** RangePreviewResult */
+        RangePreviewResult: {
+            /** Affected Unit Ids */
+            affected_unit_ids: string[];
+            progress_after: components["schemas"]["ProgressSummary"];
+            /** Revision */
+            revision: number;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+        };
         /** ReadyStatus */
         ReadyStatus: {
             /**
@@ -1072,6 +1177,8 @@ export interface components {
         Session: {
             /** Completed At */
             completed_at: string | null;
+            /** Completed On */
+            completed_on: string | null;
             /**
              * Entry Id
              * Format: uuid
@@ -1089,11 +1196,14 @@ export interface components {
             session_number: number;
             /** Started At */
             started_at: string | null;
+            /** Started On */
+            started_on: string | null;
             /**
              * Status
              * @enum {string}
              */
             status: "active" | "paused" | "completed" | "abandoned";
+            volume_progress: components["schemas"]["ProgressSummary"] | null;
         };
         /** SessionProgress */
         SessionProgress: {
@@ -1270,8 +1380,18 @@ export interface components {
         };
         /** Unit */
         Unit: {
+            /** Completed At */
+            completed_at: string | null;
+            /** Completed On */
+            completed_on: string | null;
+            /** Completion Event Id */
+            completion_event_id: string | null;
+            /** Completion Precision */
+            completion_precision: ("instant" | "date" | "unknown") | null;
             /** Display Label */
             display_label: string;
+            /** Edition */
+            edition: string | null;
             /**
              * Is Extra
              * @default false
@@ -1279,6 +1399,18 @@ export interface components {
             is_extra: boolean;
             /** Order Key */
             order_key: number;
+            /** Personal Note */
+            personal_note: string | null;
+            /**
+             * Private
+             * @default false
+             */
+            private: boolean;
+            /**
+             * Revision
+             * @default 1
+             */
+            revision: number;
             /** Runtime Seconds */
             runtime_seconds: number | null;
             /**
@@ -1287,6 +1419,12 @@ export interface components {
              * @enum {string}
              */
             state: "unlogged" | "completed" | "skipped";
+            /**
+             * Unit Class
+             * @default standard
+             * @enum {string}
+             */
+            unit_class: "standard" | "prologue" | "special" | "bonus" | "ova";
             /**
              * Unit Id
              * Format: uuid
@@ -1300,6 +1438,60 @@ export interface components {
              */
             unit_kind: "episode" | "chapter" | "volume";
         };
+        /** UnitCreate */
+        UnitCreate: {
+            /** Display Label */
+            display_label: string;
+            /** Edition */
+            edition?: string | null;
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Is Extra
+             * @default false
+             */
+            is_extra?: boolean;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Order Key */
+            order_key: number;
+            /**
+             * Unit Class
+             * @default standard
+             * @enum {string}
+             */
+            unit_class?: "standard" | "prologue" | "special" | "bonus" | "ova";
+            /** Unit Key */
+            unit_key: string;
+            /**
+             * Unit Kind
+             * @enum {string}
+             */
+            unit_kind: "episode" | "chapter" | "volume";
+        };
+        /** UnitPatch */
+        UnitPatch: {
+            /** Display Label */
+            display_label: string;
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Order Key */
+            order_key: number;
+            /**
+             * Unit Class
+             * @default standard
+             * @enum {string}
+             */
+            unit_class?: "standard" | "prologue" | "special" | "bonus" | "ova";
+        };
         /** VersionInfo */
         VersionInfo: {
             /**
@@ -1310,10 +1502,10 @@ export interface components {
             api: "v1";
             /**
              * Contract Version
-             * @default 1.3.0
+             * @default 1.4.0
              * @constant
              */
-            contract_version: "1.3.0";
+            contract_version: "1.4.0";
             /** Version */
             version: string;
         };
@@ -1396,10 +1588,15 @@ export interface operations {
     activity_v1_activity_get: {
         parameters: {
             query?: {
+                action?: ("complete" | "skip" | "clear" | "correct" | "undo") | null;
                 cursor?: string | null;
                 from_date?: string | null;
                 limit?: number;
+                medium?: ("anime" | "reading") | null;
+                session_id?: string | null;
+                title_id?: string | null;
                 to_date?: string | null;
+                unknown_date?: boolean;
             };
             header?: never;
             path?: never;
@@ -1421,12 +1618,19 @@ export interface operations {
                      *       "items": [
                      *         {
                      *           "action": "complete",
+                     *           "correction_eligible": false,
+                     *           "effective": false,
                      *           "entry_id": "00000000-0000-0000-0000-000000000014",
                      *           "event_id": "00000000-0000-0000-0000-000000000028",
+                     *           "local_date": null,
                      *           "occurred_at": "2026-01-01T12:00:00Z",
                      *           "occurred_on": null,
+                     *           "operation_id": null,
+                     *           "personal_note": null,
                      *           "recorded_at": "2026-01-01T12:00:00Z",
                      *           "session_id": "00000000-0000-0000-0000-00000000001e",
+                     *           "session_number": null,
+                     *           "session_revision": null,
                      *           "time_precision": "instant",
                      *           "title": {
                      *             "aliases": [],
@@ -3629,21 +3833,39 @@ export interface operations {
                      *       "has_more": false,
                      *       "items": [
                      *         {
+                     *           "completed_at": null,
+                     *           "completed_on": null,
+                     *           "completion_event_id": null,
+                     *           "completion_precision": null,
                      *           "display_label": "12.5",
+                     *           "edition": null,
                      *           "is_extra": false,
                      *           "order_key": 12500,
+                     *           "personal_note": null,
+                     *           "private": false,
+                     *           "revision": 1,
                      *           "runtime_seconds": null,
                      *           "state": "completed",
+                     *           "unit_class": "standard",
                      *           "unit_id": "00000000-0000-0000-0000-00000000000a",
                      *           "unit_key": "12.5",
                      *           "unit_kind": "chapter"
                      *         },
                      *         {
+                     *           "completed_at": null,
+                     *           "completed_on": null,
+                     *           "completion_event_id": null,
+                     *           "completion_precision": null,
                      *           "display_label": "13",
+                     *           "edition": null,
                      *           "is_extra": false,
                      *           "order_key": 13000,
+                     *           "personal_note": null,
+                     *           "private": false,
+                     *           "revision": 1,
                      *           "runtime_seconds": null,
                      *           "state": "unlogged",
+                     *           "unit_class": "standard",
                      *           "unit_id": "00000000-0000-0000-0000-00000000000b",
                      *           "unit_key": "13",
                      *           "unit_kind": "chapter"
@@ -3653,6 +3875,549 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["Page_Unit_"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    create_unit_v1_catalog_titles__title_id__units_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                title_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "display_label": "12.5",
+                 *       "edition": null,
+                 *       "expected_revision": 1,
+                 *       "is_extra": false,
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "order_key": 12500,
+                 *       "unit_class": "standard",
+                 *       "unit_key": "12.5",
+                 *       "unit_kind": "chapter"
+                 *     }
+                 */
+                "application/json": components["schemas"]["UnitCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "completed_at": null,
+                     *       "completed_on": null,
+                     *       "completion_event_id": null,
+                     *       "completion_precision": null,
+                     *       "display_label": "12.5",
+                     *       "edition": null,
+                     *       "is_extra": false,
+                     *       "order_key": 12500,
+                     *       "personal_note": null,
+                     *       "private": false,
+                     *       "revision": 1,
+                     *       "runtime_seconds": null,
+                     *       "state": "completed",
+                     *       "unit_class": "standard",
+                     *       "unit_id": "00000000-0000-0000-0000-00000000000a",
+                     *       "unit_key": "12.5",
+                     *       "unit_kind": "chapter"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Unit"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    patch_unit_v1_catalog_titles__title_id__units__unit_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                title_id: string;
+                unit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "display_label": "12.5",
+                 *       "expected_revision": 1,
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "order_key": 12500,
+                 *       "unit_class": "standard"
+                 *     }
+                 */
+                "application/json": components["schemas"]["UnitPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "completed_at": null,
+                     *       "completed_on": null,
+                     *       "completion_event_id": null,
+                     *       "completion_precision": null,
+                     *       "display_label": "12.5",
+                     *       "edition": null,
+                     *       "is_extra": false,
+                     *       "order_key": 12500,
+                     *       "personal_note": null,
+                     *       "private": false,
+                     *       "revision": 1,
+                     *       "runtime_seconds": null,
+                     *       "state": "completed",
+                     *       "unit_class": "standard",
+                     *       "unit_id": "00000000-0000-0000-0000-00000000000a",
+                     *       "unit_key": "12.5",
+                     *       "unit_kind": "chapter"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Unit"];
                 };
             };
             /** @description The request is malformed. */
@@ -3938,18 +4703,26 @@ export interface operations {
                      *         }
                      *       ],
                      *       "dropped": 0,
+                     *       "historical_completed_titles": 0,
                      *       "on_hold": 0,
                      *       "planned": 0,
                      *       "reading": 0,
                      *       "recent_activity": [
                      *         {
                      *           "action": "complete",
+                     *           "correction_eligible": false,
+                     *           "effective": false,
                      *           "entry_id": "00000000-0000-0000-0000-000000000014",
                      *           "event_id": "00000000-0000-0000-0000-000000000028",
+                     *           "local_date": null,
                      *           "occurred_at": "2026-01-01T12:00:00Z",
                      *           "occurred_on": null,
+                     *           "operation_id": null,
+                     *           "personal_note": null,
                      *           "recorded_at": "2026-01-01T12:00:00Z",
                      *           "session_id": "00000000-0000-0000-0000-00000000001e",
+                     *           "session_number": null,
+                     *           "session_revision": null,
                      *           "time_precision": "instant",
                      *           "title": {
                      *             "aliases": [],
@@ -5658,6 +6431,7 @@ export interface operations {
                      *       "items": [
                      *         {
                      *           "completed_at": null,
+                     *           "completed_on": null,
                      *           "entry_id": "00000000-0000-0000-0000-000000000014",
                      *           "progress": {
                      *             "completed_canonical": 7,
@@ -5675,7 +6449,9 @@ export interface operations {
                      *           "session_id": "00000000-0000-0000-0000-00000000001e",
                      *           "session_number": 1,
                      *           "started_at": null,
-                     *           "status": "active"
+                     *           "started_on": null,
+                     *           "status": "active",
+                     *           "volume_progress": null
                      *         }
                      *       ],
                      *       "next_cursor": null
@@ -5930,6 +6706,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "completed_at": null,
+                     *       "completed_on": null,
                      *       "entry_id": "00000000-0000-0000-0000-000000000014",
                      *       "progress": {
                      *         "completed_canonical": 7,
@@ -5947,7 +6724,9 @@ export interface operations {
                      *       "session_id": "00000000-0000-0000-0000-00000000001e",
                      *       "session_number": 1,
                      *       "started_at": null,
-                     *       "status": "active"
+                     *       "started_on": null,
+                     *       "status": "active",
+                     *       "volume_progress": null
                      *     }
                      */
                     "application/json": components["schemas"]["Session"];
@@ -6836,6 +7615,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "completed_at": null,
+                     *       "completed_on": null,
                      *       "entry_id": "00000000-0000-0000-0000-000000000014",
                      *       "progress": {
                      *         "completed_canonical": 7,
@@ -6853,7 +7633,9 @@ export interface operations {
                      *       "session_id": "00000000-0000-0000-0000-00000000001e",
                      *       "session_number": 1,
                      *       "started_at": null,
-                     *       "status": "active"
+                     *       "started_on": null,
+                     *       "status": "active",
+                     *       "volume_progress": null
                      *     }
                      */
                     "application/json": components["schemas"]["Session"];
@@ -7099,21 +7881,39 @@ export interface operations {
                      *       "has_more": false,
                      *       "items": [
                      *         {
+                     *           "completed_at": null,
+                     *           "completed_on": null,
+                     *           "completion_event_id": null,
+                     *           "completion_precision": null,
                      *           "display_label": "12.5",
+                     *           "edition": null,
                      *           "is_extra": false,
                      *           "order_key": 12500,
+                     *           "personal_note": null,
+                     *           "private": false,
+                     *           "revision": 1,
                      *           "runtime_seconds": null,
                      *           "state": "completed",
+                     *           "unit_class": "standard",
                      *           "unit_id": "00000000-0000-0000-0000-00000000000a",
                      *           "unit_key": "12.5",
                      *           "unit_kind": "chapter"
                      *         },
                      *         {
+                     *           "completed_at": null,
+                     *           "completed_on": null,
+                     *           "completion_event_id": null,
+                     *           "completion_precision": null,
                      *           "display_label": "13",
+                     *           "edition": null,
                      *           "is_extra": false,
                      *           "order_key": 13000,
+                     *           "personal_note": null,
+                     *           "private": false,
+                     *           "revision": 1,
                      *           "runtime_seconds": null,
                      *           "state": "unlogged",
+                     *           "unit_class": "standard",
                      *           "unit_id": "00000000-0000-0000-0000-00000000000b",
                      *           "unit_key": "13",
                      *           "unit_kind": "chapter"
@@ -7122,6 +7922,7 @@ export interface operations {
                      *       "next_cursor": null,
                      *       "session": {
                      *         "completed_at": null,
+                     *         "completed_on": null,
                      *         "entry_id": "00000000-0000-0000-0000-000000000014",
                      *         "progress": {
                      *           "completed_canonical": 7,
@@ -7139,7 +7940,9 @@ export interface operations {
                      *         "session_id": "00000000-0000-0000-0000-00000000001e",
                      *         "session_number": 1,
                      *         "started_at": null,
-                     *         "status": "active"
+                     *         "started_on": null,
+                     *         "status": "active",
+                     *         "volume_progress": null
                      *       }
                      *     }
                      */
@@ -7375,10 +8178,14 @@ export interface operations {
                  *       "action": "complete_unit",
                  *       "event_id": null,
                  *       "expected_revision": 1,
+                 *       "from_unit_id": null,
+                 *       "historical_session": false,
                  *       "is_extra": false,
                  *       "occurred_at": "2026-01-01T12:00:00Z",
                  *       "occurred_on": null,
                  *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "personal_note": null,
+                 *       "target_operation_id": null,
                  *       "time_precision": "instant",
                  *       "unit_id": "00000000-0000-0000-0000-00000000000a",
                  *       "unit_ids": null,
@@ -7415,10 +8222,280 @@ export interface operations {
                      *         "unit_kind": "chapter"
                      *       },
                      *       "revision": 2,
-                     *       "session_id": "00000000-0000-0000-0000-00000000001e"
+                     *       "session_id": "00000000-0000-0000-0000-00000000001e",
+                     *       "volume_progress": null
                      *     }
                      */
                     "application/json": components["schemas"]["ProgressResult"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    preview_range_v1_sessions__session_id__progress_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "action": "complete",
+                 *       "expected_revision": 1,
+                 *       "from_unit_id": "00000000-0000-0000-0000-00000000000a",
+                 *       "to_unit_id": "00000000-0000-0000-0000-00000000000b"
+                 *     }
+                 */
+                "application/json": components["schemas"]["RangePreview"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "affected_unit_ids": [
+                     *         "00000000-0000-0000-0000-00000000000a",
+                     *         "00000000-0000-0000-0000-00000000000b"
+                     *       ],
+                     *       "progress_after": {
+                     *         "completed_canonical": 7,
+                     *         "completed_extras": 1,
+                     *         "completion_suggested": false,
+                     *         "expected_total": null,
+                     *         "last_completed_label": "12.5",
+                     *         "metadata_mismatch": false,
+                     *         "percentage": null,
+                     *         "resume_unit": null,
+                     *         "skipped": 0,
+                     *         "unit_kind": "chapter"
+                     *       },
+                     *       "revision": 1,
+                     *       "session_id": "00000000-0000-0000-0000-00000000001e"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["RangePreviewResult"];
                 };
             };
             /** @description The request is malformed. */
@@ -7653,8 +8730,8 @@ export interface operations {
                     /**
                      * @example {
                      *       "api": "v1",
-                     *       "contract_version": "1.3.0",
-                     *       "version": "0.2.2"
+                     *       "contract_version": "1.4.0",
+                     *       "version": "0.3.0"
                      *     }
                      */
                     "application/json": components["schemas"]["VersionInfo"];

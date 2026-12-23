@@ -167,12 +167,15 @@ media_units = table(
     Column("order_key", BigInteger, nullable=False),
     Column("is_extra", Boolean, nullable=False, server_default=text("false")),
     Column("runtime_seconds", Integer),
+    Column("edition", String(80)),
+    Column("unit_class", String(12), nullable=False, server_default=text("'standard'")),
     Column("provider_unit_ref", Text),
     Column("source", Text),
     rev(),
     *stamps(),
     kind_check(),
     check("runtime_seconds > 0", "runtime"),
+    check("unit_class IN ('standard','prologue','special','bonus','ova')", "unit_class"),
     check("revision > 0", "revision"),
     unique("title_id", "id", name="uq_unit_title_id"),
 )
@@ -338,6 +341,18 @@ progress_events = table(
     Column("duration_kind", String(10)),
     uuid("reverses_event_id"),
     Column("correction_reason", Text),
+    Column("personal_note", Text),
+    uuid("previous_completion_event_id"),
+    fk(
+        ["user_id", "session_id", "unit_id", "previous_completion_event_id"],
+        [
+            "ani.progress_events.user_id",
+            "ani.progress_events.session_id",
+            "ani.progress_events.unit_id",
+            "ani.progress_events.id",
+        ],
+        "fk_event_previous_completion",
+    ),
     fk(
         ["user_id", "session_id", "title_id"],
         [

@@ -50,3 +50,7 @@ The normal release keeps both false. Existing manual titles and tracking remain 
 ## Phase 5 acceptance audit
 
 The workspace pins contract 1.3.0, with per-unit undo eligibility and completed session counts. For the local authenticated acceptance proof, use the disposable Auth/API stack and run the opt-in script described above. The [completion report](../docs/phase5-completion-report.md) documents its scope.
+
+## Phase 6A tracking and activity
+
+The title Progress tab provides a paginated checklist with private units, session selection, independent volume progress, batch controls, and historical dates/notes. The History tab and Activity page use real authenticated timeline queries. Run the opt-in `scripts/probe-phase6a.mjs` against the disposable Auth/API proof stack with fixture mode disabled. See the [Phase 6A report](../docs/phase6a-report.md).

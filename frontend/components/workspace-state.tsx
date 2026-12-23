@@ -11,6 +11,9 @@ import { applyTheme } from "./theme";
 import type { CatalogueCapabilities } from "../lib/status";
 
 type Schema = components["schemas"];
+export type ProgressFields = Omit<Schema["ProgressCommand"], "operation_id" | "expected_revision">;
+export type UnitFields = Omit<Schema["UnitCreate"], "operation_id" | "expected_revision">;
+export type UnitEditFields = Omit<Schema["UnitPatch"], "operation_id" | "expected_revision">;
 type ProfileFields = Omit<Schema["PreferencesPatch"], "operation_id" | "expected_revision">;
 type State = {
   catalogueCapabilities: CatalogueCapabilities;
@@ -26,6 +29,10 @@ type State = {
   remove: (id: string) => Promise<boolean>;
   next: (id: string) => void;
   log: (id: string, kind: UnitKind, label: string, date: string | null, mode: "single" | "range" | "correct", extra?: boolean, selectedUnitId?: string) => Promise<boolean>;
+  progressCommand: (entryId: string, sessionId: string, fields: ProgressFields, revision?: number) => Promise<boolean>;
+  createUnit: (entryId: string, fields: UnitFields, revision: number) => Promise<boolean>;
+  patchUnit: (entryId: string, unitId: string, fields: UnitEditFields, revision: number) => Promise<boolean>;
+  finishPass: (sessionId: string, revision: number) => Promise<boolean>;
   startPass: (id: string) => Promise<boolean>;
   saveProfile: (fields: ProfileFields) => Promise<boolean>;
   undo: (sessionId: string, eventId: string) => Promise<boolean>;
@@ -61,10 +68,9 @@ async function readPages<T>(read: (cursor: string | null) => Promise<Page<T>>) {
   return items;
 }
 async function loadData(signal: AbortSignal): Promise<PreviewData> {
-  const [titles, library, activity, dashboard] = await Promise.all([
+  const [titles, library, dashboard] = await Promise.all([
     readPages(cursor => coreApi.catalogue({ cursor, limit: 100 }, signal)),
     readPages(cursor => coreApi.library({ cursor, limit: 100 }, signal)),
-    readPages(cursor => coreApi.activity({ cursor, limit: 100 }, signal)),
     coreApi.dashboard(signal),
   ]);
   const entries: PreviewEntry[] = [];
@@ -74,7 +80,7 @@ async function loadData(signal: AbortSignal): Promise<PreviewData> {
     for (const session of rows.sort((a,b) => a.session_number-b.session_number)) {
       const units = await readPages(cursor => coreApi.progress(session.session_id, { cursor, limit: 100 }, signal));
       units.sort((a,b) => a.unit_kind.localeCompare(b.unit_kind) || a.order_key-b.order_key || a.unit_id.localeCompare(b.unit_id));
-      sessions.push({id: session.session_id, number: session.session_number, revision: session.revision, status: session.status, units});
+      sessions.push({id: session.session_id, number: session.session_number, revision: session.revision, status: session.status, units, details:session});
     }
     if (!sessions.length) {
       const units = await readPages(cursor => coreApi.units(entry.title.title_id, { cursor, limit: 100 }, signal));
@@ -83,7 +89,7 @@ async function loadData(signal: AbortSignal): Promise<PreviewData> {
     }
     entries.push({...entry, sessions, activeSession:sessions.length-1});
   }
-  return {titles, entries, activity, dashboard,
+  return {titles, entries, activity:dashboard.recent_activity, dashboard,
     aliases: Object.fromEntries(titles.map(t=>[t.title_id,t.aliases])),
     formats: Object.fromEntries(titles.map(t=>[t.title_id,t.format ?? "unknown"])),
   };
@@ -262,6 +268,38 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
     const unit=getEntry(id)?.progress?.resume_unit;
     if(unit) void log(id,unit.unit_kind,unit.display_label,new Date().toISOString(),"single",false,unit.unit_id);
   }
+  async function progressCommand(entryId:string, sessionId:string, fields:ProgressFields, expectedRevision?:number) {
+    const entry=getEntry(entryId);
+    const session=entry?.sessions.find(item=>item.id===sessionId);
+    if(!entry || !session) return false;
+    const revision=expectedRevision ?? session.revision ?? entry.revision;
+    const start={operation_id:uuid(),expected_revision:entry.revision,mode:"first_pass" as const};
+    const operation_id=uuid();
+    return mutate({key:commandKey("advanced-progress",[entryId,sessionId,revision,fields]),
+      operation:async()=>{
+        const actual=sessionId ? {session_id:sessionId,revision} : await coreApi.start(entryId,start);
+        await coreApi.log(actual.session_id,{...fields,operation_id,expected_revision:actual.revision});
+      },success:"Progress saved."});
+  }
+  async function createUnit(entryId:string,fields:UnitFields,revision:number){
+    const entry=getEntry(entryId);if(!entry)return false;
+    const body={...fields,expected_revision:revision};
+    const command={...body,operation_id:uuid()};
+    return mutate({key:commandKey("unit-create",[entryId,body]),
+      operation:async()=>{await coreApi.createUnit(entry.title.title_id,command);},success:"Private unit saved."});
+  }
+  async function patchUnit(entryId:string,unitId:string,fields:UnitEditFields,revision:number){
+    const entry=getEntry(entryId);if(!entry)return false;
+    const body={...fields,expected_revision:revision};
+    const command={...body,operation_id:uuid()};
+    return mutate({key:commandKey("unit-edit",[unitId,body]),
+      operation:async()=>{await coreApi.patchUnit(entry.title.title_id,unitId,command);},success:"Private unit updated."});
+  }
+  async function finishPass(sessionId:string,revision:number){
+    const command={operation_id:uuid(),expected_revision:revision};
+    return mutate({key:commandKey("session-complete",[sessionId,revision]),
+      operation:async()=>{await coreApi.complete(sessionId,command);},success:"Session completed."});
+  }
   async function startPass(id:string) {
     const entry=getEntry(id);
     if(!entry)return false;
@@ -282,7 +320,7 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
     const command={operation_id:uuid(),...fields};
     return mutate({key:commandKey("undo",[sessionId,fields]),operation:async()=>{await coreApi.log(sessionId,command);},success:"Correction saved."});
   }
-  return <Context.Provider value={{catalogueCapabilities,data,profile,scenario,pending,retry,add,addCandidate,editTitle,edit,remove,next,log,startPass,saveProfile,undo,notify:setMessage}}>
+  return <Context.Provider value={{catalogueCapabilities,data,profile,scenario,pending,retry,add,addCandidate,editTitle,edit,remove,next,log,progressCommand,createUnit,patchUnit,finishPass,startPass,saveProfile,undo,notify:setMessage}}>
     {children}
     {message && <div className="toast" role="status"><span>{message}</span>
       {retryAction && <button className="btn" disabled={pending} onClick={retryAction}>Retry request</button>}

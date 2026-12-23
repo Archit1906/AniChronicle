@@ -52,6 +52,7 @@ ENDPOINTS = (
     ep("GET", "/catalog/titles/{title_id}/units", "5/6A", Page[d.Unit], query=PageQuery),
     ep("POST", "/catalog/titles/{title_id}/units", "6A", d.Unit, d.UnitCreate, success_status=201),
     ep("POST", "/catalog/titles/{title_id}/refresh", "6B", d.TitleDetail, RevisionCommand),
+    ep("PATCH", "/catalog/titles/{title_id}/units/{unit_id}", "6A", d.Unit, d.UnitPatch),
     ep("GET", "/library", "5", Page[d.LibraryEntry], query=d.LibraryQuery),
     ep("POST", "/library", "5", d.LibraryResult, d.LibraryAdd, success_status=201),
     ep("GET", "/library/{entry_id}", "5", d.LibraryEntry),
@@ -71,7 +72,7 @@ ENDPOINTS = (
     ep("POST", "/sessions/{session_id}/complete", "5", d.Session, RevisionCommand),
     ep("POST", "/sessions/{session_id}/resume", "6A", d.Session, d.ResumeCommand),
     ep("GET", "/dashboard", "5", d.Dashboard),
-    ep("GET", "/activity", "5", Page[d.ActivityEvent], query=d.DateRange),
+    ep("GET", "/activity", "5/6A", Page[d.ActivityEvent], query=d.ActivityQuery),
     ep("GET", "/collections", "6B", Page[d.Collection], query=PageQuery),
     ep("POST", "/collections", "6B", d.Collection, d.NamedCreate, success_status=201),
     ep("GET", "/collections/{id}", "6B", d.Collection),
@@ -145,6 +146,7 @@ def examples() -> tuple[dict[Model, BaseModel], dict[str, BaseModel]]:
     add(d.CandidateQuery, query="Synthetic Garden", media_type="anime")
     add(d.LibraryQuery, status="active", sort="updated_at")
     add(d.DateRange, from_date="2026-01-01", to_date="2026-01-31")
+    add(d.ActivityQuery, medium="reading", action="complete")
     add(RetryableCommand, **operation)
     add(RevisionCommand, **revision)
     receipt = add(OperationReceipt, **operation, outcome="applied", revision=2)
@@ -237,6 +239,7 @@ def examples() -> tuple[dict[Model, BaseModel], dict[str, BaseModel]]:
         display_label="12.5",
         order_key=12500,
     )
+    add(d.UnitPatch, **revision, display_label="12.5", order_key=12500)
     unit_page = page(d.Unit, unit, next_unit)
     summary = add(
         d.ProgressSummary,

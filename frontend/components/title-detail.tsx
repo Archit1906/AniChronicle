@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useWorkspace, PreviewBoundary } from "./workspace-state";
-import { ActivityRows, QuickLog } from "./dashboard";
+import { QuickLog } from "./dashboard";
+import AdvancedTracking, {displayOccurrence} from "./advanced-tracking";
+import ActivityTimeline from "./activity-timeline";
 import { ManualDialog } from "./discover";
 import {
   ButtonLink,
@@ -327,14 +329,13 @@ function EntryEditor({
   );
 }
 export default function TitleDetail({ id }: { id: string }) {
-  const { data, add, edit, remove, startPass, pending } = useWorkspace();
+  const { data, add, edit, remove, startPass, pending, profile } = useWorkspace();
   const [tab, setTab] = useState("overview");
   const [metadataEditor,setMetadataEditor]=useState(false);
   const [editor, setEditor] = useState(false);
   const [entryEditor, setEntryEditor] = useState(false);
   const [newPass, setNewPass] = useState(false);
   const [removeConfirm, setRemoveConfirm] = useState(false);
-  const [unitKind, setUnitKind] = useState<UnitKind | null>(null);
   const [notes, setNotes] = useState<string | null>(null);
   const [notesRevision, setNotesRevision] = useState<number | null>(null);
   const title = data?.titles.find((item) => item.title_id === id);
@@ -352,8 +353,6 @@ export default function TitleDetail({ id }: { id: string }) {
         </EmptyState>
       </>
     );
-  const kind = unitKind ?? mainKind(title);
-  const progress = entry && progressFor(entry, kind);
   return (
     <PreviewBoundary>
       <Link
@@ -484,96 +483,17 @@ export default function TitleDetail({ id }: { id: string }) {
           ) : tab === "progress" ? (
             <>
               <h2>Progress</h2>
-              {entry ? (
-                <>
-                  {title.medium === "reading" && (
-                    <StatusTabs
-                      options={[
-                        ["chapter", "Chapters"],
-                        ["volume", "Volumes"],
-                      ]}
-                      value={kind}
-                      onChange={(value) => setUnitKind(value as UnitKind)}
-                    />
-                  )}
-                  <ProgressDisplay progress={progress} />
-                  <div className="actions">
-                    <button
-                      className="btn primary"
-                      onClick={() => setEditor(true)}
-                    >
-                      Edit progress
-                    </button>
-                  </div>
-                  <div className="unit-checklist">
-                    {currentSession(entry).units.filter(
-                      (item) => item.unit_kind === kind,
-                    ).length ? (
-                      currentSession(entry)
-                        .units.filter((item) => item.unit_kind === kind)
-                        .map((item) => (
-                          <div key={item.unit_id} className="unit-row">
-                            <span>
-                              {kind[0].toUpperCase() + kind.slice(1)}{" "}
-                              {item.display_label}
-                              {item.is_extra ? " · Extra" : ""}
-                            </span>
-                            <span
-                              className={
-                                item.state === "completed"
-                                  ? "status completed"
-                                  : "muted"
-                              }
-                            >
-                              {item.state === "completed"
-                                ? "✓ Completed"
-                                : item.state === "skipped"
-                                  ? "Skipped"
-                                  : "Unlogged"}
-                            </span>
-                          </div>
-                        ))
-                    ) : (
-                      <p>
-                        No unit catalogue yet. Enter an explicit unit label in
-                        the progress editor.
-                      </p>
-                    )}
-                  </div>
-                </>
-              ) : (
-                <p>Add this title first.</p>
-              )}
+              {entry ? <AdvancedTracking entry={entry}/> : <p>Add this title first.</p>}
             </>
           ) : tab === "history" ? (
             <>
               <h2>History</h2>
-              {entry && entry.sessions.length > 1 && (
-                <div>
-                  {entry.sessions.map((session) => (
-                    <div key={session.id} className="unit-row">
-                      <span>Pass {session.number}</span>
-                      <span>
-                        {
-                          session.units.filter(
-                            (item) => item.state === "completed",
-                          ).length
-                        }{" "}
-                        units completed
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {data?.activity.some((event) => event.title.title_id === id) ? (
-                <ActivityRows
-                  events={data.activity.filter(
-                    (event) => event.title.title_id === id,
-                  )}
-                />
-              ) : (
-                <p>No recorded activity.</p>
-              )}
+              {entry && entry.sessions.filter(item=>item.id).map(session => <div key={session.id} className="unit-row">
+                <div><strong>Pass {session.number}</strong><p className="meta">{session.status} · Started {displayOccurrence(session.details?.started_at?"instant":session.details?.started_on?"date":"unknown",session.details?.started_at,session.details?.started_on,profile?.time_zone??"UTC")}</p>
+                {session.status==="completed"&&<p className="meta">Completed {displayOccurrence(session.details?.completed_at?"instant":session.details?.completed_on?"date":"unknown",session.details?.completed_at,session.details?.completed_on,profile?.time_zone??"UTC")}</p>}</div>
+                <div><ProgressDisplay progress={session.details?.progress}/>{session.details?.volume_progress&&<ProgressDisplay progress={session.details.volume_progress}/>}</div>
+              </div>)}
+              <ActivityTimeline titleId={id}/>
             </>
           ) : (
             <>

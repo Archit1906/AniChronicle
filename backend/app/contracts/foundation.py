@@ -17,7 +17,7 @@ class ReadyStatus(Contract):
 class VersionInfo(Contract):
     version: str
     api: Literal["v1"] = "v1"
-    contract_version: Literal["1.3.0"] = "1.3.0"
+    contract_version: Literal["1.4.0"] = "1.4.0"
 
 
 class Capabilities(Contract):
@@ -71,10 +71,12 @@ FOUNDATION_PATHS = frozenset(
         "/v1/catalog/manual",
         "/v1/catalog/manual/{title_id}",
         "/v1/catalog/titles/{title_id}/units",
+        "/v1/catalog/titles/{title_id}/units/{unit_id}",
         "/v1/library",
         "/v1/library/{entry_id}",
         "/v1/library/{entry_id}/sessions",
         "/v1/sessions/{session_id}/progress",
+        "/v1/sessions/{session_id}/progress/preview",
         "/v1/sessions/{session_id}/complete",
         "/v1/dashboard",
         "/v1/activity",

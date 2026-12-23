@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { displayOccurrence, HistoricalDateFields, useHistoricalDate } from "./advanced-tracking";
 import { BookOpen, Monitor, Check, Bookmark, ArrowRight } from "lucide-react";
 import { useWorkspace, PreviewBoundary } from "./workspace-state";
 import {
@@ -63,9 +64,26 @@ function Continue({ entry }: { entry: PreviewEntry }) {
     </article>
   );
 }
-export function ActivityRows({ events }: { events: Activity[] }) {
-  const { undo, pending, profile } = useWorkspace();
+function EventCorrection({event,onClose}:{event:Activity;onClose:()=>void}){
+  const {progressCommand,pending}=useWorkspace();
+  const date=useHistoricalDate({time_precision:event.time_precision,occurred_at:event.occurred_at,occurred_on:event.occurred_on,personal_note:event.personal_note});
+  const [review,setReview]=useState<ReturnType<typeof date.fields>>(null);
+  const [error,setError]=useState("");
+  return <Dialog title="Correct historical date" onClose={onClose}>
+    <p>{event.title.display_title} · {event.unit_kind} {event.unit_label}</p>
+    <form onSubmit={async e=>{e.preventDefault();if(!review){const fields=date.fields();if(!fields){setError("Enter a valid date or timestamp.");return;}setReview(fields);return;}
+      if(await progressCommand(event.entry_id,event.session_id,{action:"correct_event",event_id:event.event_id,...review},event.session_revision??undefined))onClose();}}>
+      <HistoricalDateFields state={date} disabled={!!review||pending}/>
+      {error&&<p role="alert">{error}</p>}{review&&<div className="notice">Record the revised date and note while retaining the earlier event.</div>}
+      <div className="actions"><button type="button" className="btn" onClick={review?()=>setReview(null):onClose}>{review?"Review again":"Cancel"}</button><button type="submit" className="btn primary" disabled={pending}>{review?"Confirm date correction":"Review date correction"}</button></div>
+    </form>
+  </Dialog>;
+}
+export function ActivityRows({ events, detailed=false }: { events: Activity[];detailed?:boolean }) {
+  const { undo, pending, profile, progressCommand } = useWorkspace();
   const [confirmation, setConfirmation] = useState<Activity | null>(null);
+  const [correction,setCorrection]=useState<Activity|null>(null);
+  const [reverseBatch,setReverseBatch]=useState<Activity|null>(null);
   const formatter = new Intl.DateTimeFormat("en-CA", { timeZone: profile?.time_zone ?? "UTC", year:"numeric", month:"2-digit", day:"2-digit" });
   const localDate = (instant: string) => {
     const parts = Object.fromEntries(formatter.formatToParts(new Date(instant)).map(part => [part.type,part.value]));
@@ -86,12 +104,23 @@ export function ActivityRows({ events }: { events: Activity[] }) {
                 {event.action === "complete" ? "Completed" : event.action === "clear" || event.action === "correct" ? "Corrected" : event.action === "undo" ? "Undone" : event.action}
                 {" · "}{event.unit_kind && event.unit_kind+" "}{event.unit_label}
               </div>
-              {event.time_precision === "unknown" && <div className="meta">Recorded {localDate(event.recorded_at)}</div>}
+              {detailed&&<p className="meta">Pass {event.session_number??"unknown"} · {displayOccurrence(event.time_precision,event.occurred_at,event.occurred_on,profile?.time_zone??"UTC")} · {event.effective?"Effective":"Historical"}</p>}
+              {event.personal_note&&detailed&&<p className="meta">{event.personal_note}</p>}
+              {(event.time_precision === "unknown"||detailed) && <div className="meta">Recorded {detailed?displayOccurrence("instant",event.recorded_at,null,profile?.time_zone??"UTC"):localDate(event.recorded_at)}</div>}
             </div>
-            {event.undo_eligible && <button type="button" className="btn" disabled={pending} onClick={()=>setConfirmation(event)}>Undo event</button>}
+            <div className="actions">
+              {event.undo_eligible && <button type="button" className="btn" disabled={pending} onClick={()=>setConfirmation(event)}>Undo event</button>}
+              {detailed&&event.correction_eligible&&<button type="button" className="btn" disabled={pending} onClick={()=>setCorrection(event)}>Correct date</button>}
+              {detailed&&event.undo_eligible&&event.operation_id&&<button type="button" className="btn" disabled={pending} onClick={()=>setReverseBatch(event)}>Reverse operation</button>}
+            </div>
           </div>
         ))}
       </div>
+      {correction&&<EventCorrection event={correction} onClose={()=>setCorrection(null)}/>}
+      {reverseBatch&&<Dialog title="Reverse entire operation?" onClose={()=>setReverseBatch(null)}>
+        <p>Reverse every event in this operation together. If any unit has a newer change, the operation will be rejected without changing history.</p>
+        <div className="actions"><button className="btn" onClick={()=>setReverseBatch(null)}>Cancel</button><button className="btn primary" disabled={pending} onClick={async()=>{if(await progressCommand(reverseBatch.entry_id,reverseBatch.session_id,{action:"undo_operation",target_operation_id:reverseBatch.operation_id},reverseBatch.session_revision??undefined))setReverseBatch(null);}}>Confirm operation reversal</button></div>
+      </Dialog>}
       {confirmation && <Dialog title="Undo progress event?" onClose={()=>setConfirmation(null)}>
         <p>Undo the logged change for {confirmation.title.display_title} · {confirmation.unit_kind} {confirmation.unit_label}. The original history will be retained.</p>
         <div className="actions">
@@ -169,7 +198,7 @@ export default function Dashboard() {
                   <div>
                     {label}
                     <strong>{value}</strong>
-                    {label === "Completed titles" && <span className="meta">{data.dashboard?.completed_sessions ?? 0} completed sessions</span>}
+                    {label === "Completed titles" && <span className="meta">{data.dashboard?.historical_completed_titles ?? 0} ever completed · {data.dashboard?.completed_sessions ?? 0} completed sessions</span>}
                   </div>
                   <Icon className="stat-icon" size={22} />
                 </Link>

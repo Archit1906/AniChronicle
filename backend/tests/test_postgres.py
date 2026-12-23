@@ -51,7 +51,7 @@ def reject(db, sql, params):
 
 
 def test_schema_and_scope(db):
-    assert db.scalar(text("SELECT ani.schema_revision()")) == "0005_core_release"
+    assert db.scalar(text("SELECT ani.schema_revision()")) == "0006_advanced_tracking"
     assert db.scalar(text("SELECT count(*) FROM ani.profiles")) == 1
     assert db.scalar(text("SELECT count(*) FROM ani.library_entries")) == 1
     assert (

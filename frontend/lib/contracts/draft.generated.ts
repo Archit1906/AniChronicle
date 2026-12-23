@@ -88,26 +88,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/catalog/titles/{title_id}/units": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Draft POST /v1/catalog/titles/{title_id}/units
-         * @description Draft only. No operational route is implemented.
-         */
-        post: operations["post_v1_catalog_titles_title_id_units"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/collections": {
         parameters: {
             query?: never;
@@ -556,26 +536,6 @@ export interface paths {
         patch: operations["patch_v1_reminders_id"];
         trace?: never;
     };
-    "/v1/sessions/{session_id}/progress/preview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Draft POST /v1/sessions/{session_id}/progress/preview
-         * @description Draft only. No operational route is implemented.
-         */
-        post: operations["post_v1_sessions_session_id_progress_preview"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/sessions/{session_id}/resume": {
         parameters: {
             query?: never;
@@ -716,12 +676,19 @@ export interface components {
          * ActivityEvent
          * @example {
          *       "action": "complete",
+         *       "correction_eligible": false,
+         *       "effective": false,
          *       "entry_id": "00000000-0000-0000-0000-000000000014",
          *       "event_id": "00000000-0000-0000-0000-000000000028",
+         *       "local_date": null,
          *       "occurred_at": "2026-01-01T12:00:00Z",
          *       "occurred_on": null,
+         *       "operation_id": null,
+         *       "personal_note": null,
          *       "recorded_at": "2026-01-01T12:00:00Z",
          *       "session_id": "00000000-0000-0000-0000-00000000001e",
+         *       "session_number": null,
+         *       "session_revision": null,
          *       "time_precision": "instant",
          *       "title": {
          *         "aliases": [],
@@ -757,6 +724,16 @@ export interface components {
              */
             action: "complete" | "skip" | "clear" | "correct" | "undo";
             /**
+             * Correction Eligible
+             * @default false
+             */
+            correction_eligible?: boolean;
+            /**
+             * Effective
+             * @default false
+             */
+            effective?: boolean;
+            /**
              * Entry Id
              * Format: uuid
              */
@@ -766,10 +743,25 @@ export interface components {
              * Format: uuid
              */
             event_id: string;
+            /**
+             * Local Date
+             * @default null
+             */
+            local_date?: string | null;
             /** Occurred At */
             occurred_at: string | null;
             /** Occurred On */
             occurred_on: string | null;
+            /**
+             * Operation Id
+             * @default null
+             */
+            operation_id?: string | null;
+            /**
+             * Personal Note
+             * @default null
+             */
+            personal_note?: string | null;
             /**
              * Recorded At
              * Format: date-time
@@ -780,6 +772,16 @@ export interface components {
              * Format: uuid
              */
             session_id: string;
+            /**
+             * Session Number
+             * @default null
+             */
+            session_number?: number | null;
+            /**
+             * Session Revision
+             * @default null
+             */
+            session_revision?: number | null;
             /**
              * Time Precision
              * @enum {string}
@@ -803,6 +805,67 @@ export interface components {
             unit_kind?: ("episode" | "chapter" | "volume") | null;
             /** Unit Label */
             unit_label: string;
+        };
+        /**
+         * ActivityQuery
+         * @example {
+         *       "action": "complete",
+         *       "cursor": null,
+         *       "from_date": null,
+         *       "limit": 20,
+         *       "medium": "reading",
+         *       "session_id": null,
+         *       "title_id": null,
+         *       "to_date": null,
+         *       "unknown_date": false
+         *     }
+         */
+        ActivityQuery: {
+            /**
+             * Action
+             * @default null
+             */
+            action?: ("complete" | "skip" | "clear" | "correct" | "undo") | null;
+            /**
+             * Cursor
+             * @default null
+             */
+            cursor?: string | null;
+            /**
+             * From Date
+             * @default null
+             */
+            from_date?: string | null;
+            /**
+             * Limit
+             * @default 20
+             */
+            limit?: number;
+            /**
+             * Medium
+             * @default null
+             */
+            medium?: ("anime" | "reading") | null;
+            /**
+             * Session Id
+             * @default null
+             */
+            session_id?: string | null;
+            /**
+             * Title Id
+             * @default null
+             */
+            title_id?: string | null;
+            /**
+             * To Date
+             * @default null
+             */
+            to_date?: string | null;
+            /**
+             * Unknown Date
+             * @default false
+             */
+            unknown_date?: boolean;
         };
         /**
          * AiConsent
@@ -1259,18 +1322,26 @@ export interface components {
          *         }
          *       ],
          *       "dropped": 0,
+         *       "historical_completed_titles": 0,
          *       "on_hold": 0,
          *       "planned": 0,
          *       "reading": 0,
          *       "recent_activity": [
          *         {
          *           "action": "complete",
+         *           "correction_eligible": false,
+         *           "effective": false,
          *           "entry_id": "00000000-0000-0000-0000-000000000014",
          *           "event_id": "00000000-0000-0000-0000-000000000028",
+         *           "local_date": null,
          *           "occurred_at": "2026-01-01T12:00:00Z",
          *           "occurred_on": null,
+         *           "operation_id": null,
+         *           "personal_note": null,
          *           "recorded_at": "2026-01-01T12:00:00Z",
          *           "session_id": "00000000-0000-0000-0000-00000000001e",
+         *           "session_number": null,
+         *           "session_revision": null,
          *           "time_precision": "instant",
          *           "title": {
          *             "aliases": [],
@@ -1316,6 +1387,11 @@ export interface components {
             continue_items: components["schemas"]["LibraryEntry"][];
             /** Dropped */
             dropped: number;
+            /**
+             * Historical Completed Titles
+             * @default 0
+             */
+            historical_completed_titles?: number;
             /** On Hold */
             on_hold: number;
             /** Planned */
@@ -2309,12 +2385,19 @@ export interface components {
          *       "items": [
          *         {
          *           "action": "complete",
+         *           "correction_eligible": false,
+         *           "effective": false,
          *           "entry_id": "00000000-0000-0000-0000-000000000014",
          *           "event_id": "00000000-0000-0000-0000-000000000028",
+         *           "local_date": null,
          *           "occurred_at": "2026-01-01T12:00:00Z",
          *           "occurred_on": null,
+         *           "operation_id": null,
+         *           "personal_note": null,
          *           "recorded_at": "2026-01-01T12:00:00Z",
          *           "session_id": "00000000-0000-0000-0000-00000000001e",
+         *           "session_number": null,
+         *           "session_revision": null,
          *           "time_precision": "instant",
          *           "title": {
          *             "aliases": [],
@@ -2609,6 +2692,7 @@ export interface components {
          *       "items": [
          *         {
          *           "completed_at": null,
+         *           "completed_on": null,
          *           "entry_id": "00000000-0000-0000-0000-000000000014",
          *           "progress": {
          *             "completed_canonical": 7,
@@ -2626,7 +2710,9 @@ export interface components {
          *           "session_id": "00000000-0000-0000-0000-00000000001e",
          *           "session_number": 1,
          *           "started_at": null,
-         *           "status": "active"
+         *           "started_on": null,
+         *           "status": "active",
+         *           "volume_progress": null
          *         }
          *       ],
          *       "next_cursor": null
@@ -2823,21 +2909,39 @@ export interface components {
          *       "has_more": false,
          *       "items": [
          *         {
+         *           "completed_at": null,
+         *           "completed_on": null,
+         *           "completion_event_id": null,
+         *           "completion_precision": null,
          *           "display_label": "12.5",
+         *           "edition": null,
          *           "is_extra": false,
          *           "order_key": 12500,
+         *           "personal_note": null,
+         *           "private": false,
+         *           "revision": 1,
          *           "runtime_seconds": null,
          *           "state": "completed",
+         *           "unit_class": "standard",
          *           "unit_id": "00000000-0000-0000-0000-00000000000a",
          *           "unit_key": "12.5",
          *           "unit_kind": "chapter"
          *         },
          *         {
+         *           "completed_at": null,
+         *           "completed_on": null,
+         *           "completion_event_id": null,
+         *           "completion_precision": null,
          *           "display_label": "13",
+         *           "edition": null,
          *           "is_extra": false,
          *           "order_key": 13000,
+         *           "personal_note": null,
+         *           "private": false,
+         *           "revision": 1,
          *           "runtime_seconds": null,
          *           "state": "unlogged",
+         *           "unit_class": "standard",
          *           "unit_id": "00000000-0000-0000-0000-00000000000b",
          *           "unit_key": "13",
          *           "unit_kind": "chapter"
@@ -2997,10 +3101,14 @@ export interface components {
          *       "action": "complete_unit",
          *       "event_id": null,
          *       "expected_revision": 1,
+         *       "from_unit_id": null,
+         *       "historical_session": false,
          *       "is_extra": false,
          *       "occurred_at": "2026-01-01T12:00:00Z",
          *       "occurred_on": null,
          *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "personal_note": null,
+         *       "target_operation_id": null,
          *       "time_precision": "instant",
          *       "unit_id": "00000000-0000-0000-0000-00000000000a",
          *       "unit_ids": null,
@@ -3013,7 +3121,7 @@ export interface components {
              * Action
              * @enum {string}
              */
-            action: "complete_unit" | "skip_unit" | "clear_unit" | "undo_event" | "complete_units" | "complete_through" | "complete_label";
+            action: "complete_unit" | "skip_unit" | "clear_unit" | "undo_event" | "complete_units" | "complete_through" | "complete_label" | "skip_units" | "clear_units" | "complete_range" | "clear_range" | "correct_event" | "undo_operation";
             /**
              * Event Id
              * @default null
@@ -3021,6 +3129,16 @@ export interface components {
             event_id?: string | null;
             /** Expected Revision */
             expected_revision: number;
+            /**
+             * From Unit Id
+             * @default null
+             */
+            from_unit_id?: string | null;
+            /**
+             * Historical Session
+             * @default false
+             */
+            historical_session?: boolean;
             /**
              * Is Extra
              * @default false
@@ -3041,6 +3159,16 @@ export interface components {
              * Format: uuid
              */
             operation_id: string;
+            /**
+             * Personal Note
+             * @default null
+             */
+            personal_note?: string | null;
+            /**
+             * Target Operation Id
+             * @default null
+             */
+            target_operation_id?: string | null;
             /**
              * Time Precision
              * @default unknown
@@ -3086,7 +3214,8 @@ export interface components {
          *         "unit_kind": "chapter"
          *       },
          *       "revision": 2,
-         *       "session_id": "00000000-0000-0000-0000-00000000001e"
+         *       "session_id": "00000000-0000-0000-0000-00000000001e",
+         *       "volume_progress": null
          *     }
          */
         ProgressResult: {
@@ -3108,6 +3237,8 @@ export interface components {
              * Format: uuid
              */
             session_id: string;
+            /** @default null */
+            volume_progress?: components["schemas"]["ProgressSummary"] | null;
         };
         /**
          * ProgressSummary
@@ -3542,6 +3673,7 @@ export interface components {
          * Session
          * @example {
          *       "completed_at": null,
+         *       "completed_on": null,
          *       "entry_id": "00000000-0000-0000-0000-000000000014",
          *       "progress": {
          *         "completed_canonical": 7,
@@ -3559,7 +3691,9 @@ export interface components {
          *       "session_id": "00000000-0000-0000-0000-00000000001e",
          *       "session_number": 1,
          *       "started_at": null,
-         *       "status": "active"
+         *       "started_on": null,
+         *       "status": "active",
+         *       "volume_progress": null
          *     }
          */
         Session: {
@@ -3568,6 +3702,11 @@ export interface components {
              * @default null
              */
             completed_at?: string | null;
+            /**
+             * Completed On
+             * @default null
+             */
+            completed_on?: string | null;
             /**
              * Entry Id
              * Format: uuid
@@ -3589,10 +3728,17 @@ export interface components {
              */
             started_at?: string | null;
             /**
+             * Started On
+             * @default null
+             */
+            started_on?: string | null;
+            /**
              * Status
              * @enum {string}
              */
             status: "active" | "paused" | "completed" | "abandoned";
+            /** @default null */
+            volume_progress?: components["schemas"]["ProgressSummary"] | null;
         };
         /**
          * SessionProgress
@@ -3600,21 +3746,39 @@ export interface components {
          *       "has_more": false,
          *       "items": [
          *         {
+         *           "completed_at": null,
+         *           "completed_on": null,
+         *           "completion_event_id": null,
+         *           "completion_precision": null,
          *           "display_label": "12.5",
+         *           "edition": null,
          *           "is_extra": false,
          *           "order_key": 12500,
+         *           "personal_note": null,
+         *           "private": false,
+         *           "revision": 1,
          *           "runtime_seconds": null,
          *           "state": "completed",
+         *           "unit_class": "standard",
          *           "unit_id": "00000000-0000-0000-0000-00000000000a",
          *           "unit_key": "12.5",
          *           "unit_kind": "chapter"
          *         },
          *         {
+         *           "completed_at": null,
+         *           "completed_on": null,
+         *           "completion_event_id": null,
+         *           "completion_precision": null,
          *           "display_label": "13",
+         *           "edition": null,
          *           "is_extra": false,
          *           "order_key": 13000,
+         *           "personal_note": null,
+         *           "private": false,
+         *           "revision": 1,
          *           "runtime_seconds": null,
          *           "state": "unlogged",
+         *           "unit_class": "standard",
          *           "unit_id": "00000000-0000-0000-0000-00000000000b",
          *           "unit_key": "13",
          *           "unit_kind": "chapter"
@@ -3623,6 +3787,7 @@ export interface components {
          *       "next_cursor": null,
          *       "session": {
          *         "completed_at": null,
+         *         "completed_on": null,
          *         "entry_id": "00000000-0000-0000-0000-000000000014",
          *         "progress": {
          *           "completed_canonical": 7,
@@ -3640,7 +3805,9 @@ export interface components {
          *         "session_id": "00000000-0000-0000-0000-00000000001e",
          *         "session_number": 1,
          *         "started_at": null,
-         *         "status": "active"
+         *         "started_on": null,
+         *         "status": "active",
+         *         "volume_progress": null
          *       }
          *     }
          */
@@ -3718,10 +3885,14 @@ export interface components {
          *             "action": "complete_unit",
          *             "event_id": null,
          *             "expected_revision": 1,
+         *             "from_unit_id": null,
+         *             "historical_session": false,
          *             "is_extra": false,
          *             "occurred_at": "2026-01-01T12:00:00Z",
          *             "occurred_on": null,
          *             "operation_id": "00000000-0000-0000-0000-000000000064",
+         *             "personal_note": null,
+         *             "target_operation_id": null,
          *             "time_precision": "instant",
          *             "unit_id": "00000000-0000-0000-0000-00000000000a",
          *             "unit_ids": null,
@@ -4141,19 +4312,53 @@ export interface components {
         /**
          * Unit
          * @example {
+         *       "completed_at": null,
+         *       "completed_on": null,
+         *       "completion_event_id": null,
+         *       "completion_precision": null,
          *       "display_label": "12.5",
+         *       "edition": null,
          *       "is_extra": false,
          *       "order_key": 12500,
+         *       "personal_note": null,
+         *       "private": false,
+         *       "revision": 1,
          *       "runtime_seconds": null,
          *       "state": "completed",
+         *       "unit_class": "standard",
          *       "unit_id": "00000000-0000-0000-0000-00000000000a",
          *       "unit_key": "12.5",
          *       "unit_kind": "chapter"
          *     }
          */
         Unit: {
+            /**
+             * Completed At
+             * @default null
+             */
+            completed_at?: string | null;
+            /**
+             * Completed On
+             * @default null
+             */
+            completed_on?: string | null;
+            /**
+             * Completion Event Id
+             * @default null
+             */
+            completion_event_id?: string | null;
+            /**
+             * Completion Precision
+             * @default null
+             */
+            completion_precision?: ("instant" | "date" | "unknown") | null;
             /** Display Label */
             display_label: string;
+            /**
+             * Edition
+             * @default null
+             */
+            edition?: string | null;
             /**
              * Is Extra
              * @default false
@@ -4161,6 +4366,21 @@ export interface components {
             is_extra?: boolean;
             /** Order Key */
             order_key: number;
+            /**
+             * Personal Note
+             * @default null
+             */
+            personal_note?: string | null;
+            /**
+             * Private
+             * @default false
+             */
+            private?: boolean;
+            /**
+             * Revision
+             * @default 1
+             */
+            revision?: number;
             /**
              * Runtime Seconds
              * @default null
@@ -4172,6 +4392,12 @@ export interface components {
              * @enum {string}
              */
             state?: "unlogged" | "completed" | "skipped";
+            /**
+             * Unit Class
+             * @default standard
+             * @enum {string}
+             */
+            unit_class?: "standard" | "prologue" | "special" | "bonus" | "ova";
             /**
              * Unit Id
              * Format: uuid
@@ -4189,10 +4415,12 @@ export interface components {
          * UnitCreate
          * @example {
          *       "display_label": "12.5",
+         *       "edition": null,
          *       "expected_revision": 1,
          *       "is_extra": false,
          *       "operation_id": "00000000-0000-0000-0000-000000000064",
          *       "order_key": 12500,
+         *       "unit_class": "standard",
          *       "unit_key": "12.5",
          *       "unit_kind": "chapter"
          *     }
@@ -4200,6 +4428,11 @@ export interface components {
         UnitCreate: {
             /** Display Label */
             display_label: string;
+            /**
+             * Edition
+             * @default null
+             */
+            edition?: string | null;
             /** Expected Revision */
             expected_revision: number;
             /**
@@ -4214,6 +4447,12 @@ export interface components {
             operation_id: string;
             /** Order Key */
             order_key: number;
+            /**
+             * Unit Class
+             * @default standard
+             * @enum {string}
+             */
+            unit_class?: "standard" | "prologue" | "special" | "bonus" | "ova";
             /** Unit Key */
             unit_key: string;
             /**
@@ -4221,6 +4460,35 @@ export interface components {
              * @enum {string}
              */
             unit_kind: "episode" | "chapter" | "volume";
+        };
+        /**
+         * UnitPatch
+         * @example {
+         *       "display_label": "12.5",
+         *       "expected_revision": 1,
+         *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "order_key": 12500,
+         *       "unit_class": "standard"
+         *     }
+         */
+        UnitPatch: {
+            /** Display Label */
+            display_label: string;
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Order Key */
+            order_key: number;
+            /**
+             * Unit Class
+             * @default standard
+             * @enum {string}
+             */
+            unit_class?: "standard" | "prologue" | "special" | "bonus" | "ova";
         };
     };
     responses: never;
@@ -5081,216 +5349,6 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["TitleDetail"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    post_v1_catalog_titles_title_id_units: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                title_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "display_label": "12.5",
-                 *       "expected_revision": 1,
-                 *       "is_extra": false,
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
-                 *       "order_key": 12500,
-                 *       "unit_key": "12.5",
-                 *       "unit_kind": "chapter"
-                 *     }
-                 */
-                "application/json": components["schemas"]["UnitCreate"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "display_label": "12.5",
-                     *       "is_extra": false,
-                     *       "order_key": 12500,
-                     *       "runtime_seconds": null,
-                     *       "state": "completed",
-                     *       "unit_id": "00000000-0000-0000-0000-00000000000a",
-                     *       "unit_key": "12.5",
-                     *       "unit_kind": "chapter"
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Unit"];
                 };
             };
             /** @description Sign in to continue. */
@@ -11219,223 +11277,6 @@ export interface operations {
             };
         };
     };
-    post_v1_sessions_session_id_progress_preview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                session_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "action": "complete",
-                 *       "expected_revision": 1,
-                 *       "from_unit_id": "00000000-0000-0000-0000-00000000000a",
-                 *       "to_unit_id": "00000000-0000-0000-0000-00000000000b"
-                 *     }
-                 */
-                "application/json": components["schemas"]["RangePreview"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "affected_unit_ids": [
-                     *         "00000000-0000-0000-0000-00000000000a",
-                     *         "00000000-0000-0000-0000-00000000000b"
-                     *       ],
-                     *       "progress_after": {
-                     *         "completed_canonical": 7,
-                     *         "completed_extras": 1,
-                     *         "completion_suggested": false,
-                     *         "expected_total": null,
-                     *         "last_completed_label": "12.5",
-                     *         "metadata_mismatch": false,
-                     *         "percentage": null,
-                     *         "resume_unit": null,
-                     *         "skipped": 0,
-                     *         "unit_kind": "chapter"
-                     *       },
-                     *       "revision": 1,
-                     *       "session_id": "00000000-0000-0000-0000-00000000001e"
-                     *     }
-                     */
-                    "application/json": components["schemas"]["RangePreviewResult"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
     post_v1_sessions_session_id_resume: {
         parameters: {
             query?: never;
@@ -11467,6 +11308,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "completed_at": null,
+                     *       "completed_on": null,
                      *       "entry_id": "00000000-0000-0000-0000-000000000014",
                      *       "progress": {
                      *         "completed_canonical": 7,
@@ -11484,7 +11326,9 @@ export interface operations {
                      *       "session_id": "00000000-0000-0000-0000-00000000001e",
                      *       "session_number": 1,
                      *       "started_at": null,
-                     *       "status": "active"
+                     *       "started_on": null,
+                     *       "status": "active",
+                     *       "volume_progress": null
                      *     }
                      */
                     "application/json": components["schemas"]["Session"];
@@ -11673,10 +11517,14 @@ export interface operations {
                  *             "action": "complete_unit",
                  *             "event_id": null,
                  *             "expected_revision": 1,
+                 *             "from_unit_id": null,
+                 *             "historical_session": false,
                  *             "is_extra": false,
                  *             "occurred_at": "2026-01-01T12:00:00Z",
                  *             "occurred_on": null,
                  *             "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *             "personal_note": null,
+                 *             "target_operation_id": null,
                  *             "time_precision": "instant",
                  *             "unit_id": "00000000-0000-0000-0000-00000000000a",
                  *             "unit_ids": null,

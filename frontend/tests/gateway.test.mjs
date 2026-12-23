@@ -111,3 +111,19 @@ test("candidate query forwarding accepts only bounded search parameters", () => 
     assert.equal(gatewayRequestAllowed(new Request(root+invalid), config), false);
   }
 });
+
+test("advanced unit, range and activity requests use the bounded authenticated allowlist", () => {
+  const title = ["catalog","titles",subject,"units"];
+  const preview = ["sessions",subject,"progress","preview"];
+  assert.equal(gatewayPath("POST",title),"/v1/"+title.join("/"));
+  assert.equal(gatewayPath("PATCH",[...title,subject]),"/v1/"+[...title,subject].join("/"));
+  assert.equal(gatewayPath("POST",preview),"/v1/"+preview.join("/"));
+  assert.equal(gatewayPath("GET",preview),null);
+  assert.equal(gatewayPath("DELETE",[...title,subject]),null);
+  const url = config.appOrigin+"/api/v1/activity";
+  assert.equal(gatewayRequestAllowed(new Request(url+"?medium=reading&title_id="+subject+"&action=complete&unknown_date=true"),config),true);
+  assert.equal(gatewayRequestAllowed(new Request(url+"?user_id="+subject),config),false);
+  assert.equal(gatewayRequestAllowed(new Request(url+"?action=complete&action=skip"),config),false);
+  const unsafe = config.appOrigin+"/api/v1/"+preview.join("/");
+  assert.equal(gatewayRequestAllowed(new Request(unsafe,{method:"POST"}),config),false);
+});

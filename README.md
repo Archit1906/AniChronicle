@@ -126,3 +126,7 @@ The existing manual tracker is available. See [Kitsu report](docs/phase5.2.1-kit
 ## Phase 5 acceptance audit
 
 The manual release uses API contract 1.3.0. Read the [Phase 5 completion report](docs/phase5-completion-report.md) for verified workflows and release gates. Existing databases at migration 0005 require no new migration.
+
+## Phase 6A advanced tracking
+
+Advanced tracking extends the manual release with unit checklists, explicit private unit and edition management, historical sessions, batch operations, date corrections and an authenticated filtered timeline. Backend 0.3.0 and contract 1.4.0 require migration `0006_advanced_tracking`. See the [Phase 6A report](docs/phase6a-report.md) and [tracking engine](docs/tracking-engine.md).

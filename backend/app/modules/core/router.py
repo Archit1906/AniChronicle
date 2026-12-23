@@ -13,6 +13,7 @@ from app.modules.auth.verification import User
 from app.modules.catalogue.providers.base import MetadataProvider
 from app.modules.catalogue.providers.models import MediaKind, SearchRequest, SourceIdentity
 
+from . import private_units as u
 from . import service as s
 from . import tracking as t
 from .candidate import candidate_view, get_candidate_provider
@@ -131,6 +132,34 @@ async def title_units(
             items=[s.unit_view(row) for row in found],
             next_cursor=cursor,
             has_more=cursor is not None,
+        )
+
+
+@router.post(
+    "/catalog/titles/{title_id}/units", response_model=d.Unit, status_code=201, responses=ERRORS
+)
+async def create_unit(user: User, title_id: UUID, body: d.UnitCreate) -> d.Unit:
+    async with s.account(user.subject, write=True) as db:
+        return await s.command(
+            db,
+            user.subject,
+            f"unit.create:{title_id}",
+            body,
+            d.Unit,
+            lambda: u.create(db, user.subject, title_id, body),
+        )
+
+
+@router.patch("/catalog/titles/{title_id}/units/{unit_id}", response_model=d.Unit, responses=ERRORS)
+async def patch_unit(user: User, title_id: UUID, unit_id: UUID, body: d.UnitPatch) -> d.Unit:
+    async with s.account(user.subject, write=True) as db:
+        return await s.command(
+            db,
+            user.subject,
+            f"unit.patch:{unit_id}",
+            body,
+            d.Unit,
+            lambda: u.patch(db, user.subject, title_id, unit_id, body),
         )
 
 
@@ -264,6 +293,14 @@ async def log(user: User, session_id: UUID, body: d.ProgressCommand) -> d.Progre
         )
 
 
+@router.post(
+    "/sessions/{session_id}/progress/preview", response_model=d.RangePreviewResult, responses=ERRORS
+)
+async def preview_range(user: User, session_id: UUID, body: d.RangePreview) -> d.RangePreviewResult:
+    async with s.account(user.subject) as db:
+        return await t.range_preview(db, session_id, body)
+
+
 @router.post("/sessions/{session_id}/complete", response_model=d.Session, responses=ERRORS)
 async def complete(user: User, session_id: UUID, body: RevisionCommand) -> d.Session:
     async with s.account(user.subject, write=True) as db:
@@ -284,6 +321,6 @@ async def dashboard(user: User) -> d.Dashboard:
 
 
 @router.get("/activity", response_model=Page[d.ActivityEvent], responses=ERRORS)
-async def activity(user: User, query: Annotated[d.DateRange, Query()]) -> Page[d.ActivityEvent]:
+async def activity(user: User, query: Annotated[d.ActivityQuery, Query()]) -> Page[d.ActivityEvent]:
     async with s.account(user.subject) as db:
         return await t.history(db, query)

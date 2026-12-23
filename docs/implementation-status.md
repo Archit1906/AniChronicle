@@ -220,3 +220,14 @@ The offline implementation is delivered. Live Kitsu remains PENDING and disabled
 ## Phase 5 completion audit
 
 The core manual-tracking acceptance audit adds five PostgreSQL regressions and corrects session lifecycle, unit identity, known-total mismatch, history/undo, dashboard session counts, repeatable requests, profile settings and revision reconciliation. Backend 0.2.2, contract 1.3.0 and schema 0005. Backend 141 tests and frontend 22 tests passed, with lint, type checks, contract checks and production build. The full local real-auth production browser proof passed, including lost-response retry, tracking and correction, stale revision review, sign-in persistence, independent browser progress and account isolation. See the [Phase 5 completion report](phase5-completion-report.md) for detailed acceptance and outstanding items. Kitsu and MAL remain disabled; Phase 6 has not started.
+
+## Phase 6A advanced tracking
+
+- [x] Phase 5 baseline verified before changes.
+- [x] Private unit and edition descriptors, identity-preserving corrections and explicit order.
+- [x] Additive tracking migration, private notes and prior-completion linkage.
+- [x] Real checklist, independent volume and historical session views, batch preview/commit, date correction, operation reversal and filtered timeline.
+- [x] Versioned API contract 1.4.0 and gateway bounds. Live Kitsu and MAL remain disabled.
+- [x] 145 backend tests, 23 frontend tests, lint, typing, contracts and production build passed locally. Real Auth Phase 6A and Phase 5 browser acceptance passed.
+
+See [Phase 6A report](phase6a-report.md) for acceptance evidence, screenshots and known limitations. Phase 6B remains gated on owner authorization.

@@ -101,3 +101,7 @@ See [Phase 5.2.1 report](phase5.2.1-kitsu-report.md).
 ## Phase 5 core acceptance audit
 
 Isolated PostgreSQL migrated and seeded successfully. Alembic model check, all 141 backend tests (including five new real PostgreSQL acceptance tests), Ruff, mypy, ESLint, TypeScript, 22 frontend tests, generated contracts and production build passed. The existing local Auth proof and detailed acceptance results are recorded in the [Phase 5 completion report](phase5-completion-report.md). Provider adapter tests remain synthetic.
+
+## Phase 6A verification
+
+Phase 5 baseline: 141 backend tests and 22 frontend tests. The additive migration was tested from seeded schema 0005 and on a clean Auth-linked database; Alembic model check passed. Final backend suite: 145 passed, including four new real PostgreSQL acceptance tests. Frontend: 23 passed, including a new gateway guard test. Ruff, mypy, ESLint, TypeScript, contract generation/check and Next production build passed. The existing full authenticated Phase 5 browser acceptance passed on the Phase 6A build. Phase 6A real Auth production browser proof passed, including a 390px mobile checklist, historic date correction, private units, ranges and session history. See the [Phase 6A report](phase6a-report.md) for screenshots and detailed evidence.

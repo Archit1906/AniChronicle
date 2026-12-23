@@ -171,3 +171,9 @@ confirmed data storage/retention rights and a reviewed canonical identity admiss
 that uses the existing unique external identifier and preserves current UUIDs. Client
 candidate fields must be verified from the approved provider before any persistence.
 No schema migration was required for this permission-gated release.
+
+## ADR-009 Phase 6A advanced tracking
+
+Private unit descriptions and explicit ordering extend the existing immutable identity. Edition-specific units remain extra units, so canonical progress cannot double-count an edition. Unit correction writes only owner-private rows and invalidates the owner's session revisions. The event ledger adds a previous-completion reference and private note. Date correction appends a same-state event, and reversal reinstates the original effective completion pointer. Batch range review uses the same selection logic as the commit; all changed units, projections and the operation receipt share the owner transaction.
+
+Activity filtering derives calendar dates from the account time zone for instants, preserves date-only values and keeps unknowns separate. Recording-time/UUID keyset cursors keep page boundaries stable across newly recorded events.

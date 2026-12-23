@@ -1583,3 +1583,20 @@ html[data-motion="reduce"] *::after {
   scroll-behavior: auto !important;
   translate: none !important;
 }
+
+/* Phase 6A tracker controls preserve the existing responsive theme. */
+.advanced-tracking, .activity-timeline { display: grid; gap: 16px; }
+.tracking-toolbar { flex-wrap: wrap; }
+.advanced-unit-row { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+.advanced-unit-row .actions { flex-wrap: wrap; }
+.unit-choice { display: flex; align-items: center; gap: 10px; min-width: 130px; }
+.unit-choice input { width: 20px; height: 20px; flex-shrink: 0; }
+.tracking-date-fields { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-block: 12px; }
+.activity-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 12px; }
+.activity-group { display: grid; gap: 8px; }
+.activity-group h3 { margin: 0; }
+@media (max-width: 640px) {
+  .advanced-unit-row { flex-direction: column; }
+  .advanced-unit-row .actions { width: 100%; }
+  .activity-filters { grid-template-columns: 1fr 1fr; }
+}

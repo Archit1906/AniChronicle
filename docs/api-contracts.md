@@ -294,3 +294,7 @@ The new snapshots are pinned to api-contract-v1.2.0 and backend version 0.2.1.
 ## Contract v1.3.0 - core acceptance audit
 
 ActivityEvent adds nullable unit_id and unit_kind and an undo_eligible flag derived from the current per-session unit projection. Dashboard adds completed_sessions to distinguish completed passes from library titles with completed status. These are additive response fields. Existing paths, mutation bodies, access gates and database schema are retained. Backend version 0.2.2 and generated frontend artifacts are pinned together.
+
+## Contract v1.4.0 - advanced tracking
+
+Private unit create/edit and range preview are operational. ProgressCommand adds explicit range, batch skip/clear, date correction, operation reversal, optional note and confirmed historical-session actions. Session, Unit and ActivityEvent add independent volume, edition, completion precision and event provenance fields. ActivityQuery adds filters and switches activity paging to an opaque recording-time/UUID cursor. Dashboard distinguishes currently completed library status, distinct historical completed titles and all completed sessions. See the [Phase 6A report](phase6a-report.md) for paths and revision semantics.

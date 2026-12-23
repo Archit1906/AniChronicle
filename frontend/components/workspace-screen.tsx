@@ -1,5 +1,6 @@
 "use client";
-import Dashboard, { ActivityRows } from "./dashboard";
+import Dashboard from "./dashboard";
+import ActivityTimeline from "./activity-timeline";
 import Discover from "./discover";
 import Library from "./library";
 import TitleDetail from "./title-detail";
@@ -20,9 +21,7 @@ function Supporting({ path }: { path: string }) {
     <>
       <PageHeading title={names[path] ?? "Workspace"} />
       <PreviewBoundary>
-        {path === "activity" && data?.activity.length ? (
-          <ActivityRows events={data.activity} />
-        ) : path === "activity" ? (<EmptyState title="No recorded activity">Log a unit to begin your history.</EmptyState>) : path === "collections" && data ? (
+        {path === "activity" ? <ActivityTimeline/> : path === "collections" && data ? (
           <>
             <p className="notice">
               Collection editing is a future

@@ -34,3 +34,7 @@ For hosted backup, use Supabase-supported logical export with a least-privilege 
 0005_core_release adds nullable archived_at to library entries and manual_genres (empty array default) to media titles. No previous rows or migrations are removed. The new revision was verified on an isolated upgraded database and an Auth-linked database. Back up the existing database and apply the migration using its configured migration role. Downgrade is intentionally disabled because it would discard Phase 5 metadata and archival state; restore from a verified backup if necessary.
 
 The Phase 5 acceptance audit (contract 1.3.0) makes no schema change. Migration 0005 remains the head. The audit used separate disposable PostgreSQL databases and verified rollback, concurrent revisions, stable IDs and archival restoration.
+
+## Phase 6A additive migration
+
+Revision `0006_advanced_tracking` adds nullable edition and event note/prior-completion link plus a standard-default unit class. The composite event FK is constrained to the same owner/session/unit. Existing rows are preserved and no destructive downgrade is supported. Upgrade a backed-up 0005 database using its migration role, then restart the application. The isolated upgrade and fresh Auth-linked installation passed Alembic model validation.

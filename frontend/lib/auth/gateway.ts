@@ -18,7 +18,9 @@ export function gatewayPath(method: string, segments: string[]): string | null {
   }
   if (segments.length === 3 && segments[0] === "catalog" && isUuid(segments[2]) &&
     ((segments[1] === "titles" && method === "GET") || (segments[1] === "manual" && method === "PATCH"))) return "/v1/" + path;
-  if (segments.length === 4 && segments[0] === "catalog" && segments[1] === "titles" && isUuid(segments[2]) && segments[3] === "units" && method === "GET") return "/v1/" + path;
+  if (segments.length === 4 && segments[0] === "catalog" && segments[1] === "titles" && isUuid(segments[2]) && segments[3] === "units" && ["GET","POST"].includes(method)) return "/v1/" + path;
+  if (segments.length === 5 && segments[0] === "catalog" && segments[1] === "titles" && isUuid(segments[2]) && segments[3] === "units" && isUuid(segments[4]) && method === "PATCH") return "/v1/" + path;
+  if (segments[0] === "sessions" && isUuid(segments[1]) && segments.length === 4 && segments[2] === "progress" && segments[3] === "preview" && method === "POST") return "/v1/" + path;
   if (segments[0] === "library" && isUuid(segments[1])) {
     if (segments.length === 2 && ["GET","PATCH","DELETE"].includes(method)) return "/v1/" + path;
     if (segments.length === 3 && segments[2] === "sessions" && ["GET","POST"].includes(method)) return "/v1/" + path;
@@ -37,7 +39,7 @@ export function gatewayRequestAllowed(request: Request, config: AuthConfig): boo
     if (path === "catalog/search") allowed = [...page,"query","medium","reading_type","sort"];
     else if (path === "catalog/candidates") allowed = ["query","media_type","offset","limit"];
     else if (path === "library") allowed = [...page,"query","medium","reading_type","status","genre","sort"];
-    else if (path === "activity") allowed = [...page,"from_date","to_date"];
+    else if (path === "activity") allowed = [...page,"from_date","to_date","medium","title_id","session_id","action","unknown_date"];
     else if (/(\/units|\/sessions|\/progress)$/.test(path)) allowed = page;
   } else if (request.method === "DELETE" && path.startsWith("library/")) allowed = ["operation_id","expected_revision","confirm"];
   if (url.search.length > 2048 || [...url.searchParams].some(([name,value]) => !allowed.includes(name) || value.length > 512 || url.searchParams.getAll(name).length !== 1)) return false;

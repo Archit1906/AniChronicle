@@ -12,7 +12,7 @@ export type MediaKind =
   | "manhua"
   | "unclassified";
 export type UnitKind = Unit["unit_kind"];
-export type LocalSession = { id: string; number: number; units: Unit[]; revision?:number; status?:components["schemas"]["Session"]["status"] };
+export type LocalSession = { id: string; number: number; units: Unit[]; revision?:number; status?:components["schemas"]["Session"]["status"]; details?: components["schemas"]["Session"] };
 export type PreviewEntry = Entry & {
   sessions: LocalSession[];
   activeSession: number;
@@ -36,7 +36,8 @@ export function kindLabel(title: Pick<Title, "medium" | "reading_type">): string
   const value = kind(title);
   return value[0].toUpperCase() + value.slice(1);
 }
-export function statusLabel(entry: Entry): string {
+export function statusLabel(entry: Entry & Partial<Pick<PreviewEntry, "sessions" | "activeSession">>): string {
+  if(entry.status==="active" && entry.sessions && (entry.sessions[entry.activeSession??0]?.number??0)>1) return entry.title.medium==="anime"?"Rewatching":"Rereading";
   return {
     active: entry.title.medium === "anime" ? "Watching" : "Reading",
     planned: entry.title.medium === "anime" ? "Plan to Watch" : "Plan to Read",

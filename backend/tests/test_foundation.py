@@ -10,7 +10,7 @@ from app.main import app
 def test_health_and_capabilities():
     with TestClient(app) as client:
         assert client.get("/health/live").json() == {"status": "live"}
-        assert client.get("/v1/version").json()["version"] == "0.2.2"
+        assert client.get("/v1/version").json()["version"] == "0.3.0"
         assert not any(client.get("/v1/capabilities").json().values())
         assert client.get("/v1/library").status_code == 401
 

@@ -33,7 +33,7 @@ from app.contracts.foundation import (
 )
 from app.main import VERSION, app
 
-BACKEND_REVISION = "refs/tags/api-contract-v1.3.0"
+BACKEND_REVISION = "refs/tags/api-contract-v1.4.0"
 BASE = Path(__file__).resolve().parents[1]
 OUTPUT = BASE / "contracts"
 
