@@ -130,3 +130,7 @@ The manual release uses API contract 1.3.0. Read the [Phase 5 completion report]
 ## Phase 6A advanced tracking
 
 Advanced tracking extends the manual release with unit checklists, explicit private unit and edition management, historical sessions, batch operations, date corrections and an authenticated filtered timeline. Backend 0.3.0 and contract 1.4.0 require migration `0006_advanced_tracking`. See the [Phase 6A report](docs/phase6a-report.md) and [tracking engine](docs/tracking-engine.md).
+
+## Phase 6B library organization
+
+Persistent favorites, private collections/tags, atomic library batches, manual franchise relationships, manual calendar entries and spoiler/content visibility are available in the local manual release. Backend 0.4.0 and API contract 1.5.0 require additive migration `0007_library_organization`. See the [Phase 6B report](docs/phase6b-report.md).

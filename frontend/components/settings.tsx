@@ -22,6 +22,7 @@ function PreferenceForm({ profile, onboarding }: { profile: AccountProfile; onbo
   );
   const [motion, setMotion] = useState<"system" | "reduce">(prefs?.reduced_motion === "reduce" ? "reduce" : "system");
   const [spoiler, setSpoiler] = useState(prefs?.spoiler_protection !== false);
+  const [mature,setMature]=useState<"show"|"hide_mature"|"known_general_only">(prefs?.mature_filter==="hide_mature"||prefs?.mature_filter==="known_general_only"?prefs.mature_filter:"show");
   const [media, setMedia] = useState<MediaType[]>(mediaTypes.filter(value =>
     Array.isArray(prefs?.preferred_media) && prefs.preferred_media.includes(value)
   ));
@@ -40,7 +41,7 @@ function PreferenceForm({ profile, onboarding }: { profile: AccountProfile; onbo
       setError("");
       if (await saveProfile({
         display_name: name, time_zone: zone, theme, title_language: language,
-        reduced_motion: motion, spoiler_protection: spoiler, preferred_media: media,
+        reduced_motion: motion, spoiler_protection: spoiler, mature_filter:mature, preferred_media: media,
         favorite_genres: favoriteGenres,
       }) && onboarding) router.push("/dashboard");
     }}>
@@ -51,6 +52,7 @@ function PreferenceForm({ profile, onboarding }: { profile: AccountProfile; onbo
       <div className="settings-row"><p>Reduced motion</p><SelectField label="Reduced motion" value={motion} onChange={v=>setMotion(v as typeof motion)} options={[["system","System"],["reduce","Reduce motion"]]}/></div>
       <div className="settings-row"><p>Title language</p><SelectField label="Title language" value={language} onChange={v=>setLanguage(v as typeof language)} options={[["default","Source default"],["english","English"],["japanese","Japanese"]]}/></div>
       <label className="settings-row">Spoiler protection<input type="checkbox" checked={spoiler} onChange={e=>setSpoiler(e.target.checked)}/></label>
+      <label className="field">Content visibility<select aria-label="Content visibility" value={mature} onChange={e=>setMature(e.target.value as typeof mature)}><option value="show">Show all ratings, including unknown</option><option value="hide_mature">Hide known mature content</option><option value="known_general_only">Show only known general content</option></select></label><p className="meta">An unknown content rating is not a general-content classification.</p>
       <fieldset className="field">
         <legend>Preferred media</legend>
         <div className="actions">{mediaTypes.map(value => <label key={value}><input type="checkbox" checked={media.includes(value)} onChange={event=>setMedia(previous=>event.target.checked?[...previous,value]:previous.filter(item=>item!==value))}/> {value[0].toUpperCase()+value.slice(1)}</label>)}</div>

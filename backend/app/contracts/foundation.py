@@ -17,7 +17,7 @@ class ReadyStatus(Contract):
 class VersionInfo(Contract):
     version: str
     api: Literal["v1"] = "v1"
-    contract_version: Literal["1.4.0"] = "1.4.0"
+    contract_version: Literal["1.5.0"] = "1.5.0"
 
 
 class Capabilities(Contract):
@@ -32,7 +32,11 @@ class Capabilities(Contract):
     analytics: Literal[False] = False
     offline_sync: Literal[False] = False
     myanimelist: Literal[False] = False
-    collections: Literal[False] = False
+    collections: bool = False
+    tags: bool = False
+    franchises: bool = False
+    manual_calendar: bool = False
+    metadata_refresh: Literal[False] = False
     recommendations: Literal[False] = False
     reminders: Literal[False] = False
     ai: Literal[False] = False
@@ -80,5 +84,20 @@ FOUNDATION_PATHS = frozenset(
         "/v1/sessions/{session_id}/complete",
         "/v1/dashboard",
         "/v1/activity",
+        "/v1/collections",
+        "/v1/collections/{collection_id}",
+        "/v1/collections/{collection_id}/items/{entry_id}",
+        "/v1/tags",
+        "/v1/tags/{tag_id}",
+        "/v1/library/{entry_id}/tags/{tag_id}",
+        "/v1/library/bulk",
+        "/v1/franchises",
+        "/v1/franchises/{franchise_id}",
+        "/v1/franchises/{franchise_id}/relations",
+        "/v1/franchises/{franchise_id}/relations/{relation_id}",
+        "/v1/franchises/{franchise_id}/titles/{title_id}",
+        "/v1/releases",
+        "/v1/releases/{release_id}",
+        "/v1/catalog/titles/{title_id}/refresh",
     }
 )

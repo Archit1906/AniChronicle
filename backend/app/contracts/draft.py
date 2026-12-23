@@ -47,6 +47,7 @@ class MediaData(Contract):
     synopsis: Note | None = None
     start_date: date | None = None
     end_date: date | None = None
+    content_rating: Literal["general", "mature"] | None = None
     format: (
         Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)] | None
     ) = None
@@ -136,6 +137,7 @@ class TitleSummary(MediaData):
     genres: list[ShortName] = Field(default_factory=list, max_length=50)
     aliases: list[Name] = Field(default_factory=list, max_length=100)
     revision: Revision
+    last_refreshed_at: UtcTimestamp | None = None
 
 
 class TitleDetail(TitleSummary):
@@ -166,6 +168,7 @@ class ManualPatch(RevisionCommand):
     volume_total: Count | None = None
     release_status: ReleaseStatus | None = None
     synopsis: Note | None = None
+    content_rating: Literal["general", "mature"] | None = None
     original_title: Name | None = None
     aliases: list[Name] | None = Field(default=None, max_length=100)
     genres: list[ShortName] | None = Field(default=None, max_length=50)
@@ -235,6 +238,7 @@ class LibraryEntry(Contract):
     status: Status
     rating: Rating | None
     favorite: bool = False
+    tag_ids: list[UUID] = Field(default_factory=list)
     private_notes: Note | None = None
     started_on: date | None = None
     finished_on: date | None = None
@@ -256,6 +260,9 @@ class LibraryQuery(PageQuery):
     reading_type: ReadingType | None = None
     query: Annotated[str, Field(max_length=120)] | None = None
     genre: ShortName | None = None
+    favorite: bool | None = None
+    tag_id: UUID | None = None
+    collection_id: UUID | None = None
     sort: Literal["title", "updated_at", "rating"] = "updated_at"
 
 
@@ -290,6 +297,7 @@ class PreferencesPatch(RevisionCommand):
     time_zone: Annotated[str, Field(min_length=1, max_length=80)] | None = None
     theme: Theme | None = None
     spoiler_protection: bool | None = None
+    mature_filter: Literal["show", "hide_mature", "known_general_only"] | None = None
     title_language: Literal["default", "english", "japanese"] | None = None
     reduced_motion: Literal["system", "reduce"] | None = None
     preferred_media: list[Literal["anime", "manga", "manhwa", "manhua"]] | None = Field(
@@ -466,37 +474,147 @@ class NamedPatch(RevisionCommand):
     name: ShortName
 
 
-class Collection(Contract):
+class CollectionCreate(NamedCreate):
+    description: Note | None = None
+
+
+class CollectionPatch(NamedPatch):
+    description: Note | None = None
+
+
+class CollectionSummary(Contract):
     collection_id: UUID
     name: ShortName
-    entry_ids: list[UUID] = Field(max_length=100)
+    description: Note | None = None
     entry_count: Count
     revision: Revision
+
+
+class Collection(CollectionSummary):
+    entry_ids: list[UUID]
 
 
 class Tag(Contract):
     tag_id: UUID
     name: ShortName
     revision: Revision
+    entry_count: Count = 0
+
+
+class MembershipCommand(RevisionCommand):
+    entry_revision: Revision
+
+
+class TagMembershipCommand(RevisionCommand):
+    tag_revision: Revision
+
+
+class BulkEntry(Contract):
+    entry_id: UUID
+    expected_revision: Revision
+
+
+class BulkLibraryCommand(RetryableCommand):
+    entries: list[BulkEntry] = Field(min_length=1, max_length=100)
+    action: Literal[
+        "status", "favorite", "add_collection", "remove_collection", "apply_tag", "remove_tag"
+    ]
+    status: Status | None = None
+    favorite: bool | None = None
+    target_id: UUID | None = None
+    target_revision: Revision | None = None
+
+    @model_validator(mode="after")
+    def validate_action(self):
+        if len({item.entry_id for item in self.entries}) != len(self.entries):
+            raise ValueError("Duplicate library entry reference")
+        if (self.status is not None) != (self.action == "status") or (
+            self.favorite is not None
+        ) != (self.action == "favorite"):
+            raise ValueError("Action and fields do not match")
+        membership = self.action not in ("status", "favorite")
+        if membership != (self.target_id is not None) or membership != (
+            self.target_revision is not None
+        ):
+            raise ValueError("Membership requires target identity and revision")
+        return self
+
+
+class BulkLibraryResult(Contract):
+    operation_id: UUID
+    affected: Count
+    unchanged: Count
+
+
+RelationType = Literal[
+    "previous_season",
+    "next_season",
+    "prequel",
+    "sequel",
+    "side_story",
+    "spin_off",
+    "special",
+    "movie",
+    "adaptation",
+    "alternative_version",
+    "related",
+]
 
 
 class RelationCreate(RevisionCommand):
+    from_title_id: UUID | None = None
     to_title_id: UUID
-    relation_type: Literal["prequel", "sequel", "adaptation", "side_story", "related"]
+    relation_type: RelationType
+
+
+class RelationPatch(RevisionCommand):
+    relation_type: RelationType
 
 
 class Relation(Contract):
+    relation_id: UUID | None = None
     from_title_id: UUID
     to_title_id: UUID
-    relation_type: Literal["prequel", "sequel", "adaptation", "side_story", "related"]
+    relation_type: RelationType
     verified: bool
+    provenance: str = "Manual relationship"
+
+
+class FranchiseCreate(NamedCreate):
+    title_id: UUID
+
+
+class FranchiseSummary(Contract):
+    franchise_id: UUID
+    name: Name
+    revision: Revision = 1
+    title_count: Count = 0
+    title_ids: list[UUID] = Field(default_factory=list)
+
+
+class FranchiseTracking(Contract):
+    title_id: UUID
+    status: Status
+    progress: ProgressSummary | None = None
+    volume_progress: ProgressSummary | None = None
 
 
 class Franchise(Contract):
     franchise_id: UUID
     name: Name
-    titles: list[TitleSummary] = Field(max_length=100)
-    relations: list[Relation] = Field(max_length=200)
+    revision: Revision = 1
+    titles: list[TitleSummary]
+    relations: list[Relation]
+    tracking: list[FranchiseTracking] = Field(default_factory=list)
+
+
+class MetadataRefreshResult(Contract):
+    status: Literal["provider_disabled", "manual_title"]
+    title_id: UUID
+    last_refreshed_at: UtcTimestamp | None = None
+    provenance: list[SourceReference] = Field(default_factory=list)
+    missing_fields: list[str]
+    metadata_mismatch: bool = False
 
 
 class DateRange(PageQuery):
@@ -518,13 +636,44 @@ class ActivityQuery(DateRange):
     unknown_date: bool = False
 
 
-class Release(Contract):
+class ReleaseQuery(DateRange):
+    medium: Medium | None = None
+    tracked_only: bool = False
+    include_unknown: bool = True
+    title_id: UUID | None = None
+
+
+class ReleaseSchedule(Contract):
+    unit_label: Label | None = None
+    release_at: UtcTimestamp | None = None
+    release_on: date | None = None
+    certainty: Literal["confirmed", "tentative", "unknown"] = "unknown"
+    release_state: Literal["scheduled", "cancelled", "rescheduled"] = "scheduled"
+
+    @model_validator(mode="after")
+    def validate_schedule(self):
+        count = int(self.release_at is not None) + int(self.release_on is not None)
+        if count != (0 if self.certainty == "unknown" else 1):
+            raise ValueError("Release date precision must match certainty")
+        return self
+
+
+class ReleaseCreate(ReleaseSchedule, RetryableCommand):
+    title_id: UUID
+
+
+class ReleasePatch(ReleaseSchedule, RevisionCommand):
+    pass
+
+
+class Release(ReleaseSchedule):
     release_id: UUID
     title: TitleSummary
-    unit_label: Label | None
-    release_at: UtcTimestamp | None
-    release_on: date | None
-    certainty: Literal["confirmed", "tentative", "unknown"]
+    revision: Revision = 1
+    local_date: date | None = None
+    previous_at: UtcTimestamp | None = None
+    previous_on: date | None = None
+    provenance: Literal["manual"] = "manual"
 
 
 class ReminderCreate(RetryableCommand):

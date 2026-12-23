@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { coreApi } from "../lib/api-client";
 import type { components } from "../lib/contracts/foundation.generated";
-import { communityRatingLabel, kindLabel, type MediaKind } from "../lib/workspace-model";
+import { communityRatingLabel, kindLabel, contentVisible, type MediaKind } from "../lib/workspace-model";
 import { Cover, Dialog, EmptyState, ErrorState, SectionHeading, Skeleton } from "./ui";
 import { useWorkspace } from "./workspace-state";
+import { SpoilerContent } from "./spoiler";
 
 type Candidate = components["schemas"]["CatalogueCandidate"];
 type Page = components["schemas"]["CandidatePage"];
@@ -39,7 +40,7 @@ function CandidateMetadata({ candidate }: { candidate: Candidate }) {
 }
 
 export function CandidateResults({ query, mediaType }: { query: string; mediaType: MediaKind | "" }) {
-  const { catalogueCapabilities, pending, addCandidate } = useWorkspace();
+  const { catalogueCapabilities, pending, addCandidate, profile } = useWorkspace();
   const [page, setPage] = useState<Page | null>(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -129,7 +130,7 @@ export function CandidateResults({ query, mediaType }: { query: string; mediaTyp
       )}
       {!!page?.items.length && (
         <div className="grid">
-          {page.items.map(candidate => (
+          {page.items.filter(candidate=>contentVisible(candidate,profile?.preferences?.mature_filter)).map(candidate => (
             <article className="poster-card" key={candidateKey(candidate)}>
               <Cover title={candidate} />
               <h3>{candidate.display_title}</h3>
@@ -152,7 +153,7 @@ export function CandidateResults({ query, mediaType }: { query: string; mediaTyp
           <CandidateMetadata candidate={detail} />
           {detailLoading && <p role="status">Loading title details…</p>}
           {detailError && <ErrorState title="Could not load details" message="The displayed search result remains available." retry={() => openDetail(detail)} />}
-          <p>{detail.synopsis ?? "Synopsis unavailable."}</p>
+          {detail.synopsis?<SpoilerContent label="synopsis"><p>{detail.synopsis}</p></SpoilerContent>:<p>Synopsis unavailable.</p>}
           {detail.aliases.length > 0 && <p>Alternative titles: {detail.aliases.join(", ")}</p>}
           {detail.format && <p>Format: {detail.format}</p>}
           <p>Release status: {detail.release_status}</p>

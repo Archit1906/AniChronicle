@@ -231,3 +231,15 @@ The core manual-tracking acceptance audit adds five PostgreSQL regressions and c
 - [x] 145 backend tests, 23 frontend tests, lint, typing, contracts and production build passed locally. Real Auth Phase 6A and Phase 5 browser acceptance passed.
 
 See [Phase 6A report](phase6a-report.md) for acceptance evidence, screenshots and known limitations. Phase 6B remains gated on owner authorization.
+
+## Phase 6B library organization, franchises and release tracking
+
+- [x] Verified Phase 6A baseline.
+- [x] Persistent favorite controls, mixed private collections, tags, filters and atomic reviewed library batches.
+- [x] Private manual franchise groups, relationship corrections, per-title progress and distinct known/unknown totals.
+- [x] Manual monthly/weekly release calendar with certainty, time-zone handling, reschedule and cancellation.
+- [x] Additive schema 0007, owner constraints/RLS, operation replay and revision guards.
+- [x] Spoiler and content visibility preferences, metadata availability/refresh gate.
+- [x] 150 backend and 25 frontend tests, lint/format/types/contracts, Alembic model check and production build passed. Phase 5, 6A and complete new 6B authenticated browser proofs passed.
+
+Read the [Phase 6B report](phase6b-report.md) for verification, screenshots and scope limitations. Kitsu/MAL remain disabled; Phase 6C requires owner authorization.

@@ -17,17 +17,19 @@ from app.modules.auth.profiles import router as profile_router
 from app.modules.auth.verification import BoundaryError
 from app.modules.catalogue.providers.base import ProviderError
 from app.modules.catalogue.providers.router import router as metadata_router
+from app.modules.core.organization_router import router as organization_router
 from app.modules.core.router import router as core_router
 from app.modules.core.service import RevisionConflict
 
-VERSION = "0.3.0"
-EXPECTED_SCHEMA = "0006_advanced_tracking"
+VERSION = "0.4.0"
+EXPECTED_SCHEMA = "0007_library_organization"
 app = FastAPI(title="AniChronicles", version=CONTRACT_VERSION)
 # Validate configured safety rules immediately during application import.
 settings()
 if settings().app_env in ("local", "test"):
     app.include_router(metadata_router)
 app.include_router(profile_router)
+app.include_router(organization_router)
 app.include_router(core_router)
 app.add_middleware(ProfileBodyLimit)
 LOGGER = logging.getLogger(__name__)
@@ -129,4 +131,8 @@ async def capabilities() -> Capabilities:
         manual_tracking=enabled,
         library=enabled,
         progress=enabled,
+        collections=enabled,
+        tags=enabled,
+        franchises=enabled,
+        manual_calendar=enabled,
     )

@@ -37,8 +37,8 @@ def test_foundation_response_shapes_and_capabilities():
     with TestClient(app) as client:
         assert LiveStatus.model_validate(client.get("/health/live").json()).status == "live"
         version = VersionInfo.model_validate(client.get("/v1/version").json())
-        assert version.version == "0.3.0" and version.api == "v1"
-        assert version.contract_version == "1.4.0"
+        assert version.version == "0.4.0" and version.api == "v1"
+        assert version.contract_version == "1.5.0"
         flags = Capabilities.model_validate(client.get("/v1/capabilities").json())
         assert flags.myanimelist is False
         assert flags.automatic_discovery is False
@@ -74,7 +74,7 @@ def test_standard_errors_correlation_and_redaction():
             )
         finally:
             app.dependency_overrides.pop(authenticated_user, None)
-        not_found = client.get("/v1/collections")
+        not_found = client.get("/v1/notifications")
         assert not_found.status_code == 404
         assert ErrorEnvelope.model_validate(not_found.json()).error.code == "NOT_FOUND"
 

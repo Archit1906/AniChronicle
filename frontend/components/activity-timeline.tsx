@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { coreApi } from "../lib/api-client";
-import type { Activity } from "../lib/workspace-model";
+import { contentVisible, type Activity } from "../lib/workspace-model";
 import { ActivityRows } from "./dashboard";
 import { useWorkspace } from "./workspace-state";
 import { EmptyState } from "./ui";
@@ -10,7 +10,7 @@ import { EmptyState } from "./ui";
 type Filters={medium:string;title_id:string;session_id:string;action:string;from_date:string;to_date:string;unknown_date:boolean};
 function initial(titleId?:string):Filters{return {medium:"",title_id:titleId??"",session_id:"",action:"",from_date:"",to_date:"",unknown_date:false};}
 export default function ActivityTimeline({titleId}:{titleId?:string}){
-  const {data}=useWorkspace();
+  const {data,profile}=useWorkspace();
   const [filters,setFilters]=useState(()=>initial(titleId));
   const [applied,setApplied]=useState(()=>initial(titleId));
   const [events,setEvents]=useState<Activity[]>([]);
@@ -42,7 +42,7 @@ export default function ActivityTimeline({titleId}:{titleId?:string}){
     finally{if(!controller.signal.aborted)setLoading(false);}
   }
   const groups=new Map<string,Activity[]>();
-  for(const item of events){const day=item.local_date??"Unknown Date";groups.set(day,[...(groups.get(day)??[]),item]);}
+  for(const item of events.filter(item=>contentVisible(item.title,profile?.preferences?.mature_filter))){const day=item.local_date??"Unknown Date";groups.set(day,[...(groups.get(day)??[]),item]);}
   const days=[...groups.keys()].sort((a,b)=>a==="Unknown Date"?1:b==="Unknown Date"?-1:b.localeCompare(a));
   const sessions=data?.entries.filter(entry=>!filters.title_id||entry.title.title_id===filters.title_id).flatMap(entry=>entry.sessions.filter(session=>session.id).map(session=>({id:session.id,label:entry.title.display_title+" · Pass "+session.number})))??[];
   return <div className="activity-timeline">

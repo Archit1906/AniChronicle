@@ -18,6 +18,7 @@ export default async function WorkspacePage({
     "onboarding",
     "calendar",
     "collections",
+    "collections/favorites",
     "activity",
     "statistics",
     "recommendations",
@@ -26,7 +27,7 @@ export default async function WorkspacePage({
     !permitted.includes(path) &&
     !(
       route.length === 2 &&
-      route[0] === "title" &&
+      ["title","collections","franchise"].includes(route[0]) &&
       /^[0-9a-f-]{36}$/i.test(route[1])
     )
   )

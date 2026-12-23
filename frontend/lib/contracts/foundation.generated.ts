@@ -174,6 +174,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/catalog/titles/{title_id}/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Refresh Status */
+        get: operations["refresh_status_v1_catalog_titles__title_id__refresh_get"];
+        put?: never;
+        /** Request Refresh */
+        post: operations["request_refresh_v1_catalog_titles__title_id__refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/catalog/titles/{title_id}/units": {
         parameters: {
             query?: never;
@@ -209,6 +227,61 @@ export interface paths {
         patch: operations["patch_unit_v1_catalog_titles__title_id__units__unit_id__patch"];
         trace?: never;
     };
+    "/v1/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Collections */
+        get: operations["list_collections_v1_collections_get"];
+        put?: never;
+        /** Create Collection */
+        post: operations["create_collection_v1_collections_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/collections/{collection_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Collection */
+        get: operations["read_collection_v1_collections__collection_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Collection */
+        delete: operations["delete_collection_v1_collections__collection_id__delete"];
+        options?: never;
+        head?: never;
+        /** Patch Collection */
+        patch: operations["patch_collection_v1_collections__collection_id__patch"];
+        trace?: never;
+    };
+    "/v1/collections/{collection_id}/items/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Member */
+        post: operations["add_member_v1_collections__collection_id__items__entry_id__post"];
+        /** Remove Member */
+        delete: operations["remove_member_v1_collections__collection_id__items__entry_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/dashboard": {
         parameters: {
             query?: never;
@@ -221,6 +294,94 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/franchises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Franchises */
+        get: operations["list_franchises_v1_franchises_get"];
+        put?: never;
+        /** Create Franchise */
+        post: operations["create_franchise_v1_franchises_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/franchises/{franchise_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Franchise */
+        get: operations["read_franchise_v1_franchises__franchise_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Rename Franchise */
+        patch: operations["rename_franchise_v1_franchises__franchise_id__patch"];
+        trace?: never;
+    };
+    "/v1/franchises/{franchise_id}/relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Relation */
+        post: operations["add_relation_v1_franchises__franchise_id__relations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/franchises/{franchise_id}/relations/{relation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Relation */
+        delete: operations["delete_relation_v1_franchises__franchise_id__relations__relation_id__delete"];
+        options?: never;
+        head?: never;
+        /** Patch Relation */
+        patch: operations["patch_relation_v1_franchises__franchise_id__relations__relation_id__patch"];
+        trace?: never;
+    };
+    "/v1/franchises/{franchise_id}/titles/{title_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Franchise Title */
+        delete: operations["delete_franchise_title_v1_franchises__franchise_id__titles__title_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -281,6 +442,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/library/{entry_id}/tags/{tag_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Tag */
+        post: operations["add_tag_v1_library__entry_id__tags__tag_id__post"];
+        /** Detach Tag */
+        delete: operations["detach_tag_v1_library__entry_id__tags__tag_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/library/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bulk Library */
+        post: operations["bulk_library_v1_library_bulk_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me": {
         parameters: {
             query?: never;
@@ -314,6 +510,41 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/releases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Releases */
+        get: operations["list_releases_v1_releases_get"];
+        put?: never;
+        /** Create Release */
+        post: operations["create_release_v1_releases_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/releases/{release_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch Release */
+        patch: operations["patch_release_v1_releases__release_id__patch"];
         trace?: never;
     };
     "/v1/sessions/{session_id}/complete": {
@@ -366,6 +597,42 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tags */
+        get: operations["list_tags_v1_tags_get"];
+        put?: never;
+        /** Create Tag */
+        post: operations["create_tag_v1_tags_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tags/{tag_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Tag */
+        delete: operations["delete_tag_v1_tags__tag_id__delete"];
+        options?: never;
+        head?: never;
+        /** Patch Tag */
+        patch: operations["patch_tag_v1_tags__tag_id__patch"];
         trace?: never;
     };
     "/v1/version": {
@@ -473,11 +740,100 @@ export interface components {
              */
             request_id: string;
         };
+        /** Release */
+        app__contracts__draft__Release: {
+            /**
+             * Certainty
+             * @default unknown
+             * @enum {string}
+             */
+            certainty: "confirmed" | "tentative" | "unknown";
+            /** Local Date */
+            local_date: string | null;
+            /** Previous At */
+            previous_at: string | null;
+            /** Previous On */
+            previous_on: string | null;
+            /**
+             * Provenance
+             * @default manual
+             * @constant
+             */
+            provenance: "manual";
+            /** Release At */
+            release_at: string | null;
+            /**
+             * Release Id
+             * Format: uuid
+             */
+            release_id: string;
+            /** Release On */
+            release_on: string | null;
+            /**
+             * Release State
+             * @default scheduled
+             * @enum {string}
+             */
+            release_state: "scheduled" | "cancelled" | "rescheduled";
+            /**
+             * Revision
+             * @default 1
+             */
+            revision: number;
+            title: components["schemas"]["TitleSummary"];
+            /** Unit Label */
+            unit_label: string | null;
+        };
         /**
          * BootstrapRequest
          * @description Empty command. The verified subject determines ownership.
          */
         BootstrapRequest: Record<string, never>;
+        /** BulkEntry */
+        BulkEntry: {
+            /**
+             * Entry Id
+             * Format: uuid
+             */
+            entry_id: string;
+            /** Expected Revision */
+            expected_revision: number;
+        };
+        /** BulkLibraryCommand */
+        BulkLibraryCommand: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "status" | "favorite" | "add_collection" | "remove_collection" | "apply_tag" | "remove_tag";
+            /** Entries */
+            entries: components["schemas"]["BulkEntry"][];
+            /** Favorite */
+            favorite?: boolean | null;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Status */
+            status?: ("planned" | "active" | "completed" | "on_hold" | "dropped") | null;
+            /** Target Id */
+            target_id?: string | null;
+            /** Target Revision */
+            target_revision?: number | null;
+        };
+        /** BulkLibraryResult */
+        BulkLibraryResult: {
+            /** Affected */
+            affected: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Unchanged */
+            unchanged: number;
+        };
         /** CandidatePage */
         CandidatePage: {
             /** Items */
@@ -524,9 +880,13 @@ export interface components {
             /**
              * Collections
              * @default false
-             * @constant
              */
-            collections: false;
+            collections: boolean;
+            /**
+             * Franchises
+             * @default false
+             */
+            franchises: boolean;
             /**
              * Kitsu
              * @default false
@@ -539,10 +899,21 @@ export interface components {
              */
             library: boolean;
             /**
+             * Manual Calendar
+             * @default false
+             */
+            manual_calendar: boolean;
+            /**
              * Manual Tracking
              * @default false
              */
             manual_tracking: boolean;
+            /**
+             * Metadata Refresh
+             * @default false
+             * @constant
+             */
+            metadata_refresh: false;
             /**
              * Myanimelist
              * @default false
@@ -573,6 +944,11 @@ export interface components {
              */
             reminders: false;
             /**
+             * Tags
+             * @default false
+             */
+            tags: boolean;
+            /**
              * Tier Lists
              * @default false
              * @constant
@@ -593,6 +969,8 @@ export interface components {
             /** Chapter Total */
             chapter_total: number | null;
             community_rating: components["schemas"]["CommunityRating"] | null;
+            /** Content Rating */
+            content_rating: ("general" | "mature") | null;
             /** Cover Url */
             cover_url: string | null;
             /** Display Title */
@@ -635,6 +1013,66 @@ export interface components {
             synopsis: string | null;
             /** Volume Total */
             volume_total: number | null;
+        };
+        /** Collection */
+        Collection: {
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            /** Description */
+            description: string | null;
+            /** Entry Count */
+            entry_count: number;
+            /** Entry Ids */
+            entry_ids: string[];
+            /** Name */
+            name: string;
+            /** Revision */
+            revision: number;
+        };
+        /** CollectionCreate */
+        CollectionCreate: {
+            /** Description */
+            description?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+        };
+        /** CollectionPatch */
+        CollectionPatch: {
+            /** Description */
+            description?: string | null;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Name */
+            name: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+        };
+        /** CollectionSummary */
+        CollectionSummary: {
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            /** Description */
+            description: string | null;
+            /** Entry Count */
+            entry_count: number;
+            /** Name */
+            name: string;
+            /** Revision */
+            revision: number;
         };
         /** CommunityRating */
         CommunityRating: {
@@ -707,6 +1145,79 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** Franchise */
+        Franchise: {
+            /**
+             * Franchise Id
+             * Format: uuid
+             */
+            franchise_id: string;
+            /** Name */
+            name: string;
+            /** Relations */
+            relations: components["schemas"]["Relation"][];
+            /**
+             * Revision
+             * @default 1
+             */
+            revision: number;
+            /** Titles */
+            titles: components["schemas"]["TitleSummary"][];
+            /** Tracking */
+            tracking: components["schemas"]["FranchiseTracking"][];
+        };
+        /** FranchiseCreate */
+        FranchiseCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+        };
+        /** FranchiseSummary */
+        FranchiseSummary: {
+            /**
+             * Franchise Id
+             * Format: uuid
+             */
+            franchise_id: string;
+            /** Name */
+            name: string;
+            /**
+             * Revision
+             * @default 1
+             */
+            revision: number;
+            /**
+             * Title Count
+             * @default 0
+             */
+            title_count: number;
+            /** Title Ids */
+            title_ids: string[];
+        };
+        /** FranchiseTracking */
+        FranchiseTracking: {
+            progress: components["schemas"]["ProgressSummary"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "planned" | "active" | "completed" | "on_hold" | "dropped";
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+            volume_progress: components["schemas"]["ProgressSummary"] | null;
+        };
         /** LibraryAdd */
         LibraryAdd: {
             candidate?: components["schemas"]["SourceReference-Input"] | null;
@@ -752,6 +1263,8 @@ export interface components {
              * @enum {string}
              */
             status: "planned" | "active" | "completed" | "on_hold" | "dropped";
+            /** Tag Ids */
+            tag_ids: string[];
             title: components["schemas"]["TitleSummary"];
             /** Updated At */
             updated_at: string | null;
@@ -804,6 +1317,8 @@ export interface components {
             aliases?: string[];
             /** Chapter Total */
             chapter_total?: number | null;
+            /** Content Rating */
+            content_rating?: ("general" | "mature") | null;
             /** Display Title */
             display_title: string;
             /** End Date */
@@ -853,6 +1368,8 @@ export interface components {
             aliases?: string[] | null;
             /** Chapter Total */
             chapter_total?: number | null;
+            /** Content Rating */
+            content_rating?: ("general" | "mature") | null;
             /** Display Title */
             display_title?: string | null;
             /** End Date */
@@ -892,6 +1409,64 @@ export interface components {
          * @enum {string}
          */
         MediaKind: "anime" | "manga" | "manhwa" | "manhua" | "unclassified";
+        /** MembershipCommand */
+        MembershipCommand: {
+            /** Entry Revision */
+            entry_revision: number;
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+        };
+        /** MetadataRefreshResult */
+        MetadataRefreshResult: {
+            /** Last Refreshed At */
+            last_refreshed_at: string | null;
+            /**
+             * Metadata Mismatch
+             * @default false
+             */
+            metadata_mismatch: boolean;
+            /** Missing Fields */
+            missing_fields: string[];
+            /** Provenance */
+            provenance: components["schemas"]["SourceReference-Output"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "provider_disabled" | "manual_title";
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+        };
+        /** NamedCreate */
+        NamedCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+        };
+        /** NamedPatch */
+        NamedPatch: {
+            /** Expected Revision */
+            expected_revision: number;
+            /** Name */
+            name: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+        };
         /** OperationReceipt */
         OperationReceipt: {
             /**
@@ -916,6 +1491,24 @@ export interface components {
             /** Next Cursor */
             next_cursor: string | null;
         };
+        /** Page[CollectionSummary] */
+        Page_CollectionSummary_: {
+            /** Has More */
+            has_more: boolean;
+            /** Items */
+            items: components["schemas"]["CollectionSummary"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /** Page[FranchiseSummary] */
+        Page_FranchiseSummary_: {
+            /** Has More */
+            has_more: boolean;
+            /** Items */
+            items: components["schemas"]["FranchiseSummary"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
         /** Page[LibraryEntry] */
         Page_LibraryEntry_: {
             /** Has More */
@@ -925,12 +1518,30 @@ export interface components {
             /** Next Cursor */
             next_cursor: string | null;
         };
+        /** Page[Release] */
+        Page_Release_: {
+            /** Has More */
+            has_more: boolean;
+            /** Items */
+            items: components["schemas"]["app__contracts__draft__Release"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
         /** Page[Session] */
         Page_Session_: {
             /** Has More */
             has_more: boolean;
             /** Items */
             items: components["schemas"]["Session"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /** Page[Tag] */
+        Page_Tag_: {
+            /** Has More */
+            has_more: boolean;
+            /** Items */
+            items: components["schemas"]["Tag"][];
             /** Next Cursor */
             next_cursor: string | null;
         };
@@ -960,6 +1571,8 @@ export interface components {
             expected_revision: number;
             /** Favorite Genres */
             favorite_genres?: string[] | null;
+            /** Mature Filter */
+            mature_filter?: ("show" | "hide_mature" | "known_general_only") | null;
             /**
              * Operation Id
              * Format: uuid
@@ -1163,6 +1776,129 @@ export interface components {
              */
             status: "ready" | "not_ready";
         };
+        /** Relation */
+        Relation: {
+            /**
+             * From Title Id
+             * Format: uuid
+             */
+            from_title_id: string;
+            /**
+             * Provenance
+             * @default Manual relationship
+             */
+            provenance: string;
+            /** Relation Id */
+            relation_id: string | null;
+            /**
+             * Relation Type
+             * @enum {string}
+             */
+            relation_type: "previous_season" | "next_season" | "prequel" | "sequel" | "side_story" | "spin_off" | "special" | "movie" | "adaptation" | "alternative_version" | "related";
+            /**
+             * To Title Id
+             * Format: uuid
+             */
+            to_title_id: string;
+            /** Verified */
+            verified: boolean;
+        };
+        /** RelationCreate */
+        RelationCreate: {
+            /** Expected Revision */
+            expected_revision: number;
+            /** From Title Id */
+            from_title_id?: string | null;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /**
+             * Relation Type
+             * @enum {string}
+             */
+            relation_type: "previous_season" | "next_season" | "prequel" | "sequel" | "side_story" | "spin_off" | "special" | "movie" | "adaptation" | "alternative_version" | "related";
+            /**
+             * To Title Id
+             * Format: uuid
+             */
+            to_title_id: string;
+        };
+        /** RelationPatch */
+        RelationPatch: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /**
+             * Relation Type
+             * @enum {string}
+             */
+            relation_type: "previous_season" | "next_season" | "prequel" | "sequel" | "side_story" | "spin_off" | "special" | "movie" | "adaptation" | "alternative_version" | "related";
+        };
+        /** ReleaseCreate */
+        ReleaseCreate: {
+            /**
+             * Certainty
+             * @default unknown
+             * @enum {string}
+             */
+            certainty?: "confirmed" | "tentative" | "unknown";
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Release At */
+            release_at?: string | null;
+            /** Release On */
+            release_on?: string | null;
+            /**
+             * Release State
+             * @default scheduled
+             * @enum {string}
+             */
+            release_state?: "scheduled" | "cancelled" | "rescheduled";
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+            /** Unit Label */
+            unit_label?: string | null;
+        };
+        /** ReleasePatch */
+        ReleasePatch: {
+            /**
+             * Certainty
+             * @default unknown
+             * @enum {string}
+             */
+            certainty?: "confirmed" | "tentative" | "unknown";
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Release At */
+            release_at?: string | null;
+            /** Release On */
+            release_on?: string | null;
+            /**
+             * Release State
+             * @default scheduled
+             * @enum {string}
+             */
+            release_state?: "scheduled" | "cancelled" | "rescheduled";
+            /** Unit Label */
+            unit_label?: string | null;
+        };
         /** RevisionCommand */
         RevisionCommand: {
             /** Expected Revision */
@@ -1268,6 +2004,35 @@ export interface components {
             /** Source Url */
             source_url: string | null;
         };
+        /** Tag */
+        Tag: {
+            /**
+             * Entry Count
+             * @default 0
+             */
+            entry_count: number;
+            /** Name */
+            name: string;
+            /** Revision */
+            revision: number;
+            /**
+             * Tag Id
+             * Format: uuid
+             */
+            tag_id: string;
+        };
+        /** TagMembershipCommand */
+        TagMembershipCommand: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Tag Revision */
+            tag_revision: number;
+        };
         /** TitleDetail */
         TitleDetail: {
             /** Aliases */
@@ -1275,6 +2040,8 @@ export interface components {
             /** Chapter Total */
             chapter_total: number | null;
             community_rating: components["schemas"]["CommunityRating"] | null;
+            /** Content Rating */
+            content_rating: ("general" | "mature") | null;
             /** Cover Url */
             cover_url: string | null;
             /** Display Title */
@@ -1287,6 +2054,8 @@ export interface components {
             format: string | null;
             /** Genres */
             genres: string[];
+            /** Last Refreshed At */
+            last_refreshed_at: string | null;
             /**
              * Medium
              * @enum {string}
@@ -1332,6 +2101,8 @@ export interface components {
             /** Chapter Total */
             chapter_total: number | null;
             community_rating: components["schemas"]["CommunityRating"] | null;
+            /** Content Rating */
+            content_rating: ("general" | "mature") | null;
             /** Cover Url */
             cover_url: string | null;
             /** Display Title */
@@ -1344,6 +2115,8 @@ export interface components {
             format: string | null;
             /** Genres */
             genres: string[];
+            /** Last Refreshed At */
+            last_refreshed_at: string | null;
             /**
              * Medium
              * @enum {string}
@@ -1502,10 +2275,10 @@ export interface components {
             api: "v1";
             /**
              * Contract Version
-             * @default 1.4.0
+             * @default 1.5.0
              * @constant
              */
-            contract_version: "1.4.0";
+            contract_version: "1.5.0";
             /** Version */
             version: string;
         };
@@ -1636,12 +2409,14 @@ export interface operations {
                      *             "aliases": [],
                      *             "chapter_total": null,
                      *             "community_rating": null,
+                     *             "content_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
                      *             "episode_total": null,
                      *             "format": null,
                      *             "genres": [],
+                     *             "last_refreshed_at": null,
                      *             "medium": "reading",
                      *             "metadata_state": "fixture",
                      *             "reading_type": "manhwa",
@@ -1903,14 +2678,18 @@ export interface operations {
                      *       "candidate_import": false,
                      *       "catalogue": false,
                      *       "collections": false,
+                     *       "franchises": false,
                      *       "kitsu": false,
                      *       "library": false,
+                     *       "manual_calendar": false,
                      *       "manual_tracking": false,
+                     *       "metadata_refresh": false,
                      *       "myanimelist": false,
                      *       "offline_sync": false,
                      *       "progress": false,
                      *       "recommendations": false,
                      *       "reminders": false,
+                     *       "tags": false,
                      *       "tier_lists": false
                      *     }
                      */
@@ -1974,6 +2753,7 @@ export interface operations {
                      *             "scale": 100,
                      *             "value": 82.25
                      *           },
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Synthetic Garden",
                      *           "end_date": null,
@@ -2274,6 +3054,7 @@ export interface operations {
                      *         "scale": 100,
                      *         "value": 82.25
                      *       },
+                     *       "content_rating": null,
                      *       "cover_url": null,
                      *       "display_title": "Synthetic Garden",
                      *       "end_date": null,
@@ -2553,6 +3334,7 @@ export interface operations {
                  *       "add_to_library": true,
                  *       "aliases": [],
                  *       "chapter_total": null,
+                 *       "content_rating": null,
                  *       "display_title": "Violet Observatory",
                  *       "end_date": null,
                  *       "episode_total": null,
@@ -2604,16 +3386,19 @@ export interface operations {
                      *         "revision": 1,
                      *         "started_on": null,
                      *         "status": "active",
+                     *         "tag_ids": [],
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
                      *           "community_rating": null,
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
                      *           "episode_total": null,
                      *           "format": null,
                      *           "genres": [],
+                     *           "last_refreshed_at": null,
                      *           "medium": "reading",
                      *           "metadata_state": "fixture",
                      *           "reading_type": "manhwa",
@@ -2639,12 +3424,14 @@ export interface operations {
                      *         ],
                      *         "chapter_total": null,
                      *         "community_rating": null,
+                     *         "content_rating": null,
                      *         "cover_url": null,
                      *         "display_title": "Violet Observatory",
                      *         "end_date": null,
                      *         "episode_total": null,
                      *         "format": null,
                      *         "genres": [],
+                     *         "last_refreshed_at": null,
                      *         "medium": "reading",
                      *         "metadata_state": "fixture",
                      *         "original_title": null,
@@ -2891,6 +3678,7 @@ export interface operations {
                  * @example {
                  *       "aliases": null,
                  *       "chapter_total": null,
+                 *       "content_rating": null,
                  *       "display_title": null,
                  *       "end_date": null,
                  *       "episode_total": null,
@@ -2940,16 +3728,19 @@ export interface operations {
                      *         "revision": 1,
                      *         "started_on": null,
                      *         "status": "active",
+                     *         "tag_ids": [],
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
                      *           "community_rating": null,
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
                      *           "episode_total": null,
                      *           "format": null,
                      *           "genres": [],
+                     *           "last_refreshed_at": null,
                      *           "medium": "reading",
                      *           "metadata_state": "fixture",
                      *           "reading_type": "manhwa",
@@ -2975,12 +3766,14 @@ export interface operations {
                      *         ],
                      *         "chapter_total": null,
                      *         "community_rating": null,
+                     *         "content_rating": null,
                      *         "cover_url": null,
                      *         "display_title": "Violet Observatory",
                      *         "end_date": null,
                      *         "episode_total": null,
                      *         "format": null,
                      *         "genres": [],
+                     *         "last_refreshed_at": null,
                      *         "medium": "reading",
                      *         "metadata_state": "fixture",
                      *         "original_title": null,
@@ -3244,12 +4037,14 @@ export interface operations {
                      *           "aliases": [],
                      *           "chapter_total": null,
                      *           "community_rating": null,
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Lantern Orbit",
                      *           "end_date": null,
                      *           "episode_total": 12,
                      *           "format": null,
                      *           "genres": [],
+                     *           "last_refreshed_at": null,
                      *           "medium": "anime",
                      *           "metadata_state": "fixture",
                      *           "reading_type": null,
@@ -3265,12 +4060,14 @@ export interface operations {
                      *           "aliases": [],
                      *           "chapter_total": null,
                      *           "community_rating": null,
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Paper Moon Archive",
                      *           "end_date": null,
                      *           "episode_total": null,
                      *           "format": null,
                      *           "genres": [],
+                     *           "last_refreshed_at": null,
                      *           "medium": "reading",
                      *           "metadata_state": "fixture",
                      *           "reading_type": "manga",
@@ -3286,12 +4083,14 @@ export interface operations {
                      *           "aliases": [],
                      *           "chapter_total": null,
                      *           "community_rating": null,
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
                      *           "episode_total": null,
                      *           "format": null,
                      *           "genres": [],
+                     *           "last_refreshed_at": null,
                      *           "medium": "reading",
                      *           "metadata_state": "fixture",
                      *           "reading_type": "manhwa",
@@ -3307,12 +4106,14 @@ export interface operations {
                      *           "aliases": [],
                      *           "chapter_total": null,
                      *           "community_rating": null,
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Cloud Crane Ledger",
                      *           "end_date": null,
                      *           "episode_total": null,
                      *           "format": null,
                      *           "genres": [],
+                     *           "last_refreshed_at": null,
                      *           "medium": "reading",
                      *           "metadata_state": "fixture",
                      *           "reading_type": "manhua",
@@ -3570,12 +4371,14 @@ export interface operations {
                      *       ],
                      *       "chapter_total": null,
                      *       "community_rating": null,
+                     *       "content_rating": null,
                      *       "cover_url": null,
                      *       "display_title": "Violet Observatory",
                      *       "end_date": null,
                      *       "episode_total": null,
                      *       "format": null,
                      *       "genres": [],
+                     *       "last_refreshed_at": null,
                      *       "medium": "reading",
                      *       "metadata_state": "fixture",
                      *       "original_title": null,
@@ -3591,6 +4394,510 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["TitleDetail"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    refresh_status_v1_catalog_titles__title_id__refresh_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                title_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "last_refreshed_at": null,
+                     *       "metadata_mismatch": false,
+                     *       "missing_fields": [
+                     *         "synopsis"
+                     *       ],
+                     *       "provenance": [],
+                     *       "status": "manual_title",
+                     *       "title_id": "00000000-0000-0000-0000-000000000001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["MetadataRefreshResult"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    request_refresh_v1_catalog_titles__title_id__refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                title_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "expected_revision": 1,
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
+                 *     }
+                 */
+                "application/json": components["schemas"]["RevisionCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "last_refreshed_at": null,
+                     *       "metadata_mismatch": false,
+                     *       "missing_fields": [
+                     *         "synopsis"
+                     *       ],
+                     *       "provenance": [],
+                     *       "status": "manual_title",
+                     *       "title_id": "00000000-0000-0000-0000-000000000001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["MetadataRefreshResult"];
                 };
             };
             /** @description The request is malformed. */
@@ -4633,6 +5940,1776 @@ export interface operations {
             };
         };
     };
+    list_collections_v1_collections_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "has_more": false,
+                     *       "items": [
+                     *         {
+                     *           "collection_id": "00000000-0000-0000-0000-000000000032",
+                     *           "description": null,
+                     *           "entry_count": 1,
+                     *           "name": "Favorites",
+                     *           "revision": 1
+                     *         }
+                     *       ],
+                     *       "next_cursor": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Page_CollectionSummary_"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    create_collection_v1_collections_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "description": "Synthetic collection",
+                 *       "name": "Weekend list",
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
+                 *     }
+                 */
+                "application/json": components["schemas"]["CollectionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
+                     *       "description": null,
+                     *       "entry_count": 1,
+                     *       "entry_ids": [
+                     *         "00000000-0000-0000-0000-000000000014"
+                     *       ],
+                     *       "name": "Favorites",
+                     *       "revision": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    read_collection_v1_collections__collection_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
+                     *       "description": null,
+                     *       "entry_count": 1,
+                     *       "entry_ids": [
+                     *         "00000000-0000-0000-0000-000000000014"
+                     *       ],
+                     *       "name": "Favorites",
+                     *       "revision": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    delete_collection_v1_collections__collection_id__delete: {
+        parameters: {
+            query: {
+                confirm: boolean;
+                expected_revision: number;
+                operation_id: string;
+            };
+            header?: never;
+            path: {
+                collection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                     *       "outcome": "applied",
+                     *       "revision": 2
+                     *     }
+                     */
+                    "application/json": components["schemas"]["OperationReceipt"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    patch_collection_v1_collections__collection_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "description": "Synthetic edited collection",
+                 *       "expected_revision": 1,
+                 *       "name": "Weekend list",
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
+                 *     }
+                 */
+                "application/json": components["schemas"]["CollectionPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
+                     *       "description": null,
+                     *       "entry_count": 1,
+                     *       "entry_ids": [
+                     *         "00000000-0000-0000-0000-000000000014"
+                     *       ],
+                     *       "name": "Favorites",
+                     *       "revision": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    add_member_v1_collections__collection_id__items__entry_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: string;
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "entry_revision": 1,
+                 *       "expected_revision": 1,
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
+                 *     }
+                 */
+                "application/json": components["schemas"]["MembershipCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
+                     *       "description": null,
+                     *       "entry_count": 1,
+                     *       "entry_ids": [
+                     *         "00000000-0000-0000-0000-000000000014"
+                     *       ],
+                     *       "name": "Favorites",
+                     *       "revision": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    remove_member_v1_collections__collection_id__items__entry_id__delete: {
+        parameters: {
+            query: {
+                entry_revision: number;
+                expected_revision: number;
+                operation_id: string;
+            };
+            header?: never;
+            path: {
+                collection_id: string;
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
+                     *       "description": null,
+                     *       "entry_count": 1,
+                     *       "entry_ids": [
+                     *         "00000000-0000-0000-0000-000000000014"
+                     *       ],
+                     *       "name": "Favorites",
+                     *       "revision": 1
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     dashboard_v1_dashboard_get: {
         parameters: {
             query?: never;
@@ -4677,16 +7754,19 @@ export interface operations {
                      *           "revision": 1,
                      *           "started_on": null,
                      *           "status": "active",
+                     *           "tag_ids": [],
                      *           "title": {
                      *             "aliases": [],
                      *             "chapter_total": null,
                      *             "community_rating": null,
+                     *             "content_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
                      *             "episode_total": null,
                      *             "format": null,
                      *             "genres": [],
+                     *             "last_refreshed_at": null,
                      *             "medium": "reading",
                      *             "metadata_state": "fixture",
                      *             "reading_type": "manhwa",
@@ -4728,12 +7808,14 @@ export interface operations {
                      *             "aliases": [],
                      *             "chapter_total": null,
                      *             "community_rating": null,
+                     *             "content_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
                      *             "episode_total": null,
                      *             "format": null,
                      *             "genres": [],
+                     *             "last_refreshed_at": null,
                      *             "medium": "reading",
                      *             "metadata_state": "fixture",
                      *             "reading_type": "manhwa",
@@ -4970,10 +8052,2425 @@ export interface operations {
             };
         };
     };
-    read_library_v1_library_get: {
+    list_franchises_v1_franchises_get: {
         parameters: {
             query?: {
                 cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "has_more": false,
+                     *       "items": [
+                     *         {
+                     *           "franchise_id": "00000000-0000-0000-0000-000000000034",
+                     *           "name": "Synthetic series",
+                     *           "revision": 1,
+                     *           "title_count": 2,
+                     *           "title_ids": []
+                     *         }
+                     *       ],
+                     *       "next_cursor": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Page_FranchiseSummary_"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    create_franchise_v1_franchises_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": "Synthetic series",
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "title_id": "00000000-0000-0000-0000-000000000001"
+                 *     }
+                 */
+                "application/json": components["schemas"]["FranchiseCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "franchise_id": "00000000-0000-0000-0000-000000000034",
+                     *       "name": "Fictional Lantern series",
+                     *       "relations": [
+                     *         {
+                     *           "from_title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "provenance": "Manual relationship",
+                     *           "relation_id": null,
+                     *           "relation_type": "adaptation",
+                     *           "to_title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "verified": false
+                     *         }
+                     *       ],
+                     *       "revision": 1,
+                     *       "titles": [
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Lantern Orbit",
+                     *           "end_date": null,
+                     *           "episode_total": 12,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "anime",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": null,
+                     *           "release_status": "completed",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "volume_total": null
+                     *         },
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         }
+                     *       ],
+                     *       "tracking": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Franchise"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    read_franchise_v1_franchises__franchise_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                franchise_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "franchise_id": "00000000-0000-0000-0000-000000000034",
+                     *       "name": "Fictional Lantern series",
+                     *       "relations": [
+                     *         {
+                     *           "from_title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "provenance": "Manual relationship",
+                     *           "relation_id": null,
+                     *           "relation_type": "adaptation",
+                     *           "to_title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "verified": false
+                     *         }
+                     *       ],
+                     *       "revision": 1,
+                     *       "titles": [
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Lantern Orbit",
+                     *           "end_date": null,
+                     *           "episode_total": 12,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "anime",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": null,
+                     *           "release_status": "completed",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "volume_total": null
+                     *         },
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         }
+                     *       ],
+                     *       "tracking": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Franchise"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    rename_franchise_v1_franchises__franchise_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                franchise_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "expected_revision": 1,
+                 *       "name": "Favorites",
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
+                 *     }
+                 */
+                "application/json": components["schemas"]["NamedPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "franchise_id": "00000000-0000-0000-0000-000000000034",
+                     *       "name": "Fictional Lantern series",
+                     *       "relations": [
+                     *         {
+                     *           "from_title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "provenance": "Manual relationship",
+                     *           "relation_id": null,
+                     *           "relation_type": "adaptation",
+                     *           "to_title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "verified": false
+                     *         }
+                     *       ],
+                     *       "revision": 1,
+                     *       "titles": [
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Lantern Orbit",
+                     *           "end_date": null,
+                     *           "episode_total": 12,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "anime",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": null,
+                     *           "release_status": "completed",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "volume_total": null
+                     *         },
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         }
+                     *       ],
+                     *       "tracking": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Franchise"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    add_relation_v1_franchises__franchise_id__relations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                franchise_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "expected_revision": 1,
+                 *       "from_title_id": "00000000-0000-0000-0000-000000000003",
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "relation_type": "adaptation",
+                 *       "to_title_id": "00000000-0000-0000-0000-000000000001"
+                 *     }
+                 */
+                "application/json": components["schemas"]["RelationCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "franchise_id": "00000000-0000-0000-0000-000000000034",
+                     *       "name": "Fictional Lantern series",
+                     *       "relations": [
+                     *         {
+                     *           "from_title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "provenance": "Manual relationship",
+                     *           "relation_id": null,
+                     *           "relation_type": "adaptation",
+                     *           "to_title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "verified": false
+                     *         }
+                     *       ],
+                     *       "revision": 1,
+                     *       "titles": [
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Lantern Orbit",
+                     *           "end_date": null,
+                     *           "episode_total": 12,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "anime",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": null,
+                     *           "release_status": "completed",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "volume_total": null
+                     *         },
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         }
+                     *       ],
+                     *       "tracking": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Franchise"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    delete_relation_v1_franchises__franchise_id__relations__relation_id__delete: {
+        parameters: {
+            query: {
+                confirm: boolean;
+                expected_revision: number;
+                operation_id: string;
+            };
+            header?: never;
+            path: {
+                franchise_id: string;
+                relation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "franchise_id": "00000000-0000-0000-0000-000000000034",
+                     *       "name": "Fictional Lantern series",
+                     *       "relations": [
+                     *         {
+                     *           "from_title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "provenance": "Manual relationship",
+                     *           "relation_id": null,
+                     *           "relation_type": "adaptation",
+                     *           "to_title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "verified": false
+                     *         }
+                     *       ],
+                     *       "revision": 1,
+                     *       "titles": [
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Lantern Orbit",
+                     *           "end_date": null,
+                     *           "episode_total": 12,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "anime",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": null,
+                     *           "release_status": "completed",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "volume_total": null
+                     *         },
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         }
+                     *       ],
+                     *       "tracking": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Franchise"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    patch_relation_v1_franchises__franchise_id__relations__relation_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                franchise_id: string;
+                relation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "expected_revision": 1,
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "relation_type": "side_story"
+                 *     }
+                 */
+                "application/json": components["schemas"]["RelationPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "franchise_id": "00000000-0000-0000-0000-000000000034",
+                     *       "name": "Fictional Lantern series",
+                     *       "relations": [
+                     *         {
+                     *           "from_title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "provenance": "Manual relationship",
+                     *           "relation_id": null,
+                     *           "relation_type": "adaptation",
+                     *           "to_title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "verified": false
+                     *         }
+                     *       ],
+                     *       "revision": 1,
+                     *       "titles": [
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Lantern Orbit",
+                     *           "end_date": null,
+                     *           "episode_total": 12,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "anime",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": null,
+                     *           "release_status": "completed",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "volume_total": null
+                     *         },
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         }
+                     *       ],
+                     *       "tracking": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Franchise"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    delete_franchise_title_v1_franchises__franchise_id__titles__title_id__delete: {
+        parameters: {
+            query: {
+                confirm: boolean;
+                expected_revision: number;
+                operation_id: string;
+            };
+            header?: never;
+            path: {
+                franchise_id: string;
+                title_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "franchise_id": "00000000-0000-0000-0000-000000000034",
+                     *       "name": "Fictional Lantern series",
+                     *       "relations": [
+                     *         {
+                     *           "from_title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "provenance": "Manual relationship",
+                     *           "relation_id": null,
+                     *           "relation_type": "adaptation",
+                     *           "to_title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "verified": false
+                     *         }
+                     *       ],
+                     *       "revision": 1,
+                     *       "titles": [
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Lantern Orbit",
+                     *           "end_date": null,
+                     *           "episode_total": 12,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "anime",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": null,
+                     *           "release_status": "completed",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000001",
+                     *           "volume_total": null
+                     *         },
+                     *         {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         }
+                     *       ],
+                     *       "tracking": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Franchise"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    read_library_v1_library_get: {
+        parameters: {
+            query?: {
+                collection_id?: string | null;
+                cursor?: string | null;
+                favorite?: boolean | null;
                 genre?: string | null;
                 limit?: number;
                 medium?: ("anime" | "reading") | null;
@@ -4981,6 +10478,7 @@ export interface operations {
                 reading_type?: ("manga" | "manhwa" | "manhua" | "unclassified") | null;
                 sort?: "title" | "updated_at" | "rating";
                 status?: ("planned" | "active" | "completed" | "on_hold" | "dropped") | null;
+                tag_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -5021,16 +10519,19 @@ export interface operations {
                      *           "revision": 1,
                      *           "started_on": null,
                      *           "status": "active",
+                     *           "tag_ids": [],
                      *           "title": {
                      *             "aliases": [],
                      *             "chapter_total": null,
                      *             "community_rating": null,
+                     *             "content_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Violet Observatory",
                      *             "end_date": null,
                      *             "episode_total": null,
                      *             "format": null,
                      *             "genres": [],
+                     *             "last_refreshed_at": null,
                      *             "medium": "reading",
                      *             "metadata_state": "fixture",
                      *             "reading_type": "manhwa",
@@ -5323,16 +10824,19 @@ export interface operations {
                      *         "revision": 1,
                      *         "started_on": null,
                      *         "status": "active",
+                     *         "tag_ids": [],
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
                      *           "community_rating": null,
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
                      *           "episode_total": null,
                      *           "format": null,
                      *           "genres": [],
+                     *           "last_refreshed_at": null,
                      *           "medium": "reading",
                      *           "metadata_state": "fixture",
                      *           "reading_type": "manhwa",
@@ -5611,16 +11115,19 @@ export interface operations {
                      *       "revision": 1,
                      *       "started_on": null,
                      *       "status": "active",
+                     *       "tag_ids": [],
                      *       "title": {
                      *         "aliases": [],
                      *         "chapter_total": null,
                      *         "community_rating": null,
+                     *         "content_rating": null,
                      *         "cover_url": null,
                      *         "display_title": "Violet Observatory",
                      *         "end_date": null,
                      *         "episode_total": null,
                      *         "format": null,
                      *         "genres": [],
+                     *         "last_refreshed_at": null,
                      *         "medium": "reading",
                      *         "metadata_state": "fixture",
                      *         "reading_type": "manhwa",
@@ -6156,16 +11663,19 @@ export interface operations {
                      *         "revision": 1,
                      *         "started_on": null,
                      *         "status": "active",
+                     *         "tag_ids": [],
                      *         "title": {
                      *           "aliases": [],
                      *           "chapter_total": null,
                      *           "community_rating": null,
+                     *           "content_rating": null,
                      *           "cover_url": null,
                      *           "display_title": "Violet Observatory",
                      *           "end_date": null,
                      *           "episode_total": null,
                      *           "format": null,
                      *           "genres": [],
+                     *           "last_refreshed_at": null,
                      *           "medium": "reading",
                      *           "metadata_state": "fixture",
                      *           "reading_type": "manhwa",
@@ -6945,6 +12455,867 @@ export interface operations {
             };
         };
     };
+    add_tag_v1_library__entry_id__tags__tag_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                tag_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "expected_revision": 1,
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "tag_revision": 1
+                 *     }
+                 */
+                "application/json": components["schemas"]["TagMembershipCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "entry": {
+                     *         "entry_id": "00000000-0000-0000-0000-000000000014",
+                     *         "favorite": false,
+                     *         "finished_on": null,
+                     *         "private_notes": null,
+                     *         "progress": {
+                     *           "completed_canonical": 7,
+                     *           "completed_extras": 1,
+                     *           "completion_suggested": false,
+                     *           "expected_total": null,
+                     *           "last_completed_label": "12.5",
+                     *           "metadata_mismatch": false,
+                     *           "percentage": null,
+                     *           "resume_unit": null,
+                     *           "skipped": 0,
+                     *           "unit_kind": "chapter"
+                     *         },
+                     *         "rating": null,
+                     *         "revision": 1,
+                     *         "started_on": null,
+                     *         "status": "active",
+                     *         "tag_ids": [],
+                     *         "title": {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         },
+                     *         "updated_at": null,
+                     *         "volume_progress": null
+                     *       },
+                     *       "receipt": {
+                     *         "operation_id": "00000000-0000-0000-0000-000000000064",
+                     *         "outcome": "applied",
+                     *         "revision": 2
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["LibraryResult"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    detach_tag_v1_library__entry_id__tags__tag_id__delete: {
+        parameters: {
+            query: {
+                expected_revision: number;
+                operation_id: string;
+                tag_revision: number;
+            };
+            header?: never;
+            path: {
+                entry_id: string;
+                tag_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "entry": {
+                     *         "entry_id": "00000000-0000-0000-0000-000000000014",
+                     *         "favorite": false,
+                     *         "finished_on": null,
+                     *         "private_notes": null,
+                     *         "progress": {
+                     *           "completed_canonical": 7,
+                     *           "completed_extras": 1,
+                     *           "completion_suggested": false,
+                     *           "expected_total": null,
+                     *           "last_completed_label": "12.5",
+                     *           "metadata_mismatch": false,
+                     *           "percentage": null,
+                     *           "resume_unit": null,
+                     *           "skipped": 0,
+                     *           "unit_kind": "chapter"
+                     *         },
+                     *         "rating": null,
+                     *         "revision": 1,
+                     *         "started_on": null,
+                     *         "status": "active",
+                     *         "tag_ids": [],
+                     *         "title": {
+                     *           "aliases": [],
+                     *           "chapter_total": null,
+                     *           "community_rating": null,
+                     *           "content_rating": null,
+                     *           "cover_url": null,
+                     *           "display_title": "Violet Observatory",
+                     *           "end_date": null,
+                     *           "episode_total": null,
+                     *           "format": null,
+                     *           "genres": [],
+                     *           "last_refreshed_at": null,
+                     *           "medium": "reading",
+                     *           "metadata_state": "fixture",
+                     *           "reading_type": "manhwa",
+                     *           "release_status": "ongoing",
+                     *           "revision": 1,
+                     *           "source_attribution": null,
+                     *           "start_date": null,
+                     *           "synopsis": null,
+                     *           "title_id": "00000000-0000-0000-0000-000000000003",
+                     *           "volume_total": null
+                     *         },
+                     *         "updated_at": null,
+                     *         "volume_progress": null
+                     *       },
+                     *       "receipt": {
+                     *         "operation_id": "00000000-0000-0000-0000-000000000064",
+                     *         "outcome": "applied",
+                     *         "revision": 2
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["LibraryResult"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    bulk_library_v1_library_bulk_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "action": "favorite",
+                 *       "entries": [
+                 *         {
+                 *           "entry_id": "00000000-0000-0000-0000-000000000014",
+                 *           "expected_revision": 1
+                 *         }
+                 *       ],
+                 *       "favorite": true,
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "status": null,
+                 *       "target_id": null,
+                 *       "target_revision": null
+                 *     }
+                 */
+                "application/json": components["schemas"]["BulkLibraryCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "affected": 1,
+                     *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                     *       "unchanged": 0
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BulkLibraryResult"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     read_me_v1_me_get: {
         parameters: {
             query?: never;
@@ -7107,6 +13478,7 @@ export interface operations {
                  *       "display_name": null,
                  *       "expected_revision": 1,
                  *       "favorite_genres": null,
+                 *       "mature_filter": null,
                  *       "operation_id": "00000000-0000-0000-0000-000000000064",
                  *       "preferred_media": null,
                  *       "reduced_motion": null,
@@ -7551,6 +13923,866 @@ export interface operations {
                      *         "details": null,
                      *         "field_errors": null,
                      *         "message": "The service encountered an unexpected error.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    list_releases_v1_releases_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                from_date?: string | null;
+                include_unknown?: boolean;
+                limit?: number;
+                medium?: ("anime" | "reading") | null;
+                title_id?: string | null;
+                to_date?: string | null;
+                tracked_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "has_more": false,
+                     *       "items": [
+                     *         {
+                     *           "certainty": "unknown",
+                     *           "local_date": null,
+                     *           "previous_at": null,
+                     *           "previous_on": null,
+                     *           "provenance": "manual",
+                     *           "release_at": null,
+                     *           "release_id": "00000000-0000-0000-0000-000000000035",
+                     *           "release_on": null,
+                     *           "release_state": "scheduled",
+                     *           "revision": 1,
+                     *           "title": {
+                     *             "aliases": [],
+                     *             "chapter_total": null,
+                     *             "community_rating": null,
+                     *             "content_rating": null,
+                     *             "cover_url": null,
+                     *             "display_title": "Violet Observatory",
+                     *             "end_date": null,
+                     *             "episode_total": null,
+                     *             "format": null,
+                     *             "genres": [],
+                     *             "last_refreshed_at": null,
+                     *             "medium": "reading",
+                     *             "metadata_state": "fixture",
+                     *             "reading_type": "manhwa",
+                     *             "release_status": "ongoing",
+                     *             "revision": 1,
+                     *             "source_attribution": null,
+                     *             "start_date": null,
+                     *             "synopsis": null,
+                     *             "title_id": "00000000-0000-0000-0000-000000000003",
+                     *             "volume_total": null
+                     *           },
+                     *           "unit_label": null
+                     *         }
+                     *       ],
+                     *       "next_cursor": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Page_Release_"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    create_release_v1_releases_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "certainty": "confirmed",
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "release_at": null,
+                 *       "release_on": "2026-01-01",
+                 *       "release_state": "scheduled",
+                 *       "title_id": "00000000-0000-0000-0000-000000000001",
+                 *       "unit_label": null
+                 *     }
+                 */
+                "application/json": components["schemas"]["ReleaseCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "certainty": "unknown",
+                     *       "local_date": null,
+                     *       "previous_at": null,
+                     *       "previous_on": null,
+                     *       "provenance": "manual",
+                     *       "release_at": null,
+                     *       "release_id": "00000000-0000-0000-0000-000000000035",
+                     *       "release_on": null,
+                     *       "release_state": "scheduled",
+                     *       "revision": 1,
+                     *       "title": {
+                     *         "aliases": [],
+                     *         "chapter_total": null,
+                     *         "community_rating": null,
+                     *         "content_rating": null,
+                     *         "cover_url": null,
+                     *         "display_title": "Violet Observatory",
+                     *         "end_date": null,
+                     *         "episode_total": null,
+                     *         "format": null,
+                     *         "genres": [],
+                     *         "last_refreshed_at": null,
+                     *         "medium": "reading",
+                     *         "metadata_state": "fixture",
+                     *         "reading_type": "manhwa",
+                     *         "release_status": "ongoing",
+                     *         "revision": 1,
+                     *         "source_attribution": null,
+                     *         "start_date": null,
+                     *         "synopsis": null,
+                     *         "title_id": "00000000-0000-0000-0000-000000000003",
+                     *         "volume_total": null
+                     *       },
+                     *       "unit_label": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["app__contracts__draft__Release"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    patch_release_v1_releases__release_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                release_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "certainty": "tentative",
+                 *       "expected_revision": 1,
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                 *       "release_at": null,
+                 *       "release_on": "2026-01-02",
+                 *       "release_state": "rescheduled",
+                 *       "unit_label": null
+                 *     }
+                 */
+                "application/json": components["schemas"]["ReleasePatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "certainty": "unknown",
+                     *       "local_date": null,
+                     *       "previous_at": null,
+                     *       "previous_on": null,
+                     *       "provenance": "manual",
+                     *       "release_at": null,
+                     *       "release_id": "00000000-0000-0000-0000-000000000035",
+                     *       "release_on": null,
+                     *       "release_state": "scheduled",
+                     *       "revision": 1,
+                     *       "title": {
+                     *         "aliases": [],
+                     *         "chapter_total": null,
+                     *         "community_rating": null,
+                     *         "content_rating": null,
+                     *         "cover_url": null,
+                     *         "display_title": "Violet Observatory",
+                     *         "end_date": null,
+                     *         "episode_total": null,
+                     *         "format": null,
+                     *         "genres": [],
+                     *         "last_refreshed_at": null,
+                     *         "medium": "reading",
+                     *         "metadata_state": "fixture",
+                     *         "reading_type": "manhwa",
+                     *         "release_status": "ongoing",
+                     *         "revision": 1,
+                     *         "source_attribution": null,
+                     *         "start_date": null,
+                     *         "synopsis": null,
+                     *         "title_id": "00000000-0000-0000-0000-000000000003",
+                     *         "volume_total": null
+                     *       },
+                     *       "unit_label": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["app__contracts__draft__Release"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
                      *         "request_id": "00000000-0000-0000-0000-000000000063"
                      *       }
                      *     }
@@ -8711,6 +15943,1007 @@ export interface operations {
             };
         };
     };
+    list_tags_v1_tags_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "has_more": false,
+                     *       "items": [
+                     *         {
+                     *           "entry_count": 0,
+                     *           "name": "Adventure",
+                     *           "revision": 1,
+                     *           "tag_id": "00000000-0000-0000-0000-000000000033"
+                     *         }
+                     *       ],
+                     *       "next_cursor": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Page_Tag_"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    create_tag_v1_tags_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": "Favorites",
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
+                 *     }
+                 */
+                "application/json": components["schemas"]["NamedCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "entry_count": 0,
+                     *       "name": "Adventure",
+                     *       "revision": 1,
+                     *       "tag_id": "00000000-0000-0000-0000-000000000033"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Tag"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    delete_tag_v1_tags__tag_id__delete: {
+        parameters: {
+            query: {
+                confirm: boolean;
+                expected_revision: number;
+                operation_id: string;
+            };
+            header?: never;
+            path: {
+                tag_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "operation_id": "00000000-0000-0000-0000-000000000064",
+                     *       "outcome": "applied",
+                     *       "revision": 2
+                     *     }
+                     */
+                    "application/json": components["schemas"]["OperationReceipt"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    patch_tag_v1_tags__tag_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tag_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "expected_revision": 1,
+                 *       "name": "Favorites",
+                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
+                 *     }
+                 */
+                "application/json": components["schemas"]["NamedPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "entry_count": 0,
+                     *       "name": "Adventure",
+                     *       "revision": 1,
+                     *       "tag_id": "00000000-0000-0000-0000-000000000033"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Tag"];
+                };
+            };
+            /** @description The request is malformed. */
+            400: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "BAD_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request is malformed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Sign in to continue. */
+            401: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "WWW-Authenticate"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "UNAUTHENTICATED",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Sign in to continue.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request is not permitted. */
+            403: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Request is not permitted.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Requested resource is unavailable. */
+            404: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "NOT_FOUND",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "Requested resource is unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body did not arrive in time. */
+            408: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REQUEST_TIMEOUT",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body did not arrive in time.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request conflicts with the current resource state. */
+            409: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "REVISION_CONFLICT",
+                     *         "details": {
+                     *           "current_revision": 2,
+                     *           "expected_revision": 1,
+                     *           "resource_type": "library_entry",
+                     *           "retry_mode": "review"
+                     *         },
+                     *         "field_errors": null,
+                     *         "message": "The request conflicts with the current resource state.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The request body exceeds the allowed size. */
+            413: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "PAYLOAD_TOO_LARGE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The request body exceeds the allowed size.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INVALID_REQUEST",
+                     *         "details": null,
+                     *         "field_errors": [
+                     *           {
+                     *             "code": "invalid",
+                     *             "field": "body",
+                     *             "message": "The value is invalid."
+                     *           }
+                     *         ],
+                     *         "message": "Request validation failed.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description The service is temporarily unavailable. */
+            503: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Retry-After"?: string;
+                    "X-Request-ID"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNAVAILABLE",
+                     *         "details": null,
+                     *         "field_errors": null,
+                     *         "message": "The service is temporarily unavailable.",
+                     *         "request_id": "00000000-0000-0000-0000-000000000063"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     version_v1_version_get: {
         parameters: {
             query?: never;
@@ -8730,8 +16963,8 @@ export interface operations {
                     /**
                      * @example {
                      *       "api": "v1",
-                     *       "contract_version": "1.4.0",
-                     *       "version": "0.3.0"
+                     *       "contract_version": "1.5.0",
+                     *       "version": "0.4.0"
                      *     }
                      */
                     "application/json": components["schemas"]["VersionInfo"];

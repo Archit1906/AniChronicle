@@ -8,8 +8,8 @@ export function gatewayPath(method: string, segments: string[]): string | null {
   if (segments.some(segment => !/^[a-z0-9-]+$/i.test(segment))) return null;
   const path = segments.join("/");
   if (method === "PATCH" && path === "me") return "/v1/me";
-  if (method === "GET" && ["catalog/search","catalog/candidates","library","dashboard","activity"].includes(path)) return "/v1/" + path;
-  if (method === "POST" && ["catalog/manual","library"].includes(path)) return "/v1/" + path;
+  if (method === "GET" && ["catalog/search","catalog/candidates","library","dashboard","activity","collections","tags","franchises","releases"].includes(path)) return "/v1/" + path;
+  if (method === "POST" && ["catalog/manual","library","library/bulk","collections","tags","franchises","releases"].includes(path)) return "/v1/" + path;
   if (method === "GET" && segments.length === 5 && segments[0] === "catalog" && segments[1] === "candidates") {
     const [, , provider, kind, sourceId] = segments;
     const validKitsu = provider === "kitsu" && ["anime","manga"].includes(kind) && /^[1-9][0-9]{0,15}$/.test(sourceId);
@@ -21,9 +21,22 @@ export function gatewayPath(method: string, segments: string[]): string | null {
   if (segments.length === 4 && segments[0] === "catalog" && segments[1] === "titles" && isUuid(segments[2]) && segments[3] === "units" && ["GET","POST"].includes(method)) return "/v1/" + path;
   if (segments.length === 5 && segments[0] === "catalog" && segments[1] === "titles" && isUuid(segments[2]) && segments[3] === "units" && isUuid(segments[4]) && method === "PATCH") return "/v1/" + path;
   if (segments[0] === "sessions" && isUuid(segments[1]) && segments.length === 4 && segments[2] === "progress" && segments[3] === "preview" && method === "POST") return "/v1/" + path;
+  if (segments.length===4 && segments[0]==="catalog" && segments[1]==="titles" && isUuid(segments[2]) && segments[3]==="refresh" && ["GET","POST"].includes(method)) return "/v1/"+path;
+  if (segments[0]==="collections" && isUuid(segments[1])) {
+    if (segments.length===2 && ["GET","PATCH","DELETE"].includes(method)) return "/v1/"+path;
+    if (segments.length===4 && segments[2]==="items" && isUuid(segments[3]) && ["POST","DELETE"].includes(method)) return "/v1/"+path;
+  }
+  if (segments[0]==="tags" && isUuid(segments[1]) && segments.length===2 && ["PATCH","DELETE"].includes(method)) return "/v1/"+path;
+  if (segments[0]==="franchises" && isUuid(segments[1])) {
+    if (segments.length===2 && ["GET","PATCH"].includes(method)) return "/v1/"+path;
+    if (segments.length===3 && segments[2]==="relations" && method==="POST") return "/v1/"+path;
+    if (segments.length===4 && isUuid(segments[3]) && ((segments[2]==="relations" && ["PATCH","DELETE"].includes(method)) || (segments[2]==="titles" && method==="DELETE"))) return "/v1/"+path;
+  }
+  if (segments[0]==="releases" && isUuid(segments[1]) && segments.length===2 && method==="PATCH") return "/v1/"+path;
   if (segments[0] === "library" && isUuid(segments[1])) {
     if (segments.length === 2 && ["GET","PATCH","DELETE"].includes(method)) return "/v1/" + path;
     if (segments.length === 3 && segments[2] === "sessions" && ["GET","POST"].includes(method)) return "/v1/" + path;
+    if (segments.length===4 && segments[2]==="tags" && isUuid(segments[3]) && ["POST","DELETE"].includes(method)) return "/v1/"+path;
   }
   if (segments[0] === "sessions" && isUuid(segments[1]) && segments.length === 3 &&
     ((segments[2] === "progress" && ["GET","POST"].includes(method)) || (segments[2] === "complete" && method === "POST"))) return "/v1/" + path;
@@ -38,10 +51,16 @@ export function gatewayRequestAllowed(request: Request, config: AuthConfig): boo
   if (request.method === "GET") {
     if (path === "catalog/search") allowed = [...page,"query","medium","reading_type","sort"];
     else if (path === "catalog/candidates") allowed = ["query","media_type","offset","limit"];
-    else if (path === "library") allowed = [...page,"query","medium","reading_type","status","genre","sort"];
+    else if (path === "library") allowed = [...page,"query","medium","reading_type","status","genre","sort","favorite","tag_id","collection_id"];
+    else if (["collections","tags","franchises"].includes(path)) allowed = page;
+    else if (path === "releases") allowed = [...page,"from_date","to_date","medium","tracked_only","include_unknown","title_id"];
     else if (path === "activity") allowed = [...page,"from_date","to_date","medium","title_id","session_id","action","unknown_date"];
     else if (/(\/units|\/sessions|\/progress)$/.test(path)) allowed = page;
-  } else if (request.method === "DELETE" && path.startsWith("library/")) allowed = ["operation_id","expected_revision","confirm"];
+  } else if (request.method === "DELETE") {
+    allowed=["operation_id","expected_revision","confirm"];
+    if (path.startsWith("collections/") && path.includes("/items/")) allowed=["operation_id","expected_revision","entry_revision"];
+    if (path.startsWith("library/") && path.includes("/tags/")) allowed=["operation_id","expected_revision","tag_revision"];
+  }
   if (url.search.length > 2048 || [...url.searchParams].some(([name,value]) => !allowed.includes(name) || value.length > 512 || url.searchParams.getAll(name).length !== 1)) return false;
   return request.method === "GET" || (
     ["POST","PATCH","DELETE"].includes(request.method) && sameOrigin(request.headers, config.appOrigin) &&

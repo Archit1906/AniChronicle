@@ -1,0 +1,191 @@
+/** Local real-auth Phase 6B organization and calendar acceptance. */
+import assert from "node:assert/strict";
+import {randomUUID,randomBytes} from "node:crypto";
+import {mkdir} from "node:fs/promises";
+import {resolve} from "node:path";
+import {chromium,expect as baseExpect} from "@playwright/test";
+const expect=baseExpect.configure({timeout:60000});
+if(process.env.ANI_RUN_AUTH_PROOF!=="true"||process.env.APP_ENV!=="local")throw Error("Local proof opt-in required");
+const origin="http://127.0.0.1:3304";
+const out=resolve(process.env.ANI_SCREENSHOT_DIR??"../docs/phase6b-screenshots");
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||"msedge",headless:true});
+const context=await browser.newContext({viewport:{width:1440,height:1000}});
+const page=await context.newPage();
+page.setDefaultTimeout(60000);
+const email="phase6b-"+randomUUID()+"@example.com",password=randomBytes(24).toString("hex");
+async function api(path){const response=await page.request.get(origin+"/api/v1"+path);assert.equal(response.status(),200);return response.json();}
+async function capture(name){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:resolve(out,name+".png"),fullPage:true,animations:"disabled"});}
+async function signIn(p,register,emailAddress=email,pw=password){
+  await p.goto(origin+"/login"+(register?"?mode=register":""));
+  await p.getByLabel("Email address").fill(emailAddress);
+  await p.getByLabel("Password",{exact:true}).fill(pw);
+  await p.getByRole("button",{name:register?"Create account":"Sign in",exact:true}).click();
+  await expect(p).toHaveURL(/\/(account|dashboard|onboarding)$/);
+}
+async function create(title,kind,options={}){
+  await page.goto(origin+"/discover?manual=1");
+  await page.getByLabel("Title",{exact:true}).fill(title);
+  await page.getByLabel("Media type").selectOption(kind);
+  if(options.total)await page.getByLabel(kind==="anime"?"Episode total (optional)":"Chapter total (optional)").fill(String(options.total));
+  if(options.synopsis)await page.getByLabel("Synopsis",{exact:true}).fill(options.synopsis);
+  if(options.rating)await page.getByLabel("Content rating (manual)").selectOption(options.rating);
+  await page.getByLabel("Library status").selectOption("active");
+  await page.getByRole("dialog").getByRole("button",{name:"Add to library",exact:true}).click();
+  await expect(page).toHaveURL(/\/title\/[a-f0-9-]+$/);
+  return page.url().split("/").at(-1);
+}
+async function selectAll(){
+  await page.getByRole("button",{name:"Select titles",exact:true}).click();
+  await page.getByRole("button",{name:"Select all visible",exact:true}).click();
+}
+async function batch(action,target){
+  await page.getByLabel("Bulk action",{exact:true}).selectOption(action);
+  if(target)await page.getByLabel("Target",{exact:true}).selectOption(target);
+  await page.getByRole("button",{name:"Review selection",exact:true}).click();
+  await page.getByRole("button",{name:"Confirm batch",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+}
+async function openCollection(){
+  await page.goto(origin+"/collections");
+  await page.getByRole("link",{name:"Synthetic weekend",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Synthetic weekend",exact:true})).toBeVisible();
+}
+try {
+  await signIn(page,true);
+  const anime=await create("Synthetic Organization Anime","anime",{total:3,synopsis:"A synthetic hidden synopsis for spoiler testing",rating:"general"});
+  await page.getByRole("button",{name:"Favorite: Synthetic Organization Anime",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Remove favorite: Synthetic Organization Anime",exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Log episode 1",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Log episode 2",exact:true})).toBeVisible();
+  const reading=await create("Synthetic Organization Manhwa","manhwa",{total:5});
+  await page.goto(origin+"/collections");
+  await page.getByRole("button",{name:"Create collection",exact:true}).click();
+  await page.getByLabel("Name",{exact:true}).fill("Synthetic weekend");
+  await page.getByLabel("Description",{exact:true}).fill("A mixed private watchlist");
+  await page.getByRole("dialog").getByRole("button",{name:"Create collection",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button",{name:"Create tag",exact:true}).click();
+  await page.getByLabel("Name",{exact:true}).fill("Synthetic adventure");
+  await page.getByRole("dialog").getByRole("button",{name:"Create tag",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const collection=(await api("/collections")).items[0],tag=(await api("/tags")).items[0];
+  assert.ok(collection.collection_id&&tag.tag_id);
+  await page.goto(origin+"/library/all");
+  await selectAll();
+  await batch("favorite");
+  await expect(page.getByText("1 updated, 1 already unchanged.",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Select all visible",exact:true}).click();
+  await batch("add_collection",collection.collection_id);
+  await page.getByRole("button",{name:"Select all visible",exact:true}).click();
+  await batch("apply_tag",tag.tag_id);
+  await page.getByRole("button",{name:"Select all visible",exact:true}).click();
+  await capture("bulk-library");
+  await page.getByRole("button",{name:"Cancel selection",exact:true}).click();
+  await page.getByLabel("Tag",{exact:true}).selectOption(tag.tag_id);
+  await expect(page.getByRole("heading",{name:"Synthetic Organization Anime",exact:true})).toBeVisible();
+  assert.equal((await api("/library?tag_id="+tag.tag_id)).items.length,2);
+  await openCollection();
+  await expect(page.getByRole("heading",{name:"Synthetic Organization Manhwa",exact:true})).toBeVisible();
+  await page.getByLabel("Search collection",{exact:true}).fill("Manhwa");
+  await expect(page.getByRole("heading",{name:"Synthetic Organization Anime",exact:true})).toHaveCount(0);
+  await page.getByLabel("Search collection",{exact:true}).fill("");
+  await page.getByLabel("Collection view",{exact:true}).selectOption("list");
+  await capture("mixed-collection");
+  const listRow=page.locator(".unit-row").filter({hasText:"Synthetic Organization Manhwa"});
+  await listRow.getByRole("button",{name:"Remove from collection",exact:true}).click();
+  await page.getByRole("button",{name:"Confirm removal",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  assert.equal((await api("/collections/"+collection.collection_id)).entry_ids.length,1);
+  const entries=(await api("/library")).items;
+  const readEntry=entries.find(item=>item.title.title_id===reading);
+  await page.getByLabel("Add existing library title",{exact:true}).selectOption(readEntry.entry_id);
+  await page.getByRole("button",{name:"Add to collection",exact:true}).click();
+  await expect(page.getByText("Title added to collection.",{exact:true})).toBeVisible();
+  await page.goto(origin+"/collections");
+  await expect(page.getByRole("link",{name:"Synthetic weekend",exact:true})).toBeVisible();
+  await capture("collections-index");
+  await page.goto(origin+"/collections/favorites");
+  await expect(page.getByRole("heading",{name:"Synthetic Organization Anime",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Synthetic Organization Manhwa",exact:true})).toBeVisible();
+  await capture("favorites");
+  await page.goto(origin+"/title/"+anime);
+  await expect(page.getByText("Synopsis hidden by spoiler protection.",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Reveal synopsis",exact:true}).click();
+  await expect(page.getByText("A synthetic hidden synopsis for spoiler testing",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Check metadata refresh",exact:true}).click();
+  await expect(page.getByText("Refresh unavailable. Metadata and personal history were retained.",{exact:true})).toBeVisible();
+  const saved=(await api("/library")).items.find(item=>item.title.title_id===anime);
+  assert.equal(saved.progress.completed_canonical,1);
+  await page.getByRole("button",{name:"Create franchise",exact:true}).click();
+  await page.getByLabel("Franchise name",{exact:true}).fill("Synthetic saga");
+  await page.getByRole("dialog").getByRole("button",{name:"Create franchise",exact:true}).click();
+  await expect(page).toHaveURL(/\/franchise\/[0-9a-f-]+$/);
+  const franchise=page.url().split("/").at(-1);
+  await page.getByRole("button",{name:"Link related title",exact:true}).click();
+  await page.getByRole("combobox",{name:"Related title",exact:true}).selectOption(reading);
+  await page.getByLabel("Relationship type",{exact:true}).selectOption("adaptation");
+  await page.getByRole("button",{name:"Confirm link",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button",{name:"Reveal related titles",exact:true}).click();
+  await expect(page.getByText("adaptation · Manual relationship",{exact:true})).toBeVisible();
+  await capture("franchise");
+  await page.goto(origin+"/calendar");
+  const today=new Date().toISOString().slice(0,10);
+  await page.getByRole("button",{name:"Add manual release",exact:true}).click();
+  await page.getByRole("dialog").getByRole("combobox",{name:"Title",exact:true}).selectOption(anime);
+  await page.getByLabel("Episode or chapter label (optional)").fill("2");
+  await page.getByLabel("Date certainty",{exact:true}).selectOption("confirmed");
+  await page.getByLabel("Scheduled date",{exact:true}).fill(today);
+  await page.getByRole("button",{name:"Save release",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.locator(".calendar-event").filter({hasText:"Synthetic Organization Anime"}).click();
+  await page.getByRole("button",{name:"Edit release",exact:true}).click();
+  const tomorrow=new Date(today+"T00:00:00Z");tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
+  await page.getByLabel("Scheduled date",{exact:true}).fill(tomorrow.toISOString().slice(0,10));
+  await page.getByRole("button",{name:"Save release",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const event=(await api("/releases")).items[0];assert.equal(event.release_state,"rescheduled");assert.equal(event.previous_on,today);
+  await page.getByRole("button",{name:"Add manual release",exact:true}).click();
+  await page.getByRole("dialog").getByRole("combobox",{name:"Title",exact:true}).selectOption(reading);
+  await page.getByRole("button",{name:"Save release",exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("Unknown release dates",{exact:true})).toBeVisible();
+  await capture("release-calendar");
+  await page.getByLabel("Calendar view",{exact:true}).selectOption("week");
+  await expect(page.locator(".calendar-agenda").filter({hasText:"Synthetic Organization Anime"})).toBeVisible();
+  await capture("weekly-agenda");
+  await page.goto(origin+"/settings");
+  await page.getByLabel("Content visibility",{exact:true}).selectOption("known_general_only");
+  await page.getByRole("button",{name:"Save preferences",exact:true}).click();
+  await expect(page.getByText("Account preferences saved.",{exact:true})).toBeVisible();
+  await page.goto(origin+"/library/all");
+  await expect(page.getByRole("heading",{name:"Synthetic Organization Anime",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Synthetic Organization Manhwa",exact:true})).toHaveCount(0);
+  await page.goto(origin+"/title/"+reading);
+  await expect(page.getByRole("heading",{name:"Content filtered by your preferences",exact:true})).toBeVisible();
+  await capture("spoiler-content-filter");
+  await page.goto(origin+"/settings");await page.getByLabel("Content visibility",{exact:true}).selectOption("show");
+  await page.getByRole("button",{name:"Save preferences",exact:true}).click();
+  await expect(page.getByText("Account preferences saved.",{exact:true})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(origin+"/collections");
+  await expect(page.getByRole("link",{name:"Synthetic weekend",exact:true})).toBeVisible();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+  await capture("mobile-collections");
+  await page.goto(origin+"/settings");await page.getByRole("button",{name:"Sign out",exact:true}).click();
+  await expect(page).toHaveURL(/\/login/);
+  await signIn(page,false);
+  assert.equal((await api("/collections/"+collection.collection_id)).entry_count,2);
+  assert.equal((await api("/franchises/"+franchise)).titles.length,2);
+  assert.equal((await api("/releases")).items.length,2);
+  const outsider=await browser.newContext(); const foreign=await outsider.newPage();
+  await signIn(foreign,true,"phase6b-other-"+randomUUID()+"@example.com",randomBytes(24).toString("hex"));
+  await foreign.goto(origin+"/dashboard");
+  await expect(foreign.getByText("Your library is empty",{exact:true})).toBeVisible();
+  for(const path of ["/collections/"+collection.collection_id,"/franchises/"+franchise]){
+    assert.equal((await foreign.request.get(origin+"/api/v1"+path)).status(),404);
+  }
+  console.log("PASS: favorites, collections, tags, atomic library batch, franchise relationships, manual releases and rescheduling, metadata gate, spoiler/content visibility, mobile and sign-in persistence, account denial.");
+}catch(error){console.error("Phase 6B proof stopped at",page.url(),(await page.locator("main").innerText().catch(()=>"(main unavailable)")).slice(0,2000));throw error;}
+finally{await browser.close();}

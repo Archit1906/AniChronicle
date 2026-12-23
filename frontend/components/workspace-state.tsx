@@ -34,6 +34,7 @@ type State = {
   patchUnit: (entryId: string, unitId: string, fields: UnitEditFields, revision: number) => Promise<boolean>;
   finishPass: (sessionId: string, revision: number) => Promise<boolean>;
   startPass: (id: string) => Promise<boolean>;
+  organize: (name:string, fields:unknown, action:(operationId:string)=>Promise<unknown>, success:string, after?:()=>void) => Promise<boolean>;
   saveProfile: (fields: ProfileFields) => Promise<boolean>;
   undo: (sessionId: string, eventId: string) => Promise<boolean>;
   notify: (message: string) => void;
@@ -68,10 +69,13 @@ async function readPages<T>(read: (cursor: string | null) => Promise<Page<T>>) {
   return items;
 }
 async function loadData(signal: AbortSignal): Promise<PreviewData> {
-  const [titles, library, dashboard] = await Promise.all([
+  const [titles, library, dashboard, collections, tags, franchises] = await Promise.all([
     readPages(cursor => coreApi.catalogue({ cursor, limit: 100 }, signal)),
     readPages(cursor => coreApi.library({ cursor, limit: 100 }, signal)),
     coreApi.dashboard(signal),
+    readPages(cursor=>coreApi.collections({cursor,limit:100},signal)),
+    readPages(cursor=>coreApi.tags({cursor,limit:100},signal)),
+    readPages(cursor=>coreApi.franchises({cursor,limit:100},signal)),
   ]);
   const entries: PreviewEntry[] = [];
   for (const entry of library) {
@@ -89,7 +93,7 @@ async function loadData(signal: AbortSignal): Promise<PreviewData> {
     }
     entries.push({...entry, sessions, activeSession:sessions.length-1});
   }
-  return {titles, entries, activity:dashboard.recent_activity, dashboard,
+  return {titles, entries, collections,tags,franchises,activity:dashboard.recent_activity, dashboard,
     aliases: Object.fromEntries(titles.map(t=>[t.title_id,t.aliases])),
     formats: Object.fromEntries(titles.map(t=>[t.title_id,t.format ?? "unknown"])),
   };
@@ -184,7 +188,7 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
     const existing = data?.titles.some(item => item.title_id === title.title_id);
     const manual = {
       display_title:title.display_title,medium:title.medium,reading_type:title.reading_type,
-      episode_total:title.episode_total,chapter_total:title.chapter_total,volume_total:title.volume_total,
+      episode_total:title.episode_total,chapter_total:title.chapter_total,volume_total:title.volume_total,content_rating:title.content_rating,
       aliases:title.aliases ?? [],genres:title.genres ?? [],format:title.format,synopsis:title.synopsis,
       start_date:title.start_date,end_date:title.end_date,release_status:title.release_status,
       add_to_library:addToLibrary,initial_status:status,
@@ -214,7 +218,7 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
   }
   async function editTitle(title:Title) {
     const fields = {expected_revision:title.revision,display_title:title.display_title,
-      aliases:title.aliases,format:title.format,synopsis:title.synopsis,genres:title.genres,release_status:title.release_status,
+      aliases:title.aliases,format:title.format,synopsis:title.synopsis,genres:title.genres,release_status:title.release_status,content_rating:title.content_rating,
       start_date:title.start_date,end_date:title.end_date,episode_total:title.episode_total,chapter_total:title.chapter_total,volume_total:title.volume_total};
     const command = {operation_id:uuid(),...fields};
     return mutate({key:commandKey("metadata",[title.title_id,fields]),
@@ -307,6 +311,10 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
     const command={operation_id:uuid(),...fields};
     return mutate({key:commandKey("session",[id,fields]),operation:async()=>{await coreApi.start(id,command);},success:"New session saved."});
   }
+  async function organize(name:string,fields:unknown,action:(operationId:string)=>Promise<unknown>,success:string,after?:()=>void) {
+    const operationId=uuid();
+    return mutate({key:commandKey(name,fields),operation:async()=>{await action(operationId);},success,after});
+  }
   async function saveProfile(fields:ProfileFields) {
     if(!profile)return false;
     const body={expected_revision:profile.revision,...fields};
@@ -320,7 +328,7 @@ export default function WorkspaceState({ children, catalogueCapabilities }: { ch
     const command={operation_id:uuid(),...fields};
     return mutate({key:commandKey("undo",[sessionId,fields]),operation:async()=>{await coreApi.log(sessionId,command);},success:"Correction saved."});
   }
-  return <Context.Provider value={{catalogueCapabilities,data,profile,scenario,pending,retry,add,addCandidate,editTitle,edit,remove,next,log,progressCommand,createUnit,patchUnit,finishPass,startPass,saveProfile,undo,notify:setMessage}}>
+  return <Context.Provider value={{catalogueCapabilities,data,profile,scenario,pending,retry,add,addCandidate,editTitle,edit,remove,next,log,progressCommand,createUnit,patchUnit,finishPass,startPass,organize,saveProfile,undo,notify:setMessage}}>
     {children}
     {message && <div className="toast" role="status"><span>{message}</span>
       {retryAction && <button className="btn" disabled={pending} onClick={retryAction}>Retry request</button>}

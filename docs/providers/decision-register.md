@@ -223,3 +223,7 @@ Official sources:
 ### Phase 5 acceptance audit
 
 Kitsu remains PENDING and disabled. Its adapter, synthetic tests and candidate gates were retained. Live discovery and metadata/artwork import remain gated. The manual catalogue, library and progress acceptance suite is independent of provider approval. See the [completion report](../phase5-completion-report.md).
+
+## Phase 6B provider gate
+
+The manual calendar, private franchise links and metadata availability reporting are implemented independently of provider permission. Live Kitsu/MAL access, external release schedules, verified provider relationship ingestion, artwork and metadata refresh remain disabled. Explicit refresh requests return a typed manual/provider-disabled status with existing provenance, missing fields and mismatch indication; they leave all personal records and metadata untouched. No new providers were introduced.

@@ -298,3 +298,7 @@ ActivityEvent adds nullable unit_id and unit_kind and an undo_eligible flag deri
 ## Contract v1.4.0 - advanced tracking
 
 Private unit create/edit and range preview are operational. ProgressCommand adds explicit range, batch skip/clear, date correction, operation reversal, optional note and confirmed historical-session actions. Session, Unit and ActivityEvent add independent volume, edition, completion precision and event provenance fields. ActivityQuery adds filters and switches activity paging to an opaque recording-time/UUID cursor. Dashboard distinguishes currently completed library status, distinct historical completed titles and all completed sessions. See the [Phase 6A report](phase6a-report.md) for paths and revision semantics.
+
+## Contract v1.5.0 - library organization, franchise and calendar
+
+Adds authenticated collection/tag CRUD and membership routes, /v1/library/bulk, private franchise/relationship operations, manual release routes and gated metadata refresh status. Library filters accept favorite, tag_id and collection_id. All writes require verified identity and operation IDs, with target and affected entry revisions for membership/batch commands. Provider refresh reports current availability, missing fields and discrepancies without performing unauthorized requests. The gateway admits only the implemented paths/methods and bounded query parameters. See the [Phase 6B report](phase6b-report.md).

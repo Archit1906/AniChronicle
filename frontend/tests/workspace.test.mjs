@@ -102,3 +102,11 @@ test("community ratings retain the source scale and missing scores", () => {
   assert.equal(communityRatingLabel(null), null);
   assert.equal(communityRatingLabel({value:101,scale:100}), null);
 });
+
+test("content visibility never treats an unknown rating as general content", async () => {
+  const {contentVisible}=await import("../lib/workspace-model.ts");
+  assert.equal(contentVisible({content_rating:null},"known_general_only"),false);
+  assert.equal(contentVisible({content_rating:"mature"},"hide_mature"),false);
+  assert.equal(contentVisible({content_rating:"general"},"known_general_only"),true);
+  assert.equal(contentVisible({content_rating:null},"show"),true);
+});

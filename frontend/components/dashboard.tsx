@@ -4,6 +4,8 @@ import { useState } from "react";
 import { displayOccurrence, HistoricalDateFields, useHistoricalDate } from "./advanced-tracking";
 import { BookOpen, Monitor, Check, Bookmark, ArrowRight } from "lucide-react";
 import { useWorkspace, PreviewBoundary } from "./workspace-state";
+import { FavoriteToggle } from "./organization-controls";
+import { UpcomingReleases } from "./calendar";
 import {
   AddTitleLink,
   ButtonLink,
@@ -15,7 +17,7 @@ import {
   SectionHeading,
 } from "./ui";
 import {
-  kindLabel,
+  kindLabel, contentVisible,
   type Activity,
   type PreviewEntry,
 } from "../lib/workspace-model";
@@ -60,7 +62,7 @@ function Continue({ entry }: { entry: PreviewEntry }) {
         </p>
         <ProgressDisplay progress={entry.progress} />
       </div>
-      <QuickLog entry={entry} />
+      <div className="actions"><FavoriteToggle entry={entry}/><QuickLog entry={entry} /></div>
     </article>
   );
 }
@@ -132,9 +134,9 @@ export function ActivityRows({ events, detailed=false }: { events: Activity[];de
   );
 }
 export default function Dashboard() {
-  const { data } = useWorkspace();
+  const { data,profile } = useWorkspace();
   const entries = data?.entries ?? [];
-  const continueEntries = data?.dashboard?.continue_items.map(item=>entries.find(entry=>entry.entry_id===item.entry_id)).filter((entry):entry is PreviewEntry=>!!entry) ?? entries;
+  const continueEntries = (data?.dashboard?.continue_items.map(item=>entries.find(entry=>entry.entry_id===item.entry_id)).filter((entry):entry is PreviewEntry=>!!entry) ?? entries).filter(entry=>contentVisible(entry.title,profile?.preferences?.mature_filter));
   const watching = continueEntries.filter(
     (entry) => entry.status === "active" && entry.title.medium === "anime",
   );
@@ -248,7 +250,7 @@ export default function Dashboard() {
                   label="View activity"
                 />
                 {data.activity.length ? (
-                  <ActivityRows events={(data.dashboard?.recent_activity ?? data.activity).slice(0, 4)} />
+                  <ActivityRows events={(data.dashboard?.recent_activity ?? data.activity).filter(event=>contentVisible(event.title,profile?.preferences?.mature_filter)).slice(0, 4)} />
                 ) : (
                   <EmptyState title="No recent activity">
                     Log a unit to see it here.
@@ -257,16 +259,7 @@ export default function Dashboard() {
               </section>
               <section>
                 <SectionHeading title="Upcoming releases" />
-                <div className="state-panel">
-                  <h3>Release dates unavailable</h3>
-                  <p>
-                    No reliable release schedule is available in the manual-tracking
-                    preview.
-                  </p>
-                  <Link className="text-link" href="/calendar" prefetch={false}>
-                    Calendar availability <ArrowRight size={15} />
-                  </Link>
-                </div>
+                <div className="state-panel"><UpcomingReleases/></div>
               </section>
             </div>
             <Link className="text-link" href="/statistics" prefetch={false}>

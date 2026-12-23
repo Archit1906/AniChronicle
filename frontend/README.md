@@ -54,3 +54,7 @@ The workspace pins contract 1.3.0, with per-unit undo eligibility and completed 
 ## Phase 6A tracking and activity
 
 The title Progress tab provides a paginated checklist with private units, session selection, independent volume progress, batch controls, and historical dates/notes. The History tab and Activity page use real authenticated timeline queries. Run the opt-in `scripts/probe-phase6a.mjs` against the disposable Auth/API proof stack with fixture mode disabled. See the [Phase 6A report](../docs/phase6a-report.md).
+
+## Phase 6B organization and calendar
+
+Collections and Favorites include search/sort/view controls, private tags and explicit group membership. Anime/reading libraries have reviewed atomic multi-selection actions. Franchise and calendar pages use authenticated real API data. The calendar supports the month grid and weekly agenda with manual date certainty/rescheduling; settings govern spoiler/content visibility. The opt-in `scripts/probe-phase6b.mjs` uses the disposable local Auth stack. See the [report](../docs/phase6b-report.md).

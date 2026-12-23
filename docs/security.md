@@ -242,3 +242,7 @@ The existing authenticated owner scope, RLS and transaction-local identity are r
 ## Phase 6A advanced tracking boundary
 
 Unit create and correction require verified ownership of an existing non-archived entry; patch additionally requires ownership of the specific private unit. Shared rows stay protected by RLS. Batch and operation undo validate unit/session references, revision and latest event eligibility before committing; any failure rolls back. The gateway allowlist adds only the operational unit-write and range-preview routes and bounded activity filters. The event ledger remains append-only to the runtime role.
+
+## Phase 6B organization boundaries
+
+Private collections, tags, franchises and release schedules use forced RLS. Compound owner references prevent cross-account membership even in direct runtime-role SQL. The database validates private title visibility for franchise/release foreign keys. Collection and tag delete only remove associations and invalidate affected entry revisions. Batch commands validate every selected entry and target revision, then commit or roll back with the operation receipt. The authenticated gateway checks exact paths, query fields and Origin/CSRF. Spoiler and content controls affect presentations within the user's authenticated account.

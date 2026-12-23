@@ -120,6 +120,7 @@ media_titles = table(
     Column("episode_total", Integer),
     Column("chapter_total", Integer),
     Column("volume_total", Integer),
+    Column("content_rating", String(12)),
     Column("source_rating", Numeric(8, 3)),
     Column("source_rating_scale", Numeric(8, 3)),
     Column("metadata_state", String(20), nullable=False, server_default="manual"),
@@ -133,6 +134,7 @@ media_titles = table(
         "medium",
     ),
     check("episode_total >= 0 AND chapter_total >= 0 AND volume_total >= 0", "totals"),
+    check("content_rating IN ('general','mature')", "content_rating"),
     check(
         """(metadata_state='manual' AND owner_user_id IS NOT NULL) OR
           (metadata_state IN ('provider','fixture') AND owner_user_id IS NULL)""",
@@ -218,6 +220,25 @@ media_relations = table(
     owner("owner_user_id", True),
     Column("relation_type", String(40), nullable=False),
     Column("provenance", Text),
+    uuid("franchise_id"),
+    rev(),
+    fk(
+        ["owner_user_id", "franchise_id"],
+        ["ani.franchises.user_id", "ani.franchises.id"],
+        "fk_relation_franchise",
+        ondelete="CASCADE",
+    ),
+    fk(
+        ["franchise_id", "from_title_id"],
+        ["ani.franchise_titles.franchise_id", "ani.franchise_titles.title_id"],
+        "fk_relation_from_member",
+    ),
+    fk(
+        ["franchise_id", "to_title_id"],
+        ["ani.franchise_titles.franchise_id", "ani.franchise_titles.title_id"],
+        "fk_relation_to_member",
+    ),
+    check("franchise_id IS NULL OR owner_user_id IS NOT NULL", "private_franchise"),
     check("from_title_id <> to_title_id", "no_self"),
 )
 Index(
@@ -459,6 +480,122 @@ unit_progress = table(
 Index("ix_projection_state", unit_progress.c.session_id, unit_progress.c.state)
 
 
+collections = table(
+    "collections",
+    pk(),
+    owner(),
+    Column("name", String(100), nullable=False),
+    Column("normalized_name", String(400), nullable=False),
+    Column("description", Text),
+    rev(),
+    *stamps(),
+    unique("user_id", "id", name="uq_collection_owner"),
+    unique("user_id", "normalized_name", name="uq_collection_name"),
+    check("revision > 0", "revision"),
+)
+collection_items = table(
+    "collection_items",
+    owner(),
+    uuid("collection_id", primary_key=True),
+    uuid("entry_id", primary_key=True),
+    fk(
+        ["user_id", "collection_id"],
+        ["ani.collections.user_id", "ani.collections.id"],
+        "fk_collection_item_owner",
+        ondelete="CASCADE",
+    ),
+    fk(
+        ["user_id", "entry_id"],
+        ["ani.library_entries.user_id", "ani.library_entries.id"],
+        "fk_collection_item_entry",
+    ),
+)
+tags = table(
+    "tags",
+    pk(),
+    owner(),
+    Column("name", String(100), nullable=False),
+    Column("normalized_name", String(400), nullable=False),
+    rev(),
+    *stamps(),
+    unique("user_id", "id", name="uq_tag_owner"),
+    unique("user_id", "normalized_name", name="uq_tag_name"),
+    check("revision > 0", "revision"),
+)
+entry_tags = table(
+    "entry_tags",
+    owner(),
+    uuid("entry_id", primary_key=True),
+    uuid("tag_id", primary_key=True),
+    fk(
+        ["user_id", "entry_id"],
+        ["ani.library_entries.user_id", "ani.library_entries.id"],
+        "fk_entry_tag_entry",
+    ),
+    fk(
+        ["user_id", "tag_id"],
+        ["ani.tags.user_id", "ani.tags.id"],
+        "fk_entry_tag_owner",
+        ondelete="CASCADE",
+    ),
+)
+franchises = table(
+    "franchises",
+    pk(),
+    owner(),
+    Column("name", String(100), nullable=False),
+    Column("normalized_name", String(400), nullable=False),
+    rev(),
+    *stamps(),
+    unique("user_id", "id", name="uq_franchise_owner"),
+    unique("user_id", "normalized_name", name="uq_franchise_name"),
+    check("revision > 0", "revision"),
+)
+franchise_titles = table(
+    "franchise_titles",
+    owner(),
+    uuid("franchise_id", primary_key=True),
+    uuid("title_id", ForeignKey("ani.media_titles.id"), primary_key=True),
+    fk(
+        ["user_id", "franchise_id"],
+        ["ani.franchises.user_id", "ani.franchises.id"],
+        "fk_franchise_title_owner",
+        ondelete="CASCADE",
+    ),
+)
+release_events = table(
+    "release_events",
+    pk(),
+    owner(),
+    uuid("title_id", ForeignKey("ani.media_titles.id"), nullable=False),
+    Column("unit_label", String(100)),
+    Column("scheduled_at", DateTime(timezone=True)),
+    Column("scheduled_on", Date),
+    Column("certainty", String(12), nullable=False),
+    Column("release_state", String(12), nullable=False),
+    Column("previous_at", DateTime(timezone=True)),
+    Column("previous_on", Date),
+    rev(),
+    *stamps(),
+    check("certainty IN ('confirmed','tentative','unknown')", "certainty"),
+    check("release_state IN ('scheduled','cancelled','rescheduled')", "state"),
+    check(
+        "(certainty='unknown' AND scheduled_at IS NULL AND scheduled_on IS NULL) OR "
+        "(certainty IN ('confirmed','tentative') AND "
+        "((scheduled_at IS NOT NULL) <> (scheduled_on IS NOT NULL)))",
+        "schedule_precision",
+    ),
+    check("previous_at IS NULL OR previous_on IS NULL", "previous_precision"),
+    check("revision > 0", "revision"),
+)
+Index(
+    "ix_release_owner_date",
+    release_events.c.user_id,
+    release_events.c.scheduled_on,
+    release_events.c.scheduled_at,
+)
+
+
 # Imperative ORM mapping keeps a single typed SQLAlchemy metadata source for
 # migrations, repositories and later domain services.
 class Profile:
@@ -509,6 +646,34 @@ class UnitProgress:
     pass
 
 
+class Collection:
+    pass
+
+
+class CollectionItem:
+    pass
+
+
+class Tag:
+    pass
+
+
+class EntryTag:
+    pass
+
+
+class Franchise:
+    pass
+
+
+class FranchiseTitle:
+    pass
+
+
+class ReleaseEvent:
+    pass
+
+
 for cls, relation in [
     (Profile, profiles),
     (MediaTitle, media_titles),
@@ -522,5 +687,12 @@ for cls, relation in [
     (SyncOperation, sync_operations),
     (ProgressEvent, progress_events),
     (UnitProgress, unit_progress),
+    (Collection, collections),
+    (CollectionItem, collection_items),
+    (Tag, tags),
+    (EntryTag, entry_tags),
+    (Franchise, franchises),
+    (FranchiseTitle, franchise_titles),
+    (ReleaseEvent, release_events),
 ]:
     mapper_registry.map_imperatively(cls, relation)

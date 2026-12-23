@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { FavoriteToggle } from "./organization-controls";
 import { useEffect, useRef, type ReactNode } from "react";
 import {
   BookOpen,
@@ -423,6 +424,7 @@ export function Poster({
           )}
         </>
       )}
+      {entry&&<FavoriteToggle entry={entry}/>}
       {action}
     </article>
   );

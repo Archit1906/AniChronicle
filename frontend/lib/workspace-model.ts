@@ -19,6 +19,9 @@ export type PreviewEntry = Entry & {
 };
 export type PreviewData = {
   titles: Title[];
+  collections?: import("./contracts/foundation.generated").components["schemas"]["CollectionSummary"][];
+  tags?: import("./contracts/foundation.generated").components["schemas"]["Tag"][];
+  franchises?: import("./contracts/foundation.generated").components["schemas"]["FranchiseSummary"][];
   entries: PreviewEntry[];
   activity: Activity[];
   aliases: Record<string, string[]>;
@@ -264,4 +267,10 @@ export function communityRatingLabel(rating: Title["community_rating"]): string 
   if (!rating || !Number.isFinite(rating.value) || !Number.isFinite(rating.scale) ||
       rating.scale <= 0 || rating.value < 0 || rating.value > rating.scale) return null;
   return `Community rating: ${rating.value} / ${rating.scale}`;
+}
+
+export function contentVisible(title:Pick<Title,"content_rating">,filter:unknown) {
+  if(filter==="known_general_only")return title.content_rating==="general";
+  if(filter==="hide_mature")return title.content_rating!=="mature";
+  return true;
 }

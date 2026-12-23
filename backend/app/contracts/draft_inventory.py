@@ -51,7 +51,6 @@ ENDPOINTS = (
     ep("PATCH", "/catalog/manual/{title_id}", "5", d.ManualResult, d.ManualPatch),
     ep("GET", "/catalog/titles/{title_id}/units", "5/6A", Page[d.Unit], query=PageQuery),
     ep("POST", "/catalog/titles/{title_id}/units", "6A", d.Unit, d.UnitCreate, success_status=201),
-    ep("POST", "/catalog/titles/{title_id}/refresh", "6B", d.TitleDetail, RevisionCommand),
     ep("PATCH", "/catalog/titles/{title_id}/units/{unit_id}", "6A", d.Unit, d.UnitPatch),
     ep("GET", "/library", "5", Page[d.LibraryEntry], query=d.LibraryQuery),
     ep("POST", "/library", "5", d.LibraryResult, d.LibraryAdd, success_status=201),
@@ -73,29 +72,78 @@ ENDPOINTS = (
     ep("POST", "/sessions/{session_id}/resume", "6A", d.Session, d.ResumeCommand),
     ep("GET", "/dashboard", "5", d.Dashboard),
     ep("GET", "/activity", "5/6A", Page[d.ActivityEvent], query=d.ActivityQuery),
-    ep("GET", "/collections", "6B", Page[d.Collection], query=PageQuery),
-    ep("POST", "/collections", "6B", d.Collection, d.NamedCreate, success_status=201),
-    ep("GET", "/collections/{id}", "6B", d.Collection),
-    ep("PATCH", "/collections/{id}", "6B", d.Collection, d.NamedPatch),
-    ep("DELETE", "/collections/{id}", "6B", OperationReceipt, query=RevisionCommand),
-    ep("POST", "/collections/{id}/items/{entry_id}", "6B", d.Collection, RevisionCommand),
-    ep("DELETE", "/collections/{id}/items/{entry_id}", "6B", d.Collection, query=RevisionCommand),
-    ep("GET", "/tags", "6B", Page[d.Tag], query=PageQuery),
-    ep("POST", "/tags", "6B", d.Tag, d.NamedCreate, success_status=201),
-    ep("PATCH", "/tags/{id}", "6B", d.Tag, d.NamedPatch),
-    ep("DELETE", "/tags/{id}", "6B", OperationReceipt, query=RevisionCommand),
-    ep("POST", "/library/{entry_id}/tags/{tag_id}", "6B", d.LibraryResult, RevisionCommand),
-    ep("DELETE", "/library/{entry_id}/tags/{tag_id}", "6B", d.LibraryResult, query=RevisionCommand),
-    ep("GET", "/franchises/{id}", "6B", d.Franchise),
+    ep("GET", "/collections", "6B", Page[d.CollectionSummary], query=PageQuery),
+    ep("POST", "/collections", "6B", d.Collection, d.CollectionCreate, success_status=201),
+    ep("GET", "/collections/{collection_id}", "6B", d.Collection),
+    ep("PATCH", "/collections/{collection_id}", "6B", d.Collection, d.CollectionPatch),
+    ep("DELETE", "/collections/{collection_id}", "6B", OperationReceipt, query=RevisionCommand),
     ep(
         "POST",
-        "/catalog/titles/{id}/relations",
+        "/collections/{collection_id}/items/{entry_id}",
         "6B",
-        d.Relation,
+        d.Collection,
+        d.MembershipCommand,
+    ),
+    ep(
+        "DELETE",
+        "/collections/{collection_id}/items/{entry_id}",
+        "6B",
+        d.Collection,
+        query=d.MembershipCommand,
+    ),
+    ep("GET", "/tags", "6B", Page[d.Tag], query=PageQuery),
+    ep("POST", "/tags", "6B", d.Tag, d.NamedCreate, success_status=201),
+    ep("PATCH", "/tags/{tag_id}", "6B", d.Tag, d.NamedPatch),
+    ep("DELETE", "/tags/{tag_id}", "6B", OperationReceipt, query=RevisionCommand),
+    ep("POST", "/library/{entry_id}/tags/{tag_id}", "6B", d.LibraryResult, d.TagMembershipCommand),
+    ep(
+        "DELETE",
+        "/library/{entry_id}/tags/{tag_id}",
+        "6B",
+        d.LibraryResult,
+        query=d.TagMembershipCommand,
+    ),
+    ep("POST", "/library/bulk", "6B", d.BulkLibraryResult, d.BulkLibraryCommand),
+    ep("GET", "/franchises", "6B", Page[d.FranchiseSummary], query=PageQuery),
+    ep("POST", "/franchises", "6B", d.Franchise, d.FranchiseCreate, success_status=201),
+    ep("GET", "/franchises/{franchise_id}", "6B", d.Franchise),
+    ep("PATCH", "/franchises/{franchise_id}", "6B", d.Franchise, d.NamedPatch),
+    ep(
+        "POST",
+        "/franchises/{franchise_id}/relations",
+        "6B",
+        d.Franchise,
         d.RelationCreate,
         success_status=201,
     ),
-    ep("GET", "/releases", "6B", Page[d.Release], query=d.DateRange),
+    ep(
+        "PATCH",
+        "/franchises/{franchise_id}/relations/{relation_id}",
+        "6B",
+        d.Franchise,
+        d.RelationPatch,
+    ),
+    ep(
+        "DELETE",
+        "/franchises/{franchise_id}/relations/{relation_id}",
+        "6B",
+        d.Franchise,
+        query=RevisionCommand,
+    ),
+    ep(
+        "DELETE",
+        "/franchises/{franchise_id}/titles/{title_id}",
+        "6B",
+        d.Franchise,
+        query=RevisionCommand,
+    ),
+    ep("GET", "/releases", "6B", Page[d.Release], query=d.ReleaseQuery),
+    ep("POST", "/releases", "6B", d.Release, d.ReleaseCreate, success_status=201),
+    ep("PATCH", "/releases/{release_id}", "6B", d.Release, d.ReleasePatch),
+    ep("GET", "/catalog/titles/{title_id}/refresh", "6B", d.MetadataRefreshResult),
+    ep(
+        "POST", "/catalog/titles/{title_id}/refresh", "6B", d.MetadataRefreshResult, RevisionCommand
+    ),
     ep("GET", "/reminders", "6E", Page[d.Reminder], query=PageQuery),
     ep("POST", "/reminders", "6E", d.Reminder, d.ReminderCreate, success_status=201),
     ep("PATCH", "/reminders/{id}", "6E", d.Reminder, d.ReminderPatch),
@@ -350,9 +398,46 @@ def examples() -> tuple[dict[Model, BaseModel], dict[str, BaseModel]]:
         revision=1,
     )
     collections = page(d.Collection, collection)
+    summary_collection = add(
+        d.CollectionSummary,
+        collection_id=collection.collection_id,
+        name=collection.name,
+        entry_count=1,
+        revision=1,
+    )
+    page(d.CollectionSummary, summary_collection)
+    add(d.CollectionCreate, **operation, name="Weekend list", description="Synthetic collection")
+    add(
+        d.CollectionPatch,
+        **revision,
+        name="Weekend list",
+        description="Synthetic edited collection",
+    )
+    add(d.MembershipCommand, **revision, entry_revision=1)
+    add(d.TagMembershipCommand, **revision, tag_revision=1)
+    add(
+        d.BulkLibraryCommand,
+        **operation,
+        entries=[{"entry_id": entry.entry_id, "expected_revision": 1}],
+        action="favorite",
+        favorite=True,
+    )
+    add(d.BulkLibraryResult, **operation, affected=1, unchanged=0)
     tag = add(d.Tag, tag_id=uid(51), name="Adventure", revision=1)
     page(d.Tag, tag)
-    add(d.RelationCreate, **revision, to_title_id=anime.title_id, relation_type="adaptation")
+    add(
+        d.RelationCreate,
+        **revision,
+        from_title_id=reading[1].title_id,
+        to_title_id=anime.title_id,
+        relation_type="adaptation",
+    )
+    add(d.RelationPatch, **revision, relation_type="side_story")
+    add(d.FranchiseCreate, **operation, name="Synthetic series", title_id=anime.title_id)
+    franchise_summary = add(
+        d.FranchiseSummary, franchise_id=uid(52), name="Synthetic series", revision=1, title_count=2
+    )
+    page(d.FranchiseSummary, franchise_summary)
     relation = add(
         d.Relation,
         from_title_id=reading[1].title_id,
@@ -377,6 +462,27 @@ def examples() -> tuple[dict[Model, BaseModel], dict[str, BaseModel]]:
         certainty="unknown",
     )
     page(d.Release, release)
+    add(d.ReleaseQuery, medium="reading", tracked_only=True)
+    add(
+        d.ReleaseCreate,
+        **operation,
+        title_id=anime.title_id,
+        certainty="confirmed",
+        release_on="2026-01-01",
+    )
+    add(
+        d.ReleasePatch,
+        **revision,
+        certainty="tentative",
+        release_on="2026-01-02",
+        release_state="rescheduled",
+    )
+    add(
+        d.MetadataRefreshResult,
+        status="manual_title",
+        title_id=anime.title_id,
+        missing_fields=["synopsis"],
+    )
     add(d.ReminderCreate, **operation, title_id=anime.title_id, remind_at=instant)
     add(d.ReminderPatch, **revision, remind_at=instant, enabled=False)
     reminder = add(

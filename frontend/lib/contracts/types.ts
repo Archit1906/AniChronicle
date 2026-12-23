@@ -26,6 +26,6 @@ export function accountProfile(value: unknown, subject?: string): AccountProfile
   return {
     user_id: value.user_id, display_name: value.display_name, time_zone: value.time_zone,
     theme: value.theme, account_state: value.account_state, revision: value.revision,
-    ...(isRecord(value.preferences)?{preferences:Object.fromEntries(Object.entries(value.preferences).filter(([key])=>["spoiler_protection","title_language","reduced_motion","preferred_media","favorite_genres"].includes(key)))}:{}),
+    ...(isRecord(value.preferences)?{preferences:Object.fromEntries(Object.entries(value.preferences).filter(([key])=>["spoiler_protection","mature_filter","title_language","reduced_motion","preferred_media","favorite_genres"].includes(key)))}:{}),
   };
 }

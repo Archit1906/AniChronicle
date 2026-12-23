@@ -48,122 +48,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/catalog/titles/{id}/relations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Draft POST /v1/catalog/titles/{id}/relations
-         * @description Draft only. No operational route is implemented.
-         */
-        post: operations["post_v1_catalog_titles_id_relations"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/catalog/titles/{title_id}/refresh": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Draft POST /v1/catalog/titles/{title_id}/refresh
-         * @description Draft only. No operational route is implemented.
-         */
-        post: operations["post_v1_catalog_titles_title_id_refresh"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/collections": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Draft GET /v1/collections
-         * @description Draft only. No operational route is implemented.
-         */
-        get: operations["get_v1_collections"];
-        put?: never;
-        /**
-         * Draft POST /v1/collections
-         * @description Draft only. No operational route is implemented.
-         */
-        post: operations["post_v1_collections"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/collections/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Draft GET /v1/collections/{id}
-         * @description Draft only. No operational route is implemented.
-         */
-        get: operations["get_v1_collections_id"];
-        put?: never;
-        post?: never;
-        /**
-         * Draft DELETE /v1/collections/{id}
-         * @description Draft only. No operational route is implemented.
-         */
-        delete: operations["delete_v1_collections_id"];
-        options?: never;
-        head?: never;
-        /**
-         * Draft PATCH /v1/collections/{id}
-         * @description Draft only. No operational route is implemented.
-         */
-        patch: operations["patch_v1_collections_id"];
-        trace?: never;
-    };
-    "/v1/collections/{id}/items/{entry_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Draft POST /v1/collections/{id}/items/{entry_id}
-         * @description Draft only. No operational route is implemented.
-         */
-        post: operations["post_v1_collections_id_items_entry_id"];
-        /**
-         * Draft DELETE /v1/collections/{id}/items/{entry_id}
-         * @description Draft only. No operational route is implemented.
-         */
-        delete: operations["delete_v1_collections_id_items_entry_id"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/export": {
         parameters: {
             query?: never;
@@ -176,26 +60,6 @@ export interface paths {
          * @description Draft only. No operational route is implemented.
          */
         get: operations["get_v1_export"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/franchises/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Draft GET /v1/franchises/{id}
-         * @description Draft only. No operational route is implemented.
-         */
-        get: operations["get_v1_franchises_id"];
         put?: never;
         post?: never;
         delete?: never;
@@ -299,30 +163,6 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/library/{entry_id}/tags/{tag_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Draft POST /v1/library/{entry_id}/tags/{tag_id}
-         * @description Draft only. No operational route is implemented.
-         */
-        post: operations["post_v1_library_entry_id_tags_tag_id"];
-        /**
-         * Draft DELETE /v1/library/{entry_id}/tags/{tag_id}
-         * @description Draft only. No operational route is implemented.
-         */
-        delete: operations["delete_v1_library_entry_id_tags_tag_id"];
         options?: never;
         head?: never;
         patch?: never;
@@ -468,26 +308,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/releases": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Draft GET /v1/releases
-         * @description Draft only. No operational route is implemented.
-         */
-        get: operations["get_v1_releases"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/reminders": {
         parameters: {
             query?: never;
@@ -596,54 +416,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/tags": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Draft GET /v1/tags
-         * @description Draft only. No operational route is implemented.
-         */
-        get: operations["get_v1_tags"];
-        put?: never;
-        /**
-         * Draft POST /v1/tags
-         * @description Draft only. No operational route is implemented.
-         */
-        post: operations["post_v1_tags"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/tags/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Draft DELETE /v1/tags/{id}
-         * @description Draft only. No operational route is implemented.
-         */
-        delete: operations["delete_v1_tags_id"];
-        options?: never;
-        head?: never;
-        /**
-         * Draft PATCH /v1/tags/{id}
-         * @description Draft only. No operational route is implemented.
-         */
-        patch: operations["patch_v1_tags_id"];
-        trace?: never;
-    };
     "/v1/tier-lists": {
         parameters: {
             query?: never;
@@ -694,12 +466,14 @@ export interface components {
          *         "aliases": [],
          *         "chapter_total": null,
          *         "community_rating": null,
+         *         "content_rating": null,
          *         "cover_url": null,
          *         "display_title": "Violet Observatory",
          *         "end_date": null,
          *         "episode_total": null,
          *         "format": null,
          *         "genres": [],
+         *         "last_refreshed_at": null,
          *         "medium": "reading",
          *         "metadata_state": "fixture",
          *         "reading_type": "manhwa",
@@ -948,6 +722,86 @@ export interface components {
              */
             request_id: string;
         };
+        /** BulkEntry */
+        BulkEntry: {
+            /**
+             * Entry Id
+             * Format: uuid
+             */
+            entry_id: string;
+            /** Expected Revision */
+            expected_revision: number;
+        };
+        /**
+         * BulkLibraryCommand
+         * @example {
+         *       "action": "favorite",
+         *       "entries": [
+         *         {
+         *           "entry_id": "00000000-0000-0000-0000-000000000014",
+         *           "expected_revision": 1
+         *         }
+         *       ],
+         *       "favorite": true,
+         *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "status": null,
+         *       "target_id": null,
+         *       "target_revision": null
+         *     }
+         */
+        BulkLibraryCommand: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "status" | "favorite" | "add_collection" | "remove_collection" | "apply_tag" | "remove_tag";
+            /** Entries */
+            entries: components["schemas"]["BulkEntry"][];
+            /**
+             * Favorite
+             * @default null
+             */
+            favorite?: boolean | null;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /**
+             * Status
+             * @default null
+             */
+            status?: ("planned" | "active" | "completed" | "on_hold" | "dropped") | null;
+            /**
+             * Target Id
+             * @default null
+             */
+            target_id?: string | null;
+            /**
+             * Target Revision
+             * @default null
+             */
+            target_revision?: number | null;
+        };
+        /**
+         * BulkLibraryResult
+         * @example {
+         *       "affected": 1,
+         *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "unchanged": 0
+         *     }
+         */
+        BulkLibraryResult: {
+            /** Affected */
+            affected: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Unchanged */
+            unchanged: number;
+        };
         /**
          * CandidatePage
          * @example {
@@ -961,6 +815,7 @@ export interface components {
          *             "scale": 100,
          *             "value": 82.25
          *           },
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Synthetic Garden",
          *           "end_date": null,
@@ -1045,6 +900,7 @@ export interface components {
          *         "scale": 100,
          *         "value": 82.25
          *       },
+         *       "content_rating": null,
          *       "cover_url": null,
          *       "display_title": "Synthetic Garden",
          *       "end_date": null,
@@ -1091,6 +947,11 @@ export interface components {
             chapter_total?: number | null;
             /** @default null */
             community_rating?: components["schemas"]["CommunityRating"] | null;
+            /**
+             * Content Rating
+             * @default null
+             */
+            content_rating?: ("general" | "mature") | null;
             /**
              * Cover Url
              * @default null
@@ -1224,6 +1085,7 @@ export interface components {
          * Collection
          * @example {
          *       "collection_id": "00000000-0000-0000-0000-000000000032",
+         *       "description": null,
          *       "entry_count": 1,
          *       "entry_ids": [
          *         "00000000-0000-0000-0000-000000000014"
@@ -1238,10 +1100,90 @@ export interface components {
              * Format: uuid
              */
             collection_id: string;
+            /**
+             * Description
+             * @default null
+             */
+            description?: string | null;
             /** Entry Count */
             entry_count: number;
             /** Entry Ids */
             entry_ids: string[];
+            /** Name */
+            name: string;
+            /** Revision */
+            revision: number;
+        };
+        /**
+         * CollectionCreate
+         * @example {
+         *       "description": "Synthetic collection",
+         *       "name": "Weekend list",
+         *       "operation_id": "00000000-0000-0000-0000-000000000064"
+         *     }
+         */
+        CollectionCreate: {
+            /**
+             * Description
+             * @default null
+             */
+            description?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+        };
+        /**
+         * CollectionPatch
+         * @example {
+         *       "description": "Synthetic edited collection",
+         *       "expected_revision": 1,
+         *       "name": "Weekend list",
+         *       "operation_id": "00000000-0000-0000-0000-000000000064"
+         *     }
+         */
+        CollectionPatch: {
+            /**
+             * Description
+             * @default null
+             */
+            description?: string | null;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Name */
+            name: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+        };
+        /**
+         * CollectionSummary
+         * @example {
+         *       "collection_id": "00000000-0000-0000-0000-000000000032",
+         *       "description": null,
+         *       "entry_count": 1,
+         *       "name": "Favorites",
+         *       "revision": 1
+         *     }
+         */
+        CollectionSummary: {
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            /**
+             * Description
+             * @default null
+             */
+            description?: string | null;
+            /** Entry Count */
+            entry_count: number;
             /** Name */
             name: string;
             /** Revision */
@@ -1296,16 +1238,19 @@ export interface components {
          *           "revision": 1,
          *           "started_on": null,
          *           "status": "active",
+         *           "tag_ids": [],
          *           "title": {
          *             "aliases": [],
          *             "chapter_total": null,
          *             "community_rating": null,
+         *             "content_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
          *             "episode_total": null,
          *             "format": null,
          *             "genres": [],
+         *             "last_refreshed_at": null,
          *             "medium": "reading",
          *             "metadata_state": "fixture",
          *             "reading_type": "manhwa",
@@ -1347,12 +1292,14 @@ export interface components {
          *             "aliases": [],
          *             "chapter_total": null,
          *             "community_rating": null,
+         *             "content_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
          *             "episode_total": null,
          *             "format": null,
          *             "genres": [],
+         *             "last_refreshed_at": null,
          *             "medium": "reading",
          *             "metadata_state": "fixture",
          *             "reading_type": "manhwa",
@@ -1532,22 +1479,27 @@ export interface components {
          *       "relations": [
          *         {
          *           "from_title_id": "00000000-0000-0000-0000-000000000003",
+         *           "provenance": "Manual relationship",
+         *           "relation_id": null,
          *           "relation_type": "adaptation",
          *           "to_title_id": "00000000-0000-0000-0000-000000000001",
          *           "verified": false
          *         }
          *       ],
+         *       "revision": 1,
          *       "titles": [
          *         {
          *           "aliases": [],
          *           "chapter_total": null,
          *           "community_rating": null,
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Lantern Orbit",
          *           "end_date": null,
          *           "episode_total": 12,
          *           "format": null,
          *           "genres": [],
+         *           "last_refreshed_at": null,
          *           "medium": "anime",
          *           "metadata_state": "fixture",
          *           "reading_type": null,
@@ -1563,12 +1515,14 @@ export interface components {
          *           "aliases": [],
          *           "chapter_total": null,
          *           "community_rating": null,
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Violet Observatory",
          *           "end_date": null,
          *           "episode_total": null,
          *           "format": null,
          *           "genres": [],
+         *           "last_refreshed_at": null,
          *           "medium": "reading",
          *           "metadata_state": "fixture",
          *           "reading_type": "manhwa",
@@ -1580,7 +1534,8 @@ export interface components {
          *           "title_id": "00000000-0000-0000-0000-000000000003",
          *           "volume_total": null
          *         }
-         *       ]
+         *       ],
+         *       "tracking": []
          *     }
          */
         Franchise: {
@@ -1593,8 +1548,85 @@ export interface components {
             name: string;
             /** Relations */
             relations: components["schemas"]["Relation"][];
+            /**
+             * Revision
+             * @default 1
+             */
+            revision?: number;
             /** Titles */
             titles: components["schemas"]["TitleSummary"][];
+            /** Tracking */
+            tracking?: components["schemas"]["FranchiseTracking"][];
+        };
+        /**
+         * FranchiseCreate
+         * @example {
+         *       "name": "Synthetic series",
+         *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "title_id": "00000000-0000-0000-0000-000000000001"
+         *     }
+         */
+        FranchiseCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+        };
+        /**
+         * FranchiseSummary
+         * @example {
+         *       "franchise_id": "00000000-0000-0000-0000-000000000034",
+         *       "name": "Synthetic series",
+         *       "revision": 1,
+         *       "title_count": 2,
+         *       "title_ids": []
+         *     }
+         */
+        FranchiseSummary: {
+            /**
+             * Franchise Id
+             * Format: uuid
+             */
+            franchise_id: string;
+            /** Name */
+            name: string;
+            /**
+             * Revision
+             * @default 1
+             */
+            revision?: number;
+            /**
+             * Title Count
+             * @default 0
+             */
+            title_count?: number;
+            /** Title Ids */
+            title_ids?: string[];
+        };
+        /** FranchiseTracking */
+        FranchiseTracking: {
+            /** @default null */
+            progress?: components["schemas"]["ProgressSummary"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "planned" | "active" | "completed" | "on_hold" | "dropped";
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+            /** @default null */
+            volume_progress?: components["schemas"]["ProgressSummary"] | null;
         };
         /**
          * ImportCommit
@@ -1780,16 +1812,19 @@ export interface components {
          *       "revision": 1,
          *       "started_on": null,
          *       "status": "active",
+         *       "tag_ids": [],
          *       "title": {
          *         "aliases": [],
          *         "chapter_total": null,
          *         "community_rating": null,
+         *         "content_rating": null,
          *         "cover_url": null,
          *         "display_title": "Violet Observatory",
          *         "end_date": null,
          *         "episode_total": null,
          *         "format": null,
          *         "genres": [],
+         *         "last_refreshed_at": null,
          *         "medium": "reading",
          *         "metadata_state": "fixture",
          *         "reading_type": "manhwa",
@@ -1842,6 +1877,8 @@ export interface components {
              * @enum {string}
              */
             status: "planned" | "active" | "completed" | "on_hold" | "dropped";
+            /** Tag Ids */
+            tag_ids?: string[];
             title: components["schemas"]["TitleSummary"];
             /**
              * Updated At
@@ -1906,22 +1943,35 @@ export interface components {
         /**
          * LibraryQuery
          * @example {
+         *       "collection_id": null,
          *       "cursor": null,
+         *       "favorite": null,
          *       "genre": null,
          *       "limit": 20,
          *       "medium": null,
          *       "query": null,
          *       "reading_type": null,
          *       "sort": "updated_at",
-         *       "status": "active"
+         *       "status": "active",
+         *       "tag_id": null
          *     }
          */
         LibraryQuery: {
+            /**
+             * Collection Id
+             * @default null
+             */
+            collection_id?: string | null;
             /**
              * Cursor
              * @default null
              */
             cursor?: string | null;
+            /**
+             * Favorite
+             * @default null
+             */
+            favorite?: boolean | null;
             /**
              * Genre
              * @default null
@@ -1958,6 +2008,11 @@ export interface components {
              * @default null
              */
             status?: ("planned" | "active" | "completed" | "on_hold" | "dropped") | null;
+            /**
+             * Tag Id
+             * @default null
+             */
+            tag_id?: string | null;
         };
         /**
          * LibraryResult
@@ -1983,16 +2038,19 @@ export interface components {
          *         "revision": 1,
          *         "started_on": null,
          *         "status": "active",
+         *         "tag_ids": [],
          *         "title": {
          *           "aliases": [],
          *           "chapter_total": null,
          *           "community_rating": null,
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Violet Observatory",
          *           "end_date": null,
          *           "episode_total": null,
          *           "format": null,
          *           "genres": [],
+         *           "last_refreshed_at": null,
          *           "medium": "reading",
          *           "metadata_state": "fixture",
          *           "reading_type": "manhwa",
@@ -2024,6 +2082,7 @@ export interface components {
          *       "add_to_library": true,
          *       "aliases": [],
          *       "chapter_total": null,
+         *       "content_rating": null,
          *       "display_title": "Violet Observatory",
          *       "end_date": null,
          *       "episode_total": null,
@@ -2053,6 +2112,11 @@ export interface components {
              * @default null
              */
             chapter_total?: number | null;
+            /**
+             * Content Rating
+             * @default null
+             */
+            content_rating?: ("general" | "mature") | null;
             /** Display Title */
             display_title: string;
             /**
@@ -2125,6 +2189,7 @@ export interface components {
          * @example {
          *       "aliases": null,
          *       "chapter_total": null,
+         *       "content_rating": null,
          *       "display_title": null,
          *       "end_date": null,
          *       "episode_total": null,
@@ -2150,6 +2215,11 @@ export interface components {
              * @default null
              */
             chapter_total?: number | null;
+            /**
+             * Content Rating
+             * @default null
+             */
+            content_rating?: ("general" | "mature") | null;
             /**
              * Display Title
              * @default null
@@ -2232,16 +2302,19 @@ export interface components {
          *         "revision": 1,
          *         "started_on": null,
          *         "status": "active",
+         *         "tag_ids": [],
          *         "title": {
          *           "aliases": [],
          *           "chapter_total": null,
          *           "community_rating": null,
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Violet Observatory",
          *           "end_date": null,
          *           "episode_total": null,
          *           "format": null,
          *           "genres": [],
+         *           "last_refreshed_at": null,
          *           "medium": "reading",
          *           "metadata_state": "fixture",
          *           "reading_type": "manhwa",
@@ -2267,12 +2340,14 @@ export interface components {
          *         ],
          *         "chapter_total": null,
          *         "community_rating": null,
+         *         "content_rating": null,
          *         "cover_url": null,
          *         "display_title": "Violet Observatory",
          *         "end_date": null,
          *         "episode_total": null,
          *         "format": null,
          *         "genres": [],
+         *         "last_refreshed_at": null,
          *         "medium": "reading",
          *         "metadata_state": "fixture",
          *         "original_title": null,
@@ -2292,6 +2367,64 @@ export interface components {
             library_entry: components["schemas"]["LibraryEntry"] | null;
             receipt: components["schemas"]["OperationReceipt"];
             title: components["schemas"]["TitleDetail"];
+        };
+        /**
+         * MembershipCommand
+         * @example {
+         *       "entry_revision": 1,
+         *       "expected_revision": 1,
+         *       "operation_id": "00000000-0000-0000-0000-000000000064"
+         *     }
+         */
+        MembershipCommand: {
+            /** Entry Revision */
+            entry_revision: number;
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+        };
+        /**
+         * MetadataRefreshResult
+         * @example {
+         *       "last_refreshed_at": null,
+         *       "metadata_mismatch": false,
+         *       "missing_fields": [
+         *         "synopsis"
+         *       ],
+         *       "provenance": [],
+         *       "status": "manual_title",
+         *       "title_id": "00000000-0000-0000-0000-000000000001"
+         *     }
+         */
+        MetadataRefreshResult: {
+            /**
+             * Last Refreshed At
+             * @default null
+             */
+            last_refreshed_at?: string | null;
+            /**
+             * Metadata Mismatch
+             * @default false
+             */
+            metadata_mismatch?: boolean;
+            /** Missing Fields */
+            missing_fields: string[];
+            /** Provenance */
+            provenance?: components["schemas"]["SourceReference"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "provider_disabled" | "manual_title";
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
         };
         /**
          * NamedCreate
@@ -2403,12 +2536,14 @@ export interface components {
          *             "aliases": [],
          *             "chapter_total": null,
          *             "community_rating": null,
+         *             "content_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
          *             "episode_total": null,
          *             "format": null,
          *             "genres": [],
+         *             "last_refreshed_at": null,
          *             "medium": "reading",
          *             "metadata_state": "fixture",
          *             "reading_type": "manhwa",
@@ -2444,6 +2579,7 @@ export interface components {
          *       "items": [
          *         {
          *           "collection_id": "00000000-0000-0000-0000-000000000032",
+         *           "description": null,
          *           "entry_count": 1,
          *           "entry_ids": [
          *             "00000000-0000-0000-0000-000000000014"
@@ -2460,6 +2596,54 @@ export interface components {
             has_more: boolean;
             /** Items */
             items: components["schemas"]["Collection"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /**
+         * Page[CollectionSummary]
+         * @example {
+         *       "has_more": false,
+         *       "items": [
+         *         {
+         *           "collection_id": "00000000-0000-0000-0000-000000000032",
+         *           "description": null,
+         *           "entry_count": 1,
+         *           "name": "Favorites",
+         *           "revision": 1
+         *         }
+         *       ],
+         *       "next_cursor": null
+         *     }
+         */
+        Page_CollectionSummary_: {
+            /** Has More */
+            has_more: boolean;
+            /** Items */
+            items: components["schemas"]["CollectionSummary"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /**
+         * Page[FranchiseSummary]
+         * @example {
+         *       "has_more": false,
+         *       "items": [
+         *         {
+         *           "franchise_id": "00000000-0000-0000-0000-000000000034",
+         *           "name": "Synthetic series",
+         *           "revision": 1,
+         *           "title_count": 2,
+         *           "title_ids": []
+         *         }
+         *       ],
+         *       "next_cursor": null
+         *     }
+         */
+        Page_FranchiseSummary_: {
+            /** Has More */
+            has_more: boolean;
+            /** Items */
+            items: components["schemas"]["FranchiseSummary"][];
             /** Next Cursor */
             next_cursor: string | null;
         };
@@ -2514,16 +2698,19 @@ export interface components {
          *           "revision": 1,
          *           "started_on": null,
          *           "status": "active",
+         *           "tag_ids": [],
          *           "title": {
          *             "aliases": [],
          *             "chapter_total": null,
          *             "community_rating": null,
+         *             "content_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
          *             "episode_total": null,
          *             "format": null,
          *             "genres": [],
+         *             "last_refreshed_at": null,
          *             "medium": "reading",
          *             "metadata_state": "fixture",
          *             "reading_type": "manhwa",
@@ -2584,12 +2771,14 @@ export interface components {
          *             "aliases": [],
          *             "chapter_total": null,
          *             "community_rating": null,
+         *             "content_rating": null,
          *             "cover_url": null,
          *             "display_title": "Paper Moon Archive",
          *             "end_date": null,
          *             "episode_total": null,
          *             "format": null,
          *             "genres": [],
+         *             "last_refreshed_at": null,
          *             "medium": "reading",
          *             "metadata_state": "fixture",
          *             "reading_type": "manga",
@@ -2623,19 +2812,27 @@ export interface components {
          *       "items": [
          *         {
          *           "certainty": "unknown",
+         *           "local_date": null,
+         *           "previous_at": null,
+         *           "previous_on": null,
+         *           "provenance": "manual",
          *           "release_at": null,
          *           "release_id": "00000000-0000-0000-0000-000000000035",
          *           "release_on": null,
+         *           "release_state": "scheduled",
+         *           "revision": 1,
          *           "title": {
          *             "aliases": [],
          *             "chapter_total": null,
          *             "community_rating": null,
+         *             "content_rating": null,
          *             "cover_url": null,
          *             "display_title": "Violet Observatory",
          *             "end_date": null,
          *             "episode_total": null,
          *             "format": null,
          *             "genres": [],
+         *             "last_refreshed_at": null,
          *             "medium": "reading",
          *             "metadata_state": "fixture",
          *             "reading_type": "manhwa",
@@ -2756,6 +2953,7 @@ export interface components {
          *       "has_more": false,
          *       "items": [
          *         {
+         *           "entry_count": 0,
          *           "name": "Adventure",
          *           "revision": 1,
          *           "tag_id": "00000000-0000-0000-0000-000000000033"
@@ -2811,12 +3009,14 @@ export interface components {
          *           "aliases": [],
          *           "chapter_total": null,
          *           "community_rating": null,
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Lantern Orbit",
          *           "end_date": null,
          *           "episode_total": 12,
          *           "format": null,
          *           "genres": [],
+         *           "last_refreshed_at": null,
          *           "medium": "anime",
          *           "metadata_state": "fixture",
          *           "reading_type": null,
@@ -2832,12 +3032,14 @@ export interface components {
          *           "aliases": [],
          *           "chapter_total": null,
          *           "community_rating": null,
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Paper Moon Archive",
          *           "end_date": null,
          *           "episode_total": null,
          *           "format": null,
          *           "genres": [],
+         *           "last_refreshed_at": null,
          *           "medium": "reading",
          *           "metadata_state": "fixture",
          *           "reading_type": "manga",
@@ -2853,12 +3055,14 @@ export interface components {
          *           "aliases": [],
          *           "chapter_total": null,
          *           "community_rating": null,
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Violet Observatory",
          *           "end_date": null,
          *           "episode_total": null,
          *           "format": null,
          *           "genres": [],
+         *           "last_refreshed_at": null,
          *           "medium": "reading",
          *           "metadata_state": "fixture",
          *           "reading_type": "manhwa",
@@ -2874,12 +3078,14 @@ export interface components {
          *           "aliases": [],
          *           "chapter_total": null,
          *           "community_rating": null,
+         *           "content_rating": null,
          *           "cover_url": null,
          *           "display_title": "Cloud Crane Ledger",
          *           "end_date": null,
          *           "episode_total": null,
          *           "format": null,
          *           "genres": [],
+         *           "last_refreshed_at": null,
          *           "medium": "reading",
          *           "metadata_state": "fixture",
          *           "reading_type": "manhua",
@@ -2983,6 +3189,7 @@ export interface components {
          *       "display_name": null,
          *       "expected_revision": 1,
          *       "favorite_genres": null,
+         *       "mature_filter": null,
          *       "operation_id": "00000000-0000-0000-0000-000000000064",
          *       "preferred_media": null,
          *       "reduced_motion": null,
@@ -3005,6 +3212,11 @@ export interface components {
              * @default null
              */
             favorite_genres?: string[] | null;
+            /**
+             * Mature Filter
+             * @default null
+             */
+            mature_filter?: ("show" | "hide_mature" | "known_general_only") | null;
             /**
              * Operation Id
              * Format: uuid
@@ -3359,12 +3571,14 @@ export interface components {
          *         "aliases": [],
          *         "chapter_total": null,
          *         "community_rating": null,
+         *         "content_rating": null,
          *         "cover_url": null,
          *         "display_title": "Paper Moon Archive",
          *         "end_date": null,
          *         "episode_total": null,
          *         "format": null,
          *         "genres": [],
+         *         "last_refreshed_at": null,
          *         "medium": "reading",
          *         "metadata_state": "fixture",
          *         "reading_type": "manga",
@@ -3438,6 +3652,8 @@ export interface components {
          * Relation
          * @example {
          *       "from_title_id": "00000000-0000-0000-0000-000000000003",
+         *       "provenance": "Manual relationship",
+         *       "relation_id": null,
          *       "relation_type": "adaptation",
          *       "to_title_id": "00000000-0000-0000-0000-000000000001",
          *       "verified": false
@@ -3450,10 +3666,20 @@ export interface components {
              */
             from_title_id: string;
             /**
+             * Provenance
+             * @default Manual relationship
+             */
+            provenance?: string;
+            /**
+             * Relation Id
+             * @default null
+             */
+            relation_id?: string | null;
+            /**
              * Relation Type
              * @enum {string}
              */
-            relation_type: "prequel" | "sequel" | "adaptation" | "side_story" | "related";
+            relation_type: "previous_season" | "next_season" | "prequel" | "sequel" | "side_story" | "spin_off" | "special" | "movie" | "adaptation" | "alternative_version" | "related";
             /**
              * To Title Id
              * Format: uuid
@@ -3466,12 +3692,45 @@ export interface components {
          * RelationCreate
          * @example {
          *       "expected_revision": 1,
+         *       "from_title_id": "00000000-0000-0000-0000-000000000003",
          *       "operation_id": "00000000-0000-0000-0000-000000000064",
          *       "relation_type": "adaptation",
          *       "to_title_id": "00000000-0000-0000-0000-000000000001"
          *     }
          */
         RelationCreate: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * From Title Id
+             * @default null
+             */
+            from_title_id?: string | null;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /**
+             * Relation Type
+             * @enum {string}
+             */
+            relation_type: "previous_season" | "next_season" | "prequel" | "sequel" | "side_story" | "spin_off" | "special" | "movie" | "adaptation" | "alternative_version" | "related";
+            /**
+             * To Title Id
+             * Format: uuid
+             */
+            to_title_id: string;
+        };
+        /**
+         * RelationPatch
+         * @example {
+         *       "expected_revision": 1,
+         *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "relation_type": "side_story"
+         *     }
+         */
+        RelationPatch: {
             /** Expected Revision */
             expected_revision: number;
             /**
@@ -3483,30 +3742,33 @@ export interface components {
              * Relation Type
              * @enum {string}
              */
-            relation_type: "prequel" | "sequel" | "adaptation" | "side_story" | "related";
-            /**
-             * To Title Id
-             * Format: uuid
-             */
-            to_title_id: string;
+            relation_type: "previous_season" | "next_season" | "prequel" | "sequel" | "side_story" | "spin_off" | "special" | "movie" | "adaptation" | "alternative_version" | "related";
         };
         /**
          * Release
          * @example {
          *       "certainty": "unknown",
+         *       "local_date": null,
+         *       "previous_at": null,
+         *       "previous_on": null,
+         *       "provenance": "manual",
          *       "release_at": null,
          *       "release_id": "00000000-0000-0000-0000-000000000035",
          *       "release_on": null,
+         *       "release_state": "scheduled",
+         *       "revision": 1,
          *       "title": {
          *         "aliases": [],
          *         "chapter_total": null,
          *         "community_rating": null,
+         *         "content_rating": null,
          *         "cover_url": null,
          *         "display_title": "Violet Observatory",
          *         "end_date": null,
          *         "episode_total": null,
          *         "format": null,
          *         "genres": [],
+         *         "last_refreshed_at": null,
          *         "medium": "reading",
          *         "metadata_state": "fixture",
          *         "reading_type": "manhwa",
@@ -3524,21 +3786,217 @@ export interface components {
         Release: {
             /**
              * Certainty
+             * @default unknown
              * @enum {string}
              */
-            certainty: "confirmed" | "tentative" | "unknown";
-            /** Release At */
-            release_at: string | null;
+            certainty?: "confirmed" | "tentative" | "unknown";
+            /**
+             * Local Date
+             * @default null
+             */
+            local_date?: string | null;
+            /**
+             * Previous At
+             * @default null
+             */
+            previous_at?: string | null;
+            /**
+             * Previous On
+             * @default null
+             */
+            previous_on?: string | null;
+            /**
+             * Provenance
+             * @default manual
+             * @constant
+             */
+            provenance?: "manual";
+            /**
+             * Release At
+             * @default null
+             */
+            release_at?: string | null;
             /**
              * Release Id
              * Format: uuid
              */
             release_id: string;
-            /** Release On */
-            release_on: string | null;
+            /**
+             * Release On
+             * @default null
+             */
+            release_on?: string | null;
+            /**
+             * Release State
+             * @default scheduled
+             * @enum {string}
+             */
+            release_state?: "scheduled" | "cancelled" | "rescheduled";
+            /**
+             * Revision
+             * @default 1
+             */
+            revision?: number;
             title: components["schemas"]["TitleSummary"];
-            /** Unit Label */
-            unit_label: string | null;
+            /**
+             * Unit Label
+             * @default null
+             */
+            unit_label?: string | null;
+        };
+        /**
+         * ReleaseCreate
+         * @example {
+         *       "certainty": "confirmed",
+         *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "release_at": null,
+         *       "release_on": "2026-01-01",
+         *       "release_state": "scheduled",
+         *       "title_id": "00000000-0000-0000-0000-000000000001",
+         *       "unit_label": null
+         *     }
+         */
+        ReleaseCreate: {
+            /**
+             * Certainty
+             * @default unknown
+             * @enum {string}
+             */
+            certainty?: "confirmed" | "tentative" | "unknown";
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /**
+             * Release At
+             * @default null
+             */
+            release_at?: string | null;
+            /**
+             * Release On
+             * @default null
+             */
+            release_on?: string | null;
+            /**
+             * Release State
+             * @default scheduled
+             * @enum {string}
+             */
+            release_state?: "scheduled" | "cancelled" | "rescheduled";
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+            /**
+             * Unit Label
+             * @default null
+             */
+            unit_label?: string | null;
+        };
+        /**
+         * ReleasePatch
+         * @example {
+         *       "certainty": "tentative",
+         *       "expected_revision": 1,
+         *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "release_at": null,
+         *       "release_on": "2026-01-02",
+         *       "release_state": "rescheduled",
+         *       "unit_label": null
+         *     }
+         */
+        ReleasePatch: {
+            /**
+             * Certainty
+             * @default unknown
+             * @enum {string}
+             */
+            certainty?: "confirmed" | "tentative" | "unknown";
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /**
+             * Release At
+             * @default null
+             */
+            release_at?: string | null;
+            /**
+             * Release On
+             * @default null
+             */
+            release_on?: string | null;
+            /**
+             * Release State
+             * @default scheduled
+             * @enum {string}
+             */
+            release_state?: "scheduled" | "cancelled" | "rescheduled";
+            /**
+             * Unit Label
+             * @default null
+             */
+            unit_label?: string | null;
+        };
+        /**
+         * ReleaseQuery
+         * @example {
+         *       "cursor": null,
+         *       "from_date": null,
+         *       "include_unknown": true,
+         *       "limit": 20,
+         *       "medium": "reading",
+         *       "title_id": null,
+         *       "to_date": null,
+         *       "tracked_only": true
+         *     }
+         */
+        ReleaseQuery: {
+            /**
+             * Cursor
+             * @default null
+             */
+            cursor?: string | null;
+            /**
+             * From Date
+             * @default null
+             */
+            from_date?: string | null;
+            /**
+             * Include Unknown
+             * @default true
+             */
+            include_unknown?: boolean;
+            /**
+             * Limit
+             * @default 20
+             */
+            limit?: number;
+            /**
+             * Medium
+             * @default null
+             */
+            medium?: ("anime" | "reading") | null;
+            /**
+             * Title Id
+             * @default null
+             */
+            title_id?: string | null;
+            /**
+             * To Date
+             * @default null
+             */
+            to_date?: string | null;
+            /**
+             * Tracked Only
+             * @default false
+             */
+            tracked_only?: boolean;
         };
         /**
          * Reminder
@@ -4010,12 +4468,18 @@ export interface components {
         /**
          * Tag
          * @example {
+         *       "entry_count": 0,
          *       "name": "Adventure",
          *       "revision": 1,
          *       "tag_id": "00000000-0000-0000-0000-000000000033"
          *     }
          */
         Tag: {
+            /**
+             * Entry Count
+             * @default 0
+             */
+            entry_count?: number;
             /** Name */
             name: string;
             /** Revision */
@@ -4025,6 +4489,25 @@ export interface components {
              * Format: uuid
              */
             tag_id: string;
+        };
+        /**
+         * TagMembershipCommand
+         * @example {
+         *       "expected_revision": 1,
+         *       "operation_id": "00000000-0000-0000-0000-000000000064",
+         *       "tag_revision": 1
+         *     }
+         */
+        TagMembershipCommand: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Tag Revision */
+            tag_revision: number;
         };
         /** Tier */
         Tier: {
@@ -4092,12 +4575,14 @@ export interface components {
          *       ],
          *       "chapter_total": null,
          *       "community_rating": null,
+         *       "content_rating": null,
          *       "cover_url": null,
          *       "display_title": "Violet Observatory",
          *       "end_date": null,
          *       "episode_total": null,
          *       "format": null,
          *       "genres": [],
+         *       "last_refreshed_at": null,
          *       "medium": "reading",
          *       "metadata_state": "fixture",
          *       "original_title": null,
@@ -4123,6 +4608,11 @@ export interface components {
             /** @default null */
             community_rating?: components["schemas"]["CommunityRating"] | null;
             /**
+             * Content Rating
+             * @default null
+             */
+            content_rating?: ("general" | "mature") | null;
+            /**
              * Cover Url
              * @default null
              */
@@ -4146,6 +4636,11 @@ export interface components {
             format?: string | null;
             /** Genres */
             genres?: string[];
+            /**
+             * Last Refreshed At
+             * @default null
+             */
+            last_refreshed_at?: string | null;
             /**
              * Medium
              * @enum {string}
@@ -4208,12 +4703,14 @@ export interface components {
          *       "aliases": [],
          *       "chapter_total": null,
          *       "community_rating": null,
+         *       "content_rating": null,
          *       "cover_url": null,
          *       "display_title": "Lantern Orbit",
          *       "end_date": null,
          *       "episode_total": 12,
          *       "format": null,
          *       "genres": [],
+         *       "last_refreshed_at": null,
          *       "medium": "anime",
          *       "metadata_state": "fixture",
          *       "reading_type": null,
@@ -4236,6 +4733,11 @@ export interface components {
             chapter_total?: number | null;
             /** @default null */
             community_rating?: components["schemas"]["CommunityRating"] | null;
+            /**
+             * Content Rating
+             * @default null
+             */
+            content_rating?: ("general" | "mature") | null;
             /**
              * Cover Url
              * @default null
@@ -4260,6 +4762,11 @@ export interface components {
             format?: string | null;
             /** Genres */
             genres?: string[];
+            /**
+             * Last Refreshed At
+             * @default null
+             */
+            last_refreshed_at?: string | null;
             /**
              * Medium
              * @enum {string}
@@ -5091,1832 +5598,6 @@ export interface operations {
             };
         };
     };
-    post_v1_catalog_titles_id_relations: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "expected_revision": 1,
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064",
-                 *       "relation_type": "adaptation",
-                 *       "to_title_id": "00000000-0000-0000-0000-000000000001"
-                 *     }
-                 */
-                "application/json": components["schemas"]["RelationCreate"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "from_title_id": "00000000-0000-0000-0000-000000000003",
-                     *       "relation_type": "adaptation",
-                     *       "to_title_id": "00000000-0000-0000-0000-000000000001",
-                     *       "verified": false
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Relation"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    post_v1_catalog_titles_title_id_refresh: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                title_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "expected_revision": 1,
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
-                 *     }
-                 */
-                "application/json": components["schemas"]["RevisionCommand"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "aliases": [
-                     *         "Observatory of Violet"
-                     *       ],
-                     *       "chapter_total": null,
-                     *       "community_rating": null,
-                     *       "cover_url": null,
-                     *       "display_title": "Violet Observatory",
-                     *       "end_date": null,
-                     *       "episode_total": null,
-                     *       "format": null,
-                     *       "genres": [],
-                     *       "medium": "reading",
-                     *       "metadata_state": "fixture",
-                     *       "original_title": null,
-                     *       "origins": [],
-                     *       "reading_type": "manhwa",
-                     *       "release_status": "ongoing",
-                     *       "revision": 1,
-                     *       "source_attribution": null,
-                     *       "start_date": null,
-                     *       "synopsis": null,
-                     *       "title_id": "00000000-0000-0000-0000-000000000003",
-                     *       "volume_total": null
-                     *     }
-                     */
-                    "application/json": components["schemas"]["TitleDetail"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    get_v1_collections: {
-        parameters: {
-            query?: {
-                cursor?: string | null;
-                /** @example 20 */
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "has_more": false,
-                     *       "items": [
-                     *         {
-                     *           "collection_id": "00000000-0000-0000-0000-000000000032",
-                     *           "entry_count": 1,
-                     *           "entry_ids": [
-                     *             "00000000-0000-0000-0000-000000000014"
-                     *           ],
-                     *           "name": "Favorites",
-                     *           "revision": 1
-                     *         }
-                     *       ],
-                     *       "next_cursor": null
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Page_Collection_"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    post_v1_collections: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "name": "Favorites",
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
-                 *     }
-                 */
-                "application/json": components["schemas"]["NamedCreate"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
-                     *       "entry_count": 1,
-                     *       "entry_ids": [
-                     *         "00000000-0000-0000-0000-000000000014"
-                     *       ],
-                     *       "name": "Favorites",
-                     *       "revision": 1
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Collection"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    get_v1_collections_id: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
-                     *       "entry_count": 1,
-                     *       "entry_ids": [
-                     *         "00000000-0000-0000-0000-000000000014"
-                     *       ],
-                     *       "name": "Favorites",
-                     *       "revision": 1
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Collection"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    delete_v1_collections_id: {
-        parameters: {
-            query: {
-                /** @example 1 */
-                expected_revision: number;
-                /** @example 00000000-0000-0000-0000-000000000064 */
-                operation_id: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "operation_id": "00000000-0000-0000-0000-000000000064",
-                     *       "outcome": "applied",
-                     *       "revision": 2
-                     *     }
-                     */
-                    "application/json": components["schemas"]["OperationReceipt"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    patch_v1_collections_id: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "expected_revision": 1,
-                 *       "name": "Favorites",
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
-                 *     }
-                 */
-                "application/json": components["schemas"]["NamedPatch"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
-                     *       "entry_count": 1,
-                     *       "entry_ids": [
-                     *         "00000000-0000-0000-0000-000000000014"
-                     *       ],
-                     *       "name": "Favorites",
-                     *       "revision": 1
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Collection"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    post_v1_collections_id_items_entry_id: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                entry_id: string;
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "expected_revision": 1,
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
-                 *     }
-                 */
-                "application/json": components["schemas"]["RevisionCommand"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
-                     *       "entry_count": 1,
-                     *       "entry_ids": [
-                     *         "00000000-0000-0000-0000-000000000014"
-                     *       ],
-                     *       "name": "Favorites",
-                     *       "revision": 1
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Collection"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    delete_v1_collections_id_items_entry_id: {
-        parameters: {
-            query: {
-                /** @example 1 */
-                expected_revision: number;
-                /** @example 00000000-0000-0000-0000-000000000064 */
-                operation_id: string;
-            };
-            header?: never;
-            path: {
-                entry_id: string;
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "collection_id": "00000000-0000-0000-0000-000000000032",
-                     *       "entry_count": 1,
-                     *       "entry_ids": [
-                     *         "00000000-0000-0000-0000-000000000014"
-                     *       ],
-                     *       "name": "Favorites",
-                     *       "revision": 1
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Collection"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
     get_v1_export: {
         parameters: {
             query?: {
@@ -6943,247 +5624,6 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["ExportResult"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    get_v1_franchises_id: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "franchise_id": "00000000-0000-0000-0000-000000000034",
-                     *       "name": "Fictional Lantern series",
-                     *       "relations": [
-                     *         {
-                     *           "from_title_id": "00000000-0000-0000-0000-000000000003",
-                     *           "relation_type": "adaptation",
-                     *           "to_title_id": "00000000-0000-0000-0000-000000000001",
-                     *           "verified": false
-                     *         }
-                     *       ],
-                     *       "titles": [
-                     *         {
-                     *           "aliases": [],
-                     *           "chapter_total": null,
-                     *           "community_rating": null,
-                     *           "cover_url": null,
-                     *           "display_title": "Lantern Orbit",
-                     *           "end_date": null,
-                     *           "episode_total": 12,
-                     *           "format": null,
-                     *           "genres": [],
-                     *           "medium": "anime",
-                     *           "metadata_state": "fixture",
-                     *           "reading_type": null,
-                     *           "release_status": "completed",
-                     *           "revision": 1,
-                     *           "source_attribution": null,
-                     *           "start_date": null,
-                     *           "synopsis": null,
-                     *           "title_id": "00000000-0000-0000-0000-000000000001",
-                     *           "volume_total": null
-                     *         },
-                     *         {
-                     *           "aliases": [],
-                     *           "chapter_total": null,
-                     *           "community_rating": null,
-                     *           "cover_url": null,
-                     *           "display_title": "Violet Observatory",
-                     *           "end_date": null,
-                     *           "episode_total": null,
-                     *           "format": null,
-                     *           "genres": [],
-                     *           "medium": "reading",
-                     *           "metadata_state": "fixture",
-                     *           "reading_type": "manhwa",
-                     *           "release_status": "ongoing",
-                     *           "revision": 1,
-                     *           "source_attribution": null,
-                     *           "start_date": null,
-                     *           "synopsis": null,
-                     *           "title_id": "00000000-0000-0000-0000-000000000003",
-                     *           "volume_total": null
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Franchise"];
                 };
             };
             /** @description Sign in to continue. */
@@ -8193,497 +6633,6 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["Page_Insight_"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    post_v1_library_entry_id_tags_tag_id: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                entry_id: string;
-                tag_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "expected_revision": 1,
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
-                 *     }
-                 */
-                "application/json": components["schemas"]["RevisionCommand"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "entry": {
-                     *         "entry_id": "00000000-0000-0000-0000-000000000014",
-                     *         "favorite": false,
-                     *         "finished_on": null,
-                     *         "private_notes": null,
-                     *         "progress": {
-                     *           "completed_canonical": 7,
-                     *           "completed_extras": 1,
-                     *           "completion_suggested": false,
-                     *           "expected_total": null,
-                     *           "last_completed_label": "12.5",
-                     *           "metadata_mismatch": false,
-                     *           "percentage": null,
-                     *           "resume_unit": null,
-                     *           "skipped": 0,
-                     *           "unit_kind": "chapter"
-                     *         },
-                     *         "rating": null,
-                     *         "revision": 1,
-                     *         "started_on": null,
-                     *         "status": "active",
-                     *         "title": {
-                     *           "aliases": [],
-                     *           "chapter_total": null,
-                     *           "community_rating": null,
-                     *           "cover_url": null,
-                     *           "display_title": "Violet Observatory",
-                     *           "end_date": null,
-                     *           "episode_total": null,
-                     *           "format": null,
-                     *           "genres": [],
-                     *           "medium": "reading",
-                     *           "metadata_state": "fixture",
-                     *           "reading_type": "manhwa",
-                     *           "release_status": "ongoing",
-                     *           "revision": 1,
-                     *           "source_attribution": null,
-                     *           "start_date": null,
-                     *           "synopsis": null,
-                     *           "title_id": "00000000-0000-0000-0000-000000000003",
-                     *           "volume_total": null
-                     *         },
-                     *         "updated_at": null,
-                     *         "volume_progress": null
-                     *       },
-                     *       "receipt": {
-                     *         "operation_id": "00000000-0000-0000-0000-000000000064",
-                     *         "outcome": "applied",
-                     *         "revision": 2
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["LibraryResult"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    delete_v1_library_entry_id_tags_tag_id: {
-        parameters: {
-            query: {
-                /** @example 1 */
-                expected_revision: number;
-                /** @example 00000000-0000-0000-0000-000000000064 */
-                operation_id: string;
-            };
-            header?: never;
-            path: {
-                entry_id: string;
-                tag_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "entry": {
-                     *         "entry_id": "00000000-0000-0000-0000-000000000014",
-                     *         "favorite": false,
-                     *         "finished_on": null,
-                     *         "private_notes": null,
-                     *         "progress": {
-                     *           "completed_canonical": 7,
-                     *           "completed_extras": 1,
-                     *           "completion_suggested": false,
-                     *           "expected_total": null,
-                     *           "last_completed_label": "12.5",
-                     *           "metadata_mismatch": false,
-                     *           "percentage": null,
-                     *           "resume_unit": null,
-                     *           "skipped": 0,
-                     *           "unit_kind": "chapter"
-                     *         },
-                     *         "rating": null,
-                     *         "revision": 1,
-                     *         "started_on": null,
-                     *         "status": "active",
-                     *         "title": {
-                     *           "aliases": [],
-                     *           "chapter_total": null,
-                     *           "community_rating": null,
-                     *           "cover_url": null,
-                     *           "display_title": "Violet Observatory",
-                     *           "end_date": null,
-                     *           "episode_total": null,
-                     *           "format": null,
-                     *           "genres": [],
-                     *           "medium": "reading",
-                     *           "metadata_state": "fixture",
-                     *           "reading_type": "manhwa",
-                     *           "release_status": "ongoing",
-                     *           "revision": 1,
-                     *           "source_attribution": null,
-                     *           "start_date": null,
-                     *           "synopsis": null,
-                     *           "title_id": "00000000-0000-0000-0000-000000000003",
-                     *           "volume_total": null
-                     *         },
-                     *         "updated_at": null,
-                     *         "volume_progress": null
-                     *       },
-                     *       "receipt": {
-                     *         "operation_id": "00000000-0000-0000-0000-000000000064",
-                     *         "outcome": "applied",
-                     *         "revision": 2
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["LibraryResult"];
                 };
             };
             /** @description Sign in to continue. */
@@ -9863,12 +7812,14 @@ export interface operations {
                      *             "aliases": [],
                      *             "chapter_total": null,
                      *             "community_rating": null,
+                     *             "content_rating": null,
                      *             "cover_url": null,
                      *             "display_title": "Paper Moon Archive",
                      *             "end_date": null,
                      *             "episode_total": null,
                      *             "format": null,
                      *             "genres": [],
+                     *             "last_refreshed_at": null,
                      *             "medium": "reading",
                      *             "metadata_state": "fixture",
                      *             "reading_type": "manga",
@@ -10087,231 +8038,6 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["OperationReceipt"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    get_v1_releases: {
-        parameters: {
-            query?: {
-                cursor?: string | null;
-                /** @example 2026-01-01 */
-                from_date?: string | null;
-                /** @example 20 */
-                limit?: number;
-                /** @example 2026-01-31 */
-                to_date?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "has_more": false,
-                     *       "items": [
-                     *         {
-                     *           "certainty": "unknown",
-                     *           "release_at": null,
-                     *           "release_id": "00000000-0000-0000-0000-000000000035",
-                     *           "release_on": null,
-                     *           "title": {
-                     *             "aliases": [],
-                     *             "chapter_total": null,
-                     *             "community_rating": null,
-                     *             "cover_url": null,
-                     *             "display_title": "Violet Observatory",
-                     *             "end_date": null,
-                     *             "episode_total": null,
-                     *             "format": null,
-                     *             "genres": [],
-                     *             "medium": "reading",
-                     *             "metadata_state": "fixture",
-                     *             "reading_type": "manhwa",
-                     *             "release_status": "ongoing",
-                     *             "revision": 1,
-                     *             "source_attribution": null,
-                     *             "start_date": null,
-                     *             "synopsis": null,
-                     *             "title_id": "00000000-0000-0000-0000-000000000003",
-                     *             "volume_total": null
-                     *           },
-                     *           "unit_label": null
-                     *         }
-                     *       ],
-                     *       "next_cursor": null
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Page_Release_"];
                 };
             };
             /** @description Sign in to continue. */
@@ -11761,798 +9487,6 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["Page_SyncChange_"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    get_v1_tags: {
-        parameters: {
-            query?: {
-                cursor?: string | null;
-                /** @example 20 */
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "has_more": false,
-                     *       "items": [
-                     *         {
-                     *           "name": "Adventure",
-                     *           "revision": 1,
-                     *           "tag_id": "00000000-0000-0000-0000-000000000033"
-                     *         }
-                     *       ],
-                     *       "next_cursor": null
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Page_Tag_"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    post_v1_tags: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "name": "Favorites",
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
-                 *     }
-                 */
-                "application/json": components["schemas"]["NamedCreate"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "name": "Adventure",
-                     *       "revision": 1,
-                     *       "tag_id": "00000000-0000-0000-0000-000000000033"
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Tag"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    delete_v1_tags_id: {
-        parameters: {
-            query: {
-                /** @example 1 */
-                expected_revision: number;
-                /** @example 00000000-0000-0000-0000-000000000064 */
-                operation_id: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "operation_id": "00000000-0000-0000-0000-000000000064",
-                     *       "outcome": "applied",
-                     *       "revision": 2
-                     *     }
-                     */
-                    "application/json": components["schemas"]["OperationReceipt"];
-                };
-            };
-            /** @description Sign in to continue. */
-            401: {
-                headers: {
-                    "WWW-Authenticate"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "UNAUTHENTICATED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Sign in to continue.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request is not permitted. */
-            403: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "FORBIDDEN",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Request is not permitted.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Requested resource is unavailable. */
-            404: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "NOT_FOUND",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Requested resource is unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The request conflicts with the current resource state. */
-            409: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "REVISION_CONFLICT",
-                     *         "details": {
-                     *           "current_revision": 2,
-                     *           "expected_revision": 1,
-                     *           "resource_type": "library_entry",
-                     *           "retry_mode": "review"
-                     *         },
-                     *         "field_errors": null,
-                     *         "message": "The request conflicts with the current resource state.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Request validation failed. */
-            422: {
-                headers: {
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "INVALID_REQUEST",
-                     *         "details": null,
-                     *         "field_errors": [
-                     *           {
-                     *             "code": "invalid",
-                     *             "field": "body",
-                     *             "message": "The value is invalid."
-                     *           }
-                     *         ],
-                     *         "message": "Request validation failed.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Too many requests. Try again later. */
-            429: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "RATE_LIMITED",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "Too many requests. Try again later.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description The service is temporarily unavailable. */
-            503: {
-                headers: {
-                    "Retry-After"?: string;
-                    "X-Request-ID"?: string;
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SERVICE_UNAVAILABLE",
-                     *         "details": null,
-                     *         "field_errors": null,
-                     *         "message": "The service is temporarily unavailable.",
-                     *         "request_id": "00000000-0000-0000-0000-000000000063"
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    patch_v1_tags_id: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "expected_revision": 1,
-                 *       "name": "Favorites",
-                 *       "operation_id": "00000000-0000-0000-0000-000000000064"
-                 *     }
-                 */
-                "application/json": components["schemas"]["NamedPatch"];
-            };
-        };
-        responses: {
-            /** @description Proposed successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "name": "Adventure",
-                     *       "revision": 1,
-                     *       "tag_id": "00000000-0000-0000-0000-000000000033"
-                     *     }
-                     */
-                    "application/json": components["schemas"]["Tag"];
                 };
             };
             /** @description Sign in to continue. */

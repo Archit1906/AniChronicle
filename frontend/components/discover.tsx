@@ -4,6 +4,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Plus, SlidersHorizontal } from "lucide-react";
 import { useWorkspace, PreviewBoundary } from "./workspace-state";
 import { CandidateResults } from "./candidate-results";
+import { SpoilerContent } from "./spoiler";
+import { contentVisible } from "../lib/workspace-model";
 import {
   ButtonLink,
   Cover,
@@ -51,6 +53,7 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
   const [genres,setGenres]=useState(initial?.genres?.join(", ")??"");
   const [format,setFormat]=useState(initial?.format??"");
   const [synopsis,setSynopsis]=useState(initial?.synopsis??"");
+  const [rating,setContentRating]=useState<Title["content_rating"]>(initial?.content_rating??null);
   const [release,setRelease]=useState<Title["release_status"]>(initial?.release_status??"unknown");
   const [startDate,setStartDate]=useState(initial?.start_date??"");
   const [endDate,setEndDate]=useState(initial?.end_date??"");
@@ -84,7 +87,7 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
             episode_total: type === "anime" ? total : null,
             chapter_total: type === "anime" ? null : total,
             volume_total: type==="anime"||!volumes?null:Number(volumes),
-            metadata_state: "manual",
+            metadata_state: "manual", content_rating:rating,
             release_status: release, start_date:startDate||null,end_date:endDate||null,
             revision: initial?.revision??1,
             cover_url: null,
@@ -140,9 +143,10 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
         <label className="field">Alternative titles (comma separated)<input value={aliases} onChange={e=>setAliases(e.target.value)}/></label>
         <label className="field">Genres (comma separated)<input value={genres} onChange={e=>setGenres(e.target.value)}/></label>
         <label className="field">Format<input value={format} maxLength={50} onChange={e=>setFormat(e.target.value)}/></label>
-        <label className="field">Release status<select value={release} onChange={e=>setRelease(e.target.value as Title["release_status"])}>{statuses.slice(1).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+        <label className="field">Release status<select aria-label="Release status" value={release} onChange={e=>setRelease(e.target.value as Title["release_status"])}>{statuses.slice(1).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
         <label className="field">Start date<input type="date" value={startDate} onChange={e=>setStartDate(e.target.value)}/></label>
         <label className="field">End date<input type="date" value={endDate} onChange={e=>setEndDate(e.target.value)}/></label>
+        <label className="field">Content rating (manual)<select aria-label="Content rating (manual)" value={rating??""} onChange={e=>setContentRating((e.target.value||null) as Title["content_rating"])}><option value="">Unknown</option><option value="general">General content</option><option value="mature">Mature content</option></select></label>
         <label className="field">Synopsis<textarea value={synopsis} maxLength={5000} onChange={e=>setSynopsis(e.target.value)}/></label>
         {!initial && <label className="settings-row">Add to my library<input type="checkbox" checked={addToLibrary} onChange={e=>setAddToLibrary(e.target.checked)}/></label>}
         {!initial && addToLibrary && <div className="field">
@@ -177,7 +181,7 @@ export function ManualDialog({ onClose, initial }: { onClose: (saved?: boolean) 
   );
 }
 export default function Discover() {
-  const { data, add, catalogueCapabilities } = useWorkspace();
+  const { data, add, catalogueCapabilities,profile } = useWorkspace();
   const router = useRouter();
   const params = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");
@@ -226,7 +230,7 @@ export default function Discover() {
     params,
     router,
   ]);
-  const titles = data?.titles ?? [];
+  const titles = (data?.titles ?? []).filter(item=>contentVisible(item,profile?.preferences?.mature_filter));
   const matches = searchTitles(
     titles,
     submitted,
@@ -392,10 +396,7 @@ export default function Discover() {
                     {featured.episode_total ?? "Unknown"} episodes
                   </div>
                   <h2 className="cinematic">{featured.display_title}</h2>
-                  <p>
-                    {featured.synopsis ??
-                      "Manual catalogue title. Synopsis and release date may be unknown."}
-                  </p>
+                  {featured.synopsis?<SpoilerContent label="synopsis"><p>{featured.synopsis}</p></SpoilerContent>:<p>Manual catalogue title. Synopsis and release date may be unknown.</p>}
                   <div className="actions">
                     <ButtonLink href={`/title/${featured.title_id}`} primary>
                       View details

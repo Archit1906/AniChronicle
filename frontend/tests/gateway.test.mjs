@@ -127,3 +127,16 @@ test("advanced unit, range and activity requests use the bounded authenticated a
   const unsafe = config.appOrigin+"/api/v1/"+preview.join("/");
   assert.equal(gatewayRequestAllowed(new Request(unsafe,{method:"POST"}),config),false);
 });
+
+test("Phase 6B organization and release routes preserve exact path and query boundaries", () => {
+  assert.equal(gatewayPath("POST",["library","bulk"]),"/v1/library/bulk");
+  assert.equal(gatewayPath("DELETE",["collections",subject,"items",subject]),"/v1/collections/"+subject+"/items/"+subject);
+  assert.equal(gatewayPath("DELETE",["library",subject,"tags",subject]),"/v1/library/"+subject+"/tags/"+subject);
+  assert.equal(gatewayPath("POST",["franchises",subject,"relations"]),"/v1/franchises/"+subject+"/relations");
+  assert.equal(gatewayPath("DELETE",["library","bulk"]),null);
+  assert.equal(gatewayPath("POST",["reminders"]),null);
+  assert.equal(gatewayPath("PATCH",["releases","invalid"]),null);
+  assert.equal(gatewayRequestAllowed(new Request(config.appOrigin+"/api/v1/releases?medium=reading&tracked_only=true&include_unknown=true"),config),true);
+  assert.equal(gatewayRequestAllowed(new Request(config.appOrigin+"/api/v1/releases?owner_user_id="+subject),config),false);
+  assert.equal(gatewayRequestAllowed(new Request(config.appOrigin+"/api/v1/library?favorite=true&tag_id="+subject),config),true);
+});

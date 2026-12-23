@@ -38,3 +38,7 @@ The Phase 5 acceptance audit (contract 1.3.0) makes no schema change. Migration 
 ## Phase 6A additive migration
 
 Revision `0006_advanced_tracking` adds nullable edition and event note/prior-completion link plus a standard-default unit class. The composite event FK is constrained to the same owner/session/unit. Existing rows are preserved and no destructive downgrade is supported. Upgrade a backed-up 0005 database using its migration role, then restart the application. The isolated upgrade and fresh Auth-linked installation passed Alembic model validation.
+
+## Phase 6B additive migration
+
+0007_library_organization creates collections, collection_items, tags, entry_tags, franchises, franchise_titles and release_events. Adds nullable content_rating to titles and an optional private-franchise FK plus revision to relationships. Forced RLS, compound owner references, unique membership and name constraints apply. The grant for organizational deletes is restricted to scoped collections/tags and membership/relationship rows; library and history deletes remain unavailable. Back up the existing database and upgrade using the separate migration role. The upgrade from seeded 0006 and clean Auth-linked schema were verified.

@@ -80,6 +80,7 @@ export const config = {
     "/settings/:path*",
     "/calendar/:path*",
     "/collections/:path*",
+    "/franchise/:path*",
     "/activity/:path*",
     "/statistics/:path*",
     "/recommendations/:path*",

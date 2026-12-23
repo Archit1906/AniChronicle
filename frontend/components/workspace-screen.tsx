@@ -5,8 +5,11 @@ import Discover from "./discover";
 import Library from "./library";
 import TitleDetail from "./title-detail";
 import Settings from "./settings";
+import Collections, {CollectionDetail} from "./collections";
+import FranchiseDetail from "./franchise";
+import Calendar from "./calendar";
 import { useWorkspace, PreviewBoundary } from "./workspace-state";
-import { ButtonLink, EmptyState, PageHeading, Poster } from "./ui";
+import { ButtonLink, EmptyState, PageHeading } from "./ui";
 
 function Supporting({ path }: { path: string }) {
   const { data } = useWorkspace();
@@ -21,30 +24,7 @@ function Supporting({ path }: { path: string }) {
     <>
       <PageHeading title={names[path] ?? "Workspace"} />
       <PreviewBoundary>
-        {path === "activity" ? <ActivityTimeline/> : path === "collections" && data ? (
-          <>
-            <p className="notice">
-              Collection editing is a future
-              service.
-            </p>
-            <div className="section-title">
-              <h2>Favorites</h2>
-            </div>
-            {data.entries.some((e) => e.favorite) ? (
-              <div className="grid">
-                {data.entries
-                  .filter((e) => e.favorite)
-                  .map((e) => (
-                    <Poster title={e.title} key={e.entry_id} entry={e} />
-                  ))}
-              </div>
-            ) : (
-              <EmptyState title="No favorites in your library">
-                Collection management is planned for a later phase.
-              </EmptyState>
-            )}
-          </>
-        ) : path === "statistics" && data ? (
+        {path === "activity" ? <ActivityTimeline/> : path === "statistics" && data ? (
           <>
             <p className="notice">
               Current library counts only. Complete historical analytics are not
@@ -92,6 +72,11 @@ function Supporting({ path }: { path: string }) {
 export default function WorkspaceScreen({ path }: { path: string }) {
   if (path === "dashboard") return <Dashboard />;
   if (path === "discover") return <Discover />;
+  if (path === "collections") return <Collections/>;
+  if (path === "collections/favorites") return <Library key={path} reading={false} mixed favoriteOnly/>;
+  if (path.startsWith("collections/")) return <PreviewBoundary><CollectionDetail key={path} id={path.slice(12)}/></PreviewBoundary>;
+  if (path.startsWith("franchise/")) return <PreviewBoundary><FranchiseDetail key={path} id={path.slice(10)}/></PreviewBoundary>;
+  if (path === "calendar") return <PreviewBoundary><Calendar/></PreviewBoundary>;
   if (
     path === "library/anime" ||
     path === "library/reading" ||

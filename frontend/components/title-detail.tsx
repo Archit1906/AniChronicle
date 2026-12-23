@@ -5,6 +5,9 @@ import { useWorkspace, PreviewBoundary } from "./workspace-state";
 import { QuickLog } from "./dashboard";
 import AdvancedTracking, {displayOccurrence} from "./advanced-tracking";
 import ActivityTimeline from "./activity-timeline";
+import { TitleOrganization,MetadataAvailability } from "./title-organization";
+import { FavoriteToggle } from "./organization-controls";
+import { SpoilerContent } from "./spoiler";
 import { ManualDialog } from "./discover";
 import {
   ButtonLink,
@@ -18,7 +21,7 @@ import {
 } from "./ui";
 import {
   currentSession,
-  communityRatingLabel,
+  communityRatingLabel, contentVisible,
   kindLabel,
   mainKind,
   progressFor,
@@ -331,6 +334,7 @@ function EntryEditor({
 export default function TitleDetail({ id }: { id: string }) {
   const { data, add, edit, remove, startPass, pending, profile } = useWorkspace();
   const [tab, setTab] = useState("overview");
+  const [revealFiltered,setRevealFiltered]=useState(false);
   const [metadataEditor,setMetadataEditor]=useState(false);
   const [editor, setEditor] = useState(false);
   const [entryEditor, setEntryEditor] = useState(false);
@@ -353,6 +357,7 @@ export default function TitleDetail({ id }: { id: string }) {
         </EmptyState>
       </>
     );
+  if(!contentVisible(title,profile?.preferences?.mature_filter)&&!revealFiltered)return <PreviewBoundary><EmptyState title="Content filtered by your preferences" action={<button className="btn" onClick={()=>setRevealFiltered(true)}>Reveal title</button>}>This title is restricted by your content-visibility preference. Unknown ratings are not classified as safe.</EmptyState></PreviewBoundary>;
   return (
     <PreviewBoundary>
       <Link
@@ -396,6 +401,7 @@ export default function TitleDetail({ id }: { id: string }) {
                 <button className="btn" onClick={() => setEditor(true)}>
                   Edit progress
                 </button>
+                <FavoriteToggle entry={entry}/>
                 <button className="btn" onClick={() => setEntryEditor(true)}>
                   Status and rating
                 </button>
@@ -424,10 +430,7 @@ export default function TitleDetail({ id }: { id: string }) {
             <>
               <h2>Overview</h2>
               {title.metadata_state==="manual"&&<button className="btn" onClick={()=>setMetadataEditor(true)}>Edit metadata</button>}
-              <p>
-                {title.synopsis ??
-                  "Synopsis unavailable."}
-              </p>
+              {title.synopsis?<SpoilerContent label="synopsis"><p>{title.synopsis}</p></SpoilerContent>:<p>Synopsis unavailable.</p>}
               <dl className="facts">
                 <div>
                   <dt>Media type</dt>
@@ -458,6 +461,9 @@ export default function TitleDetail({ id }: { id: string }) {
               </dl>
               {communityRatingLabel(title.community_rating) && <p>{communityRatingLabel(title.community_rating)}</p>}
               {title.genres?.length ? <p>{title.genres.join(", ")}</p> : null}
+              <p className="meta">Content rating: {title.content_rating??"Unknown"}</p>
+              <MetadataAvailability title={title}/>
+              <TitleOrganization title={title} entry={entry}/>
               <hr />
               <h2>Progress</h2>
               {entry ? (

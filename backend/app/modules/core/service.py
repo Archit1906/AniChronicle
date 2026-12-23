@@ -26,6 +26,8 @@ from app.contracts.common import (
 )
 from app.contracts.foundation import Profile
 from app.db.models import (
+    collection_items,
+    entry_tags,
     external_identifiers,
     genres,
     media_genres,
@@ -249,6 +251,8 @@ async def title_view(db: AsyncSession, row: Row) -> d.TitleDetail:
         start_date=row["start_date"],
         end_date=row["end_date"],
         metadata_state=row["metadata_state"],
+        content_rating=row["content_rating"],
+        last_refreshed_at=row["source_updated_at"],
         cover_url=None,
         source_attribution=source_attribution,
         community_rating=rating,
@@ -513,6 +517,15 @@ async def entry_view(db: AsyncSession, row: Row) -> d.LibraryEntry:
         status=row["status"],
         rating=float(row["rating"]) if row["rating"] is not None else None,
         favorite=row["favorite"],
+        tag_ids=list(
+            (
+                await db.execute(
+                    select(entry_tags.c.tag_id)
+                    .where(entry_tags.c.entry_id == row["id"])
+                    .order_by(entry_tags.c.tag_id)
+                )
+            ).scalars()
+        ),
         private_notes=row["private_notes"],
         started_on=row["started_on"],
         finished_on=row["finished_on"],
@@ -736,6 +749,23 @@ async def library(db: AsyncSession, query: d.LibraryQuery) -> Page[d.LibraryEntr
     )
     if query.status:
         stmt = stmt.where(entries.c.status == query.status)
+    if query.favorite is not None:
+        stmt = stmt.where(entries.c.favorite == query.favorite)
+    if query.tag_id:
+        stmt = stmt.where(
+            select(entry_tags.c.entry_id)
+            .where(entry_tags.c.entry_id == entries.c.id, entry_tags.c.tag_id == query.tag_id)
+            .exists()
+        )
+    if query.collection_id:
+        stmt = stmt.where(
+            select(collection_items.c.entry_id)
+            .where(
+                collection_items.c.entry_id == entries.c.id,
+                collection_items.c.collection_id == query.collection_id,
+            )
+            .exists()
+        )
     if query.medium:
         stmt = stmt.where(titles.c.medium == query.medium)
     if query.reading_type:
@@ -783,6 +813,7 @@ async def patch_entry(
         raise invalid("Finish date must not precede start date.")
     if changes.get("status") and changes["status"] != row["status"]:
         await transition(db, subject, row, changes["status"])
+    changes = {key: value for key, value in changes.items() if row[key] != value}
     updated = await touch_entry(db, row, **changes) if changes else row
     return d.LibraryResult(
         entry=await entry_view(db, updated),
@@ -806,6 +837,7 @@ async def patch_profile(db: AsyncSession, subject: UUID, payload: d.PreferencesP
     preferences = dict(row["preferences"])
     for key in (
         "spoiler_protection",
+        "mature_filter",
         "title_language",
         "reduced_motion",
         "preferred_media",

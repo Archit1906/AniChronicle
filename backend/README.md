@@ -155,3 +155,7 @@ Backend 0.2.2 exports contract 1.3.0. The existing migration 0005 remains the sc
 ## Phase 6A API
 
 Upgrade the configured migration database using `uv run alembic upgrade head` after taking a backup. The Phase 6A migration is additive. Contract 1.4.0 exposes private unit management, range preview, expanded progress commands and activity filters. See the [Phase 6A report](../docs/phase6a-report.md).
+
+## Phase 6B organization API
+
+Back up the configured database then run `uv run alembic upgrade head` with its migration role. Revision 0007 adds owner-scoped organizational tables, release schedules and nullable title content ratings. Contract 1.5.0 documents the API. Live metadata refresh remains disabled. See the [Phase 6B report](../docs/phase6b-report.md).

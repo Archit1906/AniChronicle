@@ -10,7 +10,7 @@ from app.main import app
 def test_health_and_capabilities():
     with TestClient(app) as client:
         assert client.get("/health/live").json() == {"status": "live"}
-        assert client.get("/v1/version").json()["version"] == "0.3.0"
+        assert client.get("/v1/version").json()["version"] == "0.4.0"
         assert not any(client.get("/v1/capabilities").json().values())
         assert client.get("/v1/library").status_code == 401
 
@@ -42,5 +42,12 @@ def test_all_core_tables_mapped():
             "sync_operations",
             "progress_events",
             "unit_progress",
+            "collections",
+            "collection_items",
+            "tags",
+            "entry_tags",
+            "franchises",
+            "franchise_titles",
+            "release_events",
         )
     }
